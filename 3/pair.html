@@ -30,16 +30,40 @@
  @media(max-height:540px) and (orientation:landscape){main{padding:8px 0;width:min(96vw,calc((100vh - 104px)*3.49))}header{padding-bottom:7px}.legend,.hint{display:none}footer{padding:6px 0 0}iframe{height:auto}button,#trigger{min-height:38px;padding:.45em .88em}}
 @media(max-width:680px){footer nav:first-child{margin-inline:clamp(0px,7vw,75px)}#trigger{min-width:113px}}
  @media(max-width:435px){footer nav:first-child{margin-inline:0}footer{max-width:370px;margin:auto;gap:.77em}footer button{min-height:42px}}
+ #pairStar{background:#1d3b42;color:#cff5e8;gap:.42em;min-width:7.55em;min-height:3.24em}
+ #pairStar svg{height:1.25em;width:1.25em;fill:#ffe7ad}
+ #pairStar:hover{background:#22515b}
+ .row{justify-content:flex-end}
+ header{position:relative;flex-wrap:wrap;gap:.36em 1em}
+ @media(max-width:870px){footer{gap:.63em}footer nav:first-child{margin-inline:0}#pairStar{padding-inline:.94em}}
+ @media(max-width:540px){main{width:97vw}footer{gap:.53em}header{padding:0 .71em .67em}#pairStar{min-width:5.66em;padding-inline:.64em}.legend{font-size:.81em}footer nav:first-child{flex-basis:100%;justify-content:center}footer #trigger{min-width:6em;padding-inline:1em}}
+ @media(max-width:430px){header .row{font-size:.83em}h1{font-size:1.07em}header{padding-inline:.45em}.row{gap:.3em}#trigger svg,#pairStar svg{display:none}#pairStar{min-width:5.24em}}
+ @media(max-width:365px){button{padding-inline:.46em}footer #trigger{min-width:4.87em;padding-inline:.61em}.row{width:100%;justify-content:center}}
+ @media(max-height:540px) and (orientation:landscape){header{padding-bottom:2px}footer{flex-wrap:nowrap;gap:.42em}button,#trigger,#pairStar{padding:.25em .62em;min-height:38px;font-size:13px}#trigger,#pairStar{min-width:auto}main{width:min(97vw,calc((100vh - 104px)*3.49))}}
+ @media(max-height:540px) and (max-width:702px) and (orientation:landscape){#trigger svg,#pairStar svg{display:none}button,#trigger,#pairStar{font-size:12px;padding-inline:.43em}footer nav:first-child{flex-basis:auto}footer{gap:5px;max-width:100%}#trigger,#pairStar{min-width:0}}
+ @media(min-aspect-ratio:2/1) and (min-height:541px){
+    body{font-size:clamp(14px,2.3vh,19px)}
+    main{width:min(96vw,calc((100vh - 199px)*3.435));padding:.45em 0 .61em}
+    header{padding-bottom:.54em}footer{padding:.69em .4em .2em}.legend{display:none}
+    .hint{margin:0;font-size:.9em}.hint button{min-height:2.24em}
+    #trigger,#pairStar{padding-block:.56em;min-height:44px}
+    nav button{padding-block:.46em}
+ }
+ @media(min-aspect-ratio:2/1) and (min-height:541px) and (max-height:770px){
+    .hint{display:none}main{width:min(96vw,calc((100vh - 137px)*3.43))}
+ }
+ #quickRestore{padding:.31em .77em;font-size:.92em;background:#134139;color:#d9f7e8}
+ #quickRestore[hidden]{display:none}
  </style></head>
 <body>
 <main>
-<header><h1>一路有你 · 双屏联动</h1><div class="row" role="status"><i id="light"></i><span id="signal">等待两屏就绪</span></div></header>
+<header><h1>一路有你 · 双屏联动</h1><div class="row" role="status"><i id="light"></i><span id="signal">等待两屏就绪</span><button id="quickRestore" hidden>恢复左右屏</button></div></header>
 <div class="panes"><iframe id="left" name="cinema-left" title="中控屏" allow="fullscreen"></iframe><iframe id="right" name="cinema-right" title="副驾屏" allow="fullscreen"></iframe></div>
 <div class="legend"><span>中控 · 左屏</span><span>副驾 · 右屏</span></div>
 <footer><nav aria-label="双屏主题">
 <button data-scene="x" aria-pressed="true">圣诞夜</button><button data-scene="n">跨年烟花</button><button data-scene="c">新车初见</button><button data-scene="b">生日快乐</button>
-</nav><nav aria-label="演出时长"><button data-length="18" aria-pressed="true">18 秒</button><button data-length="36" aria-pressed="false">36 秒</button></nav><button id="trigger" disabled><svg viewBox="0 0 24 24"><rect x="2.8" y="6.2" width="18.4" height="14.2" rx="3"/><path d="m8 6 1.6-2.4h4.8L16 6"/><circle cx="12" cy="13" r="3.7"/></svg><span>一起拍</span></button></footer>
-<p class="hint" id="hint">轻点任一屏可唤回菜单，切换主题和拍摄会同步。<button id="restore">恢复左右屏</button></p>
+</nav><nav aria-label="演出时长"><button data-length="18" aria-pressed="true">18 秒</button><button data-length="36" aria-pressed="false">36 秒</button></nav><button id="pairStar" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 0C11 8 12 10 21 11C12 12 11 14 10 23C9 14 8 12 0 11C8 10 9 8 10 0M20 0L21 3L24 4L21 5L20 8L19 5L16 4L19 3Z"/></svg><span>送星星</span></button><button id="trigger" disabled><svg viewBox="0 0 24 24"><rect x="2.8" y="6.2" width="18.4" height="14.2" rx="3"/><path d="m8 6 1.6-2.4h4.8L16 6"/><circle cx="12" cy="13" r="3.7"/></svg><span>一起拍</span></button></footer>
+<p class="hint" id="hint"><span id="playHint">点理想同学，一起飞进星海。</span> 点空白处打开菜单，可在「定制」里换帽色。<button id="restore">恢复左右屏</button></p>
 </main>
 <script>
 (()=>{
@@ -47,14 +71,19 @@
  const target=location.origin,source='./';
  const screens=[l,r],labels=[...document.querySelectorAll('[data-scene]')],seen=[null,null];
  const lengths=[...document.querySelectorAll('[data-length]')];
- let filming=false,last='',span=18;
+ let filming=false,testing=false,last='',span=18;
  function send(i,what){screens[i].contentWindow.postMessage({bus:'yilu.control',...what},target)}
  function refresh(){
    const [a,b]=seen,both=a&&b,up=both&&a.role==='l'&&b.role==='r'&&a.connected&&b.connected&&a.scene===b.scene;
    const state=up?(a.edit||b.edit?'正在编辑题字':a.film&&b.film?'双屏拍摄中':'双屏已连接'):both?'等待两屏连接':'等待两屏就绪';
    if(state!==last){$('signal').textContent=state;last=state}
+   $('quickRestore').hidden=!both||a.role==='l'&&b.role==='r';
    filming=!!(a?.film||b?.film);
+   testing=up&&!filming&&!!(a.testing||b.testing);
    $('trigger').disabled=!up||a.edit||b.edit;
+   $('pairStar').disabled=!up||a.edit||b.edit||filming;
+   $('pairStar').querySelector('span').textContent=testing?'退出预演':({x:a?.gifts?'礼盒起飞':'送星星',n:'一起倒数',c:'飞越新车',b:'传递心愿'})[a?.scene]||'礼盒起飞';
+   $('playHint').textContent=filming?'拍摄中跟随剧情自动表演。':testing?'正在预演跨年倒数与烟花。':({x:a?.gifts?'点公仔，跟礼盒一起飞。':'点公仔，送星星到树顶。',n:'点公仔，陪你倒数迎新年。',c:'点公仔，亮灯后飞越车顶。',b:'点公仔送出心愿，再点它就飞回来。'})[a?.scene]||'';
    $('trigger').querySelector('span').textContent=filming?'结束拍摄':'一起拍';
    for(const el of lengths)el.disabled=filming||!up;
    document.body.classList.toggle('synced',!!up);
@@ -74,9 +103,11 @@
    span=Number(btn.dataset.length);
    lengths.forEach(el=>el.setAttribute('aria-pressed',String(btn===el)))
  });
+
+ $('pairStar').onclick=()=>send(0,testing?{stopClock:true}:{star:true});
  $('trigger').onclick=()=>send(0,{take:!filming,span});
- $('restore').onclick=()=>{screens.forEach((el,i)=>send(i,{role:i?'r':'l'}))};
- window.addEventListener('keydown',e=>{if(e.key==='Escape'&&filming)send(0,{take:false})});
+ $('quickRestore').onclick=$('restore').onclick=()=>{screens.forEach((el,i)=>send(i,{role:i?'r':'l'}))};
+ window.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(filming)send(0,{take:false});else if(testing)send(0,{stopClock:true})});
  const entry=new URLSearchParams(location.search).get('start');
  const scene=['n','c','b'].includes(entry)?entry:'x';
  refresh();l.src=source+'#'+scene+'l';r.src=source+'#'+scene+'r';
