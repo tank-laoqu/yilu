@@ -510,7 +510,7 @@ body[data-theme=c][data-color="1"]{--tone:#c7f6eb;--lit:var(--tone)}
 #panel #screens .pair{gap:.52em;margin-top:.66em}
 #panel #screens .pair button{padding:0 .35em;min-width:0;font-size:.935em}
 #panel #screens p{margin:.65em 0 .37em}
-#panel #pairPlay,#panel #startTake{width:100%;height:3.04em}
+#panel #startTake{width:100%;height:3.04em}
 #pairSignal{display:flex;align-items:center;gap:.54em;margin:1em 0 .34em}
 #panel #pairState{font-size:.95em;color:#c9e1ea;font-weight:500;line-height:1.45}
 #signalLight{width:.55em;height:.55em;background:#e9cf9c;border-radius:50%;box-shadow:0 0 1em #eba0575a;flex:none}
@@ -677,6 +677,57 @@ body[data-theme=c] #panel #colors{display:grid;grid-template-columns:repeat(2,1f
  #panel #hats button:before{display:none}
 
 }
+/* Only the layout sheet shows status. Keep the artwork free of diagnostics. */
+#panel #duetMeter{background:linear-gradient(110deg,#b9ede70a,#bddeff0a);border-radius:.94em;padding:.87em 1em .49em;margin:.64em 0 .75em;border:1px solid #d2e7ff1c}
+.duetCaptions{display:flex;align-items:center;justify-content:space-between;gap:.5em;line-height:1.4}
+#duetTime,#duetCode{font:500 .88em/1.4 Plain,system-ui;font-variant-numeric:tabular-nums;color:#d1e2ed;white-space:nowrap}
+#duetCue{font-size:.925em;color:#eef7fb}
+.duetRail{height:3px;margin:.69em 0 .44em;border-radius:4px;background:#a1bbc333;overflow:hidden}
+#duetFill{display:block;height:100%;background:linear-gradient(90deg,#95ddd3,#fce3ad);transform-origin:0 0;transform:scaleX(0)}
+#panel #defaultPair{color:var(--tone);background:none;border:0;font-size:.86em;padding:.37em .05em .37em .5em;min-height:34px}
+#panel #pairInfo{margin:.34em 0 .84em;line-height:1.55}
+#panel .soundSwitch{display:flex;align-items:center;justify-content:space-between;gap:.4em;padding:.4em .45em;cursor:pointer;min-height:44px}
+#panel .soundSwitch input{flex-shrink:0}
+#panel #pairSignal[data-status=clock] #signalLight,#panel #pairSignal[data-status=offline] #signalLight{background:#a9d7ff;box-shadow:0 0 10px #5fb5ff6b}
+#panel #joinTake{width:100%;margin-bottom:.46em;min-height:2.65em;color:var(--tone)}
+#panel .takeFoot:has(#joinTake:not([hidden])){position:static}
+@media(max-height:510px){
+ #panel #duetMeter{padding:.56em .69em .32em;margin:.5em 0}
+ #panel #pairSignal{margin-top:.75em}
+ #panel #pairInfo{font-size:.88em}
+}
+#pairSignal[data-status=duplicate] #signalLight{background:#ff927e}
+#panel #pairSignal[data-status=duplicate] #pairState{color:#ffceab}
+@media(max-height:636px) and (orientation:landscape){
+ #panel #studio:has(#joinTake:not([hidden])) .takeCover{min-height:0;padding:.61em .88em}
+ #panel #studio:has(#joinTake:not([hidden])) .takeCover>div{display:flex;gap:.75em;align-items:baseline}
+ #panel #studio:has(#joinTake:not([hidden])) .takeCover strong{font-size:1.04em;margin:0}
+ #panel #studio:has(#joinTake:not([hidden])) #durations{margin-top:.64em}
+ #panel #studio .score{margin:.71em 0 .54em}
+ #panel #duo h2{margin-top:.65em}
+ #panel #layouts button{min-height:3.7em}
+ #panel #duetMeter{margin:.5em 0}
+ #panel #duo #pairInfo{margin:.37em 0 .52em}
+}
+@media(max-height:469px) and (orientation:landscape){
+ #panel #duo h2{display:none}
+ #panel #layouts button{min-height:40px;flex-direction:row;gap:.54em}
+ #panel #duo .pair{margin-top:.45em}
+ #panel #duo #pairSignal{margin-top:.51em}
+ #panel #duo #duetMeter{margin:.42em 0}
+ #panel #duo #pairInfo{font-size:13px;line-height:1.45;letter-spacing:0}
+ #panel #studio:has(#joinTake:not([hidden])) .takeCover{display:none}
+ #panel #studio #takeHint{font-size:13px}
+ #panel #studio:has(#joinTake:not([hidden])) .takeFoot{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin:0;padding:.36em 0 0;background:none}
+ #panel #studio:has(#joinTake:not([hidden])) .takeFoot button{white-space:normal;font-size:14px;letter-spacing:0;line-height:1.42;height:auto;min-height:45px;margin:0;padding:.43em .44em}
+ #panel #studio:has(#joinTake:not([hidden])) .takeFoot svg{display:none}
+}
+@media(max-height:365px) and (orientation:landscape){
+ #panel #layouts .displayIcon{display:none}
+ #panel #duo #pairInfo{margin-block:.25em}
+ #panel #screens:has(#duetMeter:not([hidden])) #layouts{margin-bottom:.3em}
+ #panel #studio:has(#joinTake:not([hidden])) .score{display:none}
+}
 </style>
 </head>
 <body>
@@ -699,7 +750,6 @@ body[data-theme=c] #panel #colors{display:grid;grid-template-columns:repeat(2,1f
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12q10-14 20 0Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13m8-13v13" stroke-width="3.4"/></symbol>
-<symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4 20 12 6.5 20z"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
@@ -712,7 +762,7 @@ body[data-theme=c] #panel #colors{display:grid;grid-template-columns:repeat(2,1f
 <div id="dim"></div><div id="seam" hidden></div>
 </main>
 <div id="interaction" role="button" tabindex="0" aria-label="轻触夜空放烟花或唤回菜单，拖动树身旋转圣诞树"></div>
-<header id="menu" aria-label="快捷操作">
+<header id="menu" class="away" aria-label="快捷操作">
 <nav id="dock" aria-label="场景与拍摄">
 <button id="themeBtn" aria-label="选择主题"><svg aria-hidden="true"><use href="#i-wish"/></svg><span id="themeName">圣诞夜</span><svg aria-hidden="true"><use href="#i-up"/></svg></button>
 <button id="screenBtn" aria-label="屏幕布局"><svg aria-hidden="true"><use href="#i-layout"/></svg><span>屏幕</span></button><button id="customBtn" ><svg aria-hidden="true"><use href="#i-tune"/></svg><span>定制</span></button><button id="filmBtn" ><svg aria-hidden="true"><use href="#i-camera"/></svg><span>拍同款</span></button>
@@ -768,7 +818,7 @@ body[data-theme=c] #panel #colors{display:grid;grid-template-columns:repeat(2,1f
       <label>纯景拍摄<input type="checkbox" id="bareTake"></label>
     </div>
     <p id="takeHint" class="caption"></p>
-    <div class="takeFoot"><button class="gold" id="startTake"><svg aria-hidden="true"><use href="#i-camera"/></svg><span>开始倒数</span></button></div>
+    <div class="takeFoot"><button id="joinTake" hidden>跟拍当前进度</button><button class="gold" id="startTake"><svg aria-hidden="true"><use href="#i-camera"/></svg><span>开始倒数</span></button></div>
   </section>
   <section id="screens" hidden>
     <div id="layouts" role="group" aria-label="屏幕组合">
@@ -780,10 +830,14 @@ body[data-theme=c] #panel #colors{display:grid;grid-template-columns:repeat(2,1f
       <h2>这块屏幕在哪边？</h2>
       <div class="pair" id="sides"><button data-view="l"><span class="displayIcon left"></span>中控 · 左</button><button data-view="r"><span class="displayIcon right"></span>副驾 · 右</button></div>
       <div id="pairSignal"><span id="signalLight"></span><strong id="pairState" role="status"></strong></div>
+      <div id="duetMeter" hidden>
+        <div class="duetCaptions"><span id="duetCue"></span><span id="duetTime"></span></div>
+        <div class="duetRail" aria-hidden="true"><i id="duetFill"></i></div>
+        <div class="duetCaptions"><span id="duetCode"></span><button id="defaultPair">统一为标准样式</button></div>
+      </div>
       <p id="pairInfo" class="caption"></p>
       <div class="pair" id="pairCopy"><button id="leftCopy">复制中控链接</button><button id="rightCopy">复制副驾链接</button></div>
       <p class="caption" id="pairedNote">链接带有当前题字。两边窗口尽量一样大，音乐只需开一边。</p>
-      <button class="gold" id="pairPlay">开始联动</button>
     </div>
     <p class="caption" id="layoutInfo"></p>
     <div class="pair screenRow"><button data-view="a">自动适配</button><button data-view="p"><svg aria-hidden="true"><use href="#i-eye"/></svg>预览双屏</button></div>
@@ -832,11 +886,11 @@ body[data-theme=c] #panel #colors{display:grid;grid-template-columns:repeat(2,1f
     <div id="nowPlaying"><div class="record"><svg><use href="#i-music"/></svg></div><div><h2 id="trackName"></h2><small id="trackStatus"></small></div></div>
     <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" multiple id="filePick" hidden>
     <div id="trackSeek" hidden><input id="playHead" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度"><div class="line caption"><span id="elapsed">0:00</span><span id="lengthTime">0:00</span></div></div>
-    <div class="pair"><button id="transport" class="gold">播放</button><button id="pick">选择本地音乐</button></div>
+    <div class="pair"><label class="soundSwitch">背景音乐<input type="checkbox" role="switch" id="transport"></label><button id="pick">选择本地音乐</button></div>
     <div id="playlistBox" hidden><div class="pair"><button id="cycle">单曲循环</button><button id="removeSong">清空歌单</button></div><div id="playlist"></div></div>
     <div class="rule"></div>
     <label class="range">网页音量<input type="range" min="0" max="100" step="1" value="65" id="volume"><output id="level">65%</output></label>
-    <p class="caption" id="audioHelp">可多选本地歌曲。只在当前页面播放，刷新后需重选，不上传或写入分享链接。双屏只开一边。若车机不支持选文件，可用车载音乐。</p>
+    <p class="caption" id="audioHelp">画面自动开始，音乐默认关闭。双屏只需在一边开声音。可多选本地歌曲，仅在本页使用，刷新后需重选。若车机不支持选文件，可用车载音乐。</p>
   </section>
   <section id="controls" hidden>
     <div id="cakeBox" hidden>
@@ -943,7 +997,7 @@ body[data-theme=c] #panel #colors{display:grid;grid-template-columns:repeat(2,1f
    const base={scene,view:'a',color:0,logo:true,hat:0,look:0,verse:presets[scene][0],sign:'',dream:true,lights:true,turn:true,particles:scene==='x'?3:1,period:18,sky:scene!=='x',clock:true};
    if(scene==='x')return {...base,shape:0,font:0};
    if(scene==='n')base.clock=false;
-   return {...base,starry:false,cake:0,loopWish:false,display:0,drone:'',title:'',sub:'',font:2,model:0,date:'',who:'',angle:0,plate:'',ribbon:false,numeral:true,period:scene==='c'?15:18};
+   return {...base,starry:false,cake:0,loopWish:false,holdCake:false,display:0,drone:'',title:'',sub:'',font:2,model:0,date:'',who:'',angle:0,plate:'',ribbon:false,numeral:true,period:scene==='c'?15:18};
   }
   const safeText = (s,cap) => typeof s==='string' ? Array.from(s.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069\u200b\uFEFF]/g,'') .trim()).slice(0,cap).map(c=>c.length===1&&/^[\uD800-\uDFFF]$/.test(c)?'�':c).join('') : '';
   function clean(obj) {
@@ -967,7 +1021,7 @@ body[data-theme=c] #panel #colors{display:grid;grid-template-columns:repeat(2,1f
     if(o.scene!=='x'){
       if(typeof obj.title==='string')o.title=safeText(obj.title,22);
       if(o.scene==='c'&&obj.color===3)o.color=3;
-      if(o.scene==='b'){o.cake=obj.cake===1?1:0;o.loopWish=obj.loopWish===true}
+      if(o.scene==='b'){o.cake=obj.cake===1?1:0;o.loopWish=obj.loopWish===true;o.holdCake=obj.holdCake===true&&!o.loopWish}
       if(o.scene==='n'){if([0,1,2,3].includes(obj.display))o.display=obj.display;o.drone=safeText(obj.drone,6)}
       if(o.scene==='c'||o.scene==='b'){
         if(typeof obj.starry==='boolean')o.starry=obj.starry;
@@ -987,7 +1041,7 @@ body[data-theme=c] #panel #colors{display:grid;grid-template-columns:repeat(2,1f
   function encode(o) {
     o=clean(o);
     const d=empty(o.scene), obj={};
-    ['color','starry','logo','hat','look','dream','verse','sign','lights','turn','particles','period','sky','clock','shape','title','font','sub','model','date','who','angle','plate','ribbon','numeral','cake','loopWish','display','drone'].forEach(k=>{ if(o[k]!==d[k])obj[k]=o[k] });
+    ['color','starry','logo','hat','look','dream','verse','sign','lights','turn','particles','period','sky','clock','shape','title','font','sub','model','date','who','angle','plate','ribbon','numeral','cake','loopWish','holdCake','display','drone'].forEach(k=>{ if(o[k]!==d[k])obj[k]=o[k] });
     let code=o.scene+(o.view==='a'?'':o.view);
     if(Object.keys(obj).length) code+='.'+btoa(encodeURIComponent(JSON.stringify(obj)).replace(/%([0-9A-F]{2})/g,(_,c)=>String.fromCharCode(parseInt(c,16)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
     return '#'+code;
@@ -3818,6 +3872,7 @@ W.Wish.Gifts=Gifts;
       this.fire.touch(x,y,time,f);return 'sky';
    }
    render(t,real,clock,paused){
+      clock=W.Duet.forArt(clock);
       const f=this.f;if(!f)return;
       const o=this.opts,p=hues[o.color],g=this.sky,front=this.glint;
       const choice=o.color,lite=this.lite,sprites=this.sprites[choice];
@@ -3843,7 +3898,12 @@ W.Wish.Gifts=Gifts;
       const tree=o.scene==='x'&&f.drawTree;
       const quiet=magic?pose.grounded:1;
       const dust=tree&&o.particles>0&&quiet>.01;
-      if(tree||magic)this.freezeAngle=this.spin.at(real,o.period,o.turn&&!paused&&!this.dragging);
+      if(tree||magic){
+        // Recompute the actual bearing after a dropped frame, pause or tab restore.
+        if(f.dual&&(clock.duet||clock.take)&&!this.dragging)this.freezeAngle=o.turn?(real%o.period)/o.period*tau:0;
+        else if(!f.dual||!clock.duet&&!clock.take)this.freezeAngle=this.spin.at(real,o.period,o.turn&&!paused&&!this.dragging);
+        if(!Number.isFinite(this.freezeAngle))this.freezeAngle=0;
+      }
       const azimuth=this.freezeAngle+this.shift;
       if(dust){
         if(!this.stardust)this.stardust=new W.Stardust();
@@ -4618,7 +4678,10 @@ A.draw=(a,t,clock,paused)=>{
  W.North.sky(a,g,t,clock,phase);
  if(k==='b')W.North.birthday(a,g,front,t,clock,phase);
  if(k==='c')A.car(a,g,front,t,clock,phase);
- if(k==='n')W.North.midnight(a,g,front,t,clock,phase);
+ if(k==='n'){
+   W.North.midnight(a,g,front,t,clock,phase);
+   if(clock.duet?.guided)phase.title*=1-A.s(34.54,35.99,clock.duet.q);
+ }
  W.Encore.paint(a,g,front,t,clock,phase);
  W.North.near(a,front,t,phase);
  const p=F.swatches[o.color%3];
@@ -4960,7 +5023,7 @@ A.birthdayTime=(a,t,c)=>{
     a.rewind=null
  }
  if(a.letterPreview)age=12;
- let sea=s(.29,1.77,age),whale=s(6.055,7.52,age),returning=o.loopWish&&!c.take?s(21.6,24.1,age):0;
+ let sea=s(.29,1.77,age),whale=s(6.055,7.52,age),returning=c.duet?.guided?s(23.72,26.04,age):o.loopWish&&!c.take?s(21.6,24.1,age):0;
  const reveal=age>5.85&&returning<.73;
  const title=(reveal?s(6.75,8.48,age)*s(.62,.04,returning):max(s(1.17,.05,age),s(.75,1,returning)))*(c.take?c.take.opacity:1);
  a.greetingVisible=!a.letterPreview&&age>7&&returning<.5;
@@ -5173,14 +5236,19 @@ A.driveAge=(a,t,c)=>{
  const {opts:o,car}=a;
  if(car.start==null)car.start=t;
  const active=c.premiere!=null,age=active?c.premiere:max(0,t-car.start);
- const warm=active?s(1.05,3.25,age):1;
- const title=active?s(2.58,4.22,age):1;
- const lamp=active?s(.145,1.375,age):1;
+ const lastLight=c.duet?1-s(34.25,35.99,age):1;
+ const warm=active?s(1.05,3.25,age)*lastLight:1;
+ const title=active?s(2.58,4.22,age)*lastLight:1;
+ const lamp=active?s(.145,1.375,age)*lastLight:1;
  let az=o.angle;
  if(car.drag!==null)az=car.drag;
  else if(active){
    const delta=o.angle>18?o.angle-36:o.angle;
-   if(c.take){
+   if(c.duet){
+     // Respect the owner's speed and parked angle, including a slow orbit
+     // spanning multiple loops. The next ignition never resets the bearing.
+     if(o.turn)az=o.angle+36*cycle(t,o.period)/o.period;
+   }else if(c.take){
      const long=c.take.span===36;
      const begin=long?5.2:3.65,finish=long?29.42:14;
      if(o.turn)az=travel(age-begin,finish-begin)*(36+delta);
@@ -5463,7 +5531,7 @@ A.car=(a,g,front,t,c,p)=>{
     $('removeSong').onclick=()=>this.forget();
     $('ambient').onclick=()=>{if(this.source==='theme')return;this.stop();this.source='theme';this.warning='';this.ui()};
     $('mine').onclick=()=>{if(!this.files.length){$('filePick').click();return}if(this.source!=='local'){this.stop();this.source='local';this.ui()}};
-    $('transport').onclick=()=>this.toggle();
+    $('transport').onchange=()=>{if($('transport').checked)this.start(this.scene);else this.stop()};
     $('playHead').oninput=()=>{if(Number.isFinite(this.media.duration))this.media.currentTime=this.media.duration*Number($('playHead').value)/1000;this.seekUI()};
     $('volume').oninput=()=>{
       const v=this.volume=+$('volume').value/100;$('level').textContent=Math.round(v*100)+'%';
@@ -5486,9 +5554,9 @@ A.car=(a,g,front,t,c,p)=>{
     $('audioBtn').setAttribute('aria-pressed',String(active));
     $('ambient').setAttribute('aria-pressed',String(!local));$('mine').setAttribute('aria-pressed',String(local));
     $('trackName').textContent=local&&this.files[this.index]?this.files[this.index].name:names[this.scene];
-    $('trackStatus').textContent=this.warning||(active?'正在播放':'已暂停')+(local?'  ·  本地音乐':'  ·  主题旋律');
+    $('trackStatus').textContent=this.warning||(active?'正在播放':'声音已关闭')+(local?'  ·  本地音乐':'  ·  主题旋律');
     $('nowPlaying').querySelector('.record').classList.toggle('playing',active);
-    $('transport').textContent=active?'暂停':'播放';$('pick').textContent=this.files.length?'更换本地音乐':'选择本地音乐';
+    $('transport').checked=active;$('pick').textContent=this.files.length?'更换本地音乐':'选择本地音乐';
     $('cycle').textContent=this.loop?'单曲循环':'列表循环';
     $('playlistBox').hidden=!local;$('trackSeek').hidden=!local;
     const list=$('playlist');
@@ -5515,13 +5583,13 @@ A.car=(a,g,front,t,c,p)=>{
     this.scene=scene;const token=++this.rev;this.warning='';
     try{
       if(this.source==='local'){
-        if(!this.src)return false;
+        if(!this.src){this.fail('请先选择本地音乐。');return false}
         this.media.loop=this.loop;await this.media.play();
-      }else if(!await this.melody.start(scene))return false;
+      }else if(!await this.melody.start(scene)){if(token===this.rev)this.fail('当前环境未开启声音，画面不受影响。');return false}
       if(token!==this.rev)return false;
       this.playing=true;this.ui();return true;
     }catch(e){
-      if(token===this.rev)this.fail(this.source==='local'?'播放失败，请选择可用的音频文件。':'浏览器未开启声音，请再次点击播放。');
+      if(token===this.rev)this.fail(this.source==='local'?'播放失败，请选择可用的音频文件。':'浏览器未开启声音，画面不受影响。');
       return false;
     }
   }
@@ -5565,9 +5633,11 @@ const flight36=[[0,0],[8.56,8.56],[10.2,8.9],[12.26,10.98],[16.16,13.92],[18.42,
 const birthday18=[[0,-1],[2.95,0],[6.48,3.5],[8.91,6.05],[11.32,8.48],[18,15.16]];
 const birthday36=[[0,-1],[6,0],[9.88,2.93],[14,6.16],[16.74,8.54],[36,27.8]];
 function frame(o,take,ms){
- const elapsed=(ms-take.at)*.001,span=take.span,long=span===36;
- const loop=floor(max(0,elapsed)/span),q=max(0,elapsed)-loop*span;
- const clock=W.timeAt(take.at);
+ // Reduce in integer milliseconds before converting to seconds. Joining
+ // many loops later yields identical inputs even at a section boundary.
+ const delta=ms-take.at,elapsed=delta/1000,span=take.span,long=span===36;
+ const loop=floor(max(0,delta)/(span*1000)),q=(max(0,delta)%(span*1000))/1000;
+ const clock=W.timeAt(take.follow?ms:take.at);
  const film=clock.take={span,q,loop,bare:take.bare,pre:elapsed<0,remaining:span-q,elapsed};
  // Movement gets a small local epoch, avoiding precision loss in particle shaders.
  film.t=108+q;
@@ -5598,6 +5668,74 @@ function valid(t,ms){
    Number.isSafeInteger(t.at)&&t.at-ms<=39000&&ms-t.at<(t.repeat?86400000:t.span*1000+1000))
 }
 W.Cinema={names,index,sheet,frame,valid};
+})(window.Winter);
+
+</script>
+<script>
+/* A dashboard's two browsers may have separate profiles. The automatic show
+   is a pure function of civil time, independent of tab creation and FPS.
+   No timer, shared storage, peer handshake or server is required to join. */
+(function(W){
+  'use strict';
+  const span=36,cycleMs=span*1000;
+  function mark(ms,seconds=span){
+    const size=seconds*1000;
+    const elapsed=((Math.floor(ms)%size)+size)%size;
+    return {at:Math.floor(ms)-elapsed,span:seconds,ms:elapsed,q:elapsed/1000};
+  }
+  // A clock face for the real year always wins over a simulated countdown.
+  function realYear(o,wall){
+    return o.scene==='n' && (o.clock||!o.sky||(wall.delta<=60&&wall.delta>-60))
+  }
+  function frame(o,ms){
+    const tick=mark(ms),wall=W.timeAt(ms);
+    const liveNewYear=realYear(o,wall);
+    const guided=!(liveNewYear||o.scene==='x'&&o.particles===3&&o.shape!==0||
+                   o.scene==='b'&&o.holdCake);
+    const out=guided?W.Cinema.frame(o,{at:tick.at,span,bare:o.look===2},ms):wall;
+    const duet=guided?out.take:{span,q:tick.q,elapsed:tick.q,bare:false,pre:false};
+    delete out.take;
+    Object.assign(duet,tick,{guided,liveNewYear,auto:true});
+    // Auto-play has no opening slate. The inscription is already there
+    // when a new Christmas or birthday cycle starts.
+    if(guided&&(o.scene==='x'||o.scene==='b')&&tick.q<2)duet.opacity=1;
+    out.duet=duet;out.preview=false;
+    if(!guided){out.preview=false;out.premiere=null}
+    // Retain real calendar data on Christmas, delivery and birthday screens.
+    if(guided&&o.scene!=='n')Object.assign(out,{year:wall.year,seconds:wall.seconds,parts:wall.parts,mark:wall.mark,delta:wall.delta,midnight:wall.midnight,arrived:wall.arrived});
+    return out
+  }
+  // The rendering score is shared with the film, but does not put the UI
+  // into recording mode. The owner can still touch, edit, pause and save.
+  function forArt(clock){
+    return clock.duet?.guided?{...clock,take:clock.duet}:clock
+  }
+  function chapter(o,tick){
+    if(tick.liveNewYear)return '实时时钟';
+    if(!tick.guided)return o.scene==='b'?'等待许愿':['星愿','树形','爱心','星海'][o.shape]||'星愿';
+    const cues=W.Cinema.sheet(o,span).cues;
+    let name=cues[0][1];
+    for(const [start,text] of cues)if(tick.q>=start)name=text;
+    return name
+  }
+  // Fold non-personal display switches only. The short label helps the owner
+  // compare screens by sight and never identifies a device or a person.
+  function style(o){
+    const names=['color','logo','hat','look','dream','lights','sky','font'].concat({
+       x:['particles','shape','period','turn'],n:['display','numeral','clock'],
+       c:['model','starry','angle','period','turn','ribbon'],b:['cake','starry','holdCake']
+    }[o.scene]);
+    const data={scene:o.scene};
+    for(const k of names)data[k]=o[k];
+    return data
+  }
+  function code(o){
+    const value=JSON.stringify(style(o));
+    let n=0;
+    for(let i=0;i<value.length;i++)n=(n*31+value.charCodeAt(i))%10000;
+    return String(n).padStart(4,'0')
+  }
+  W.Duet={span,cycleMs,mark,frame,realYear,forArt,chapter,style,code};
 })(window.Winter);
 
 </script>
@@ -6978,17 +7116,17 @@ W.North.bodywork=(a,g,img,box,t,p)=>{
 
 </script>
 <script>
-/* Static hosting. Only local screen contexts exchange settings. */
+/* Optional same-device controls. Automatic playback never reads this channel.
+   No clock server, message relay, account, tracking or remote network call. */
 (function(W){
 'use strict';
 W.screenLink=function(){
- const pipe={onmessage:null,transport:'clock'};
- const inPair=window.parent!==window&&['cinema-left','cinema-right'].includes(window.name);
- const room=location.pathname.replace(/index\.html$/,'')+(inPair?'@viewer':'');
- const key='yilu3.cinema.local.v2:'+room;
- const seqs=new Map();
+ const viewer=window.parent!==window&&['cinema-left','cinema-right'].includes(window.name);
+ const separate=viewer&&new URLSearchParams(location.search).get('separate')==='1';
+ const pipe={onmessage:null,transport:'clock',separate,words:false};
+ const key='yilu3.duet.1:'+location.pathname.replace(/index\.html$/,'')+(viewer?'@viewer':'');
+ const home=location.origin,seqs=new Map();
  let seq=0,bc=null;
- const gallery=inPair,home=location.origin;
  function receive(d,via){
    if(!d||typeof d!=='object'||d.room!==key||typeof d.token!=='string'||!Number.isSafeInteger(d.seq))return;
    if(d.seq<=(seqs.get(d.token)||0))return;
@@ -6997,26 +7135,32 @@ W.screenLink=function(){
    pipe.transport=via;
    if(pipe.onmessage)pipe.onmessage({data:d})
  }
- try{
-   if(!gallery&&window.BroadcastChannel){bc=new BroadcastChannel(key);bc.onmessage=e=>receive(e.data,'本机窗口')}
- }catch(e){}
- // Each preview pair is private to its containing window, even with two previews open.
- if(gallery)window.addEventListener('message',e=>{
-   if(e.source===window.parent&&e.origin===home&&e.data?.bus==='yilu.preview')receive(e.data.packet,'双屏演示')
- });
- if(!bc&&!gallery){
-   window.addEventListener('storage',e=>{
+ // The independent viewer does not even register a receiver.
+ if(separate){pipe.postMessage=()=>{};return pipe}
+ if(viewer){
+   pipe.words=true;
+   window.addEventListener('message',e=>{
+     if(e.source===window.parent&&e.origin===home&&e.data?.bus==='yilu.preview')receive(e.data.packet,'本地双屏')
+   })
+ }else{
+   try{
+     if(window.BroadcastChannel){
+       bc=new BroadcastChannel(key);bc.onmessage=e=>receive(e.data,'本机窗口');pipe.words=true
+     }
+   }catch(_){}
+   if(!bc)window.addEventListener('storage',e=>{
      if(e.key===key&&e.newValue)try{receive(JSON.parse(e.newValue),'本机窗口')}catch(_){}
    })
  }
  pipe.postMessage=d=>{
     const packet={...d,seq:++seq,room:key};
-    if(bc)try{bc.postMessage(packet)}catch(_){}
-    if(gallery)window.parent.postMessage({bus:'yilu.preview',packet},home);
-    // Private copy is never placed in shared storage, even briefly.
-    if(!bc&&!gallery&&d.action!=='words')try{localStorage.setItem(key,JSON.stringify(packet));localStorage.removeItem(key)}catch(_){}
+    if(viewer)window.parent.postMessage({bus:'yilu.preview',packet},home);
+    else if(bc){try{bc.postMessage(packet)}catch(_){}}
+    else if(d.action!=='words')try{
+      localStorage.setItem(key,JSON.stringify(packet));localStorage.removeItem(key)
+    }catch(_){}
  };
- window.addEventListener('pagehide',e=>{if(!e.persisted){if(bc)bc.close()}});
+ window.addEventListener('pagehide',e=>{if(!e.persisted&&bc)bc.close()});
  return pipe
 };
 })(window.Winter);
@@ -7486,7 +7630,8 @@ function birthday(a,z,p,t,c){
    c.premiere!=null?c.premiere+(friend.at==null?0:1.85):b.age;
  let trip=pass&&!c.take?passage((t*1000-pass.at)/1000,pass.from,pass.to):
    passage(time,0,1,(friend.at!=null||c.take)?.55:.09);
- if(!pass&&!guided||a.letterPreview||b.rest&&a.rewind!=null)trip=passage(-1);
+ // Complete two full round trips before the next automatic candle sequence.
+ if(!pass&&!guided||a.letterPreview||b.rest&&a.rewind!=null||c.duet&&time>=28.61)trip=passage(-1);
  if(!pass&&!c.take&&a.opts.loopWish&&b.age>=28.6)trip=passage(-1);
  const {progress:v,to,fraction:u,arrive}=trip;
  const k=(a.opts.cake?rose:ice);
@@ -7537,7 +7682,7 @@ function midnight(a,z,p,t,c){
    const high=count[1]-unit*(.102*kick+.022*s(-4,0,q)*kick);
    const bob=[count[0]+.021*unit*sin(PI*q),high,count[2]*(1+.13*kick)];
    const at=n=>[mix(foot[0],bob[0],s(0,1,n))+unit*.043*sin(n*PI),mix(foot[1],bob[1],s(0,1,n)),mix(foot[2],bob[2],s(0,1,n))];
-   return {...base,tag:'count',at,u:c.take?1.5:(q-start)/.37,spin:-.136*sin(PI*q),cheer:kick,beat:kick,impact:bell(v-.067,.084)*.69}
+   return {...base,tag:'count',at,u:c.duet?s(0,.48,q-start):c.take?1.5:(q-start)/.37,spin:-.136*sin(PI*q),cheer:kick,beat:kick,impact:bell(v-.067,.084)*.69}
  }
  if(phase.active&&q<3.31){
    const middle=m?[[.175,.804,.41,.94],[.37,.675,.602,1.22],[.542,.239,.547,1.11],[.746,.5,.398,.793],[.91,.864,.244,.914]]:
@@ -8240,6 +8385,7 @@ class Companion{
     return !!m&&m.slice&&Math.hypot((x-m.x)/max(26,m.z*.548),(y-m.y)/max(26,m.z*.601))<=1
  }
  draw(a,t,clock){
+    clock=W.Duet.forArt(clock);
     const {f,opts:o}=a,g=a.glint;
     this.stats=null;
     if(!f||clock.take?.pre)return;
@@ -8320,13 +8466,37 @@ W.Companion=Companion;
     if(rehearsal!==null)rehearsalHint=setTimeout(()=>{if(rehearsal!==null)$('endTest').classList.add('faded')},2470)
   }
   let awayTimer,noticeTimer,panel='',draft=null,opening=null,drag=null,skipTap=false;
-  let rehearsal=null,goal=null,premiere=null,paused=!!reduced,eco=read('eco',false)===true;
+  let rehearsal=null,goal=null,premiere=null,paused=false,eco=read('eco',false)===true;
   let low=false,lag=0,duration=0,previous=0,realAt=0,pausedAt=null,angleSpeed=0;
-  const peerWords=new Set(), C=W.Cinema;
+  const peerWords=new Set(), C=W.Cinema, D=W.Duet;
+  const choseStyle=new Set();
+  let manualEnd=0,liveTick=null,lockedSlot=null,lastSoloScene='',lastVisual='';
+  const duoRole=role=>role==='l'||role==='r';
+  const freshVisual=scene=>D.style(W.empty(scene));
+  // A new pair starts from the same visual choices, even in isolated profiles
+  // with different old preferences. Keep personal copy and explicit choices.
+  function standardise(){
+     if(!duoRole(o.view)||tempFromLink||choseStyle.has(o.scene))return;
+     const prev=history.state?.winterDuet;
+     const view=prev?.view===o.view&&prev?.scene===o.scene?D.style(W.clean(prev)):freshVisual(o.scene);
+     o=sceneData[o.scene]=W.clean({...o,...view,loopWish:view.holdCake?false:o.loopWish});
+     if(lastSoloScene)o.hat=hat;
+     if(prev&&prev.scene===o.scene&&prev.view===o.view)choseStyle.add(o.scene);
+  }
+  function rememberVisual(){
+     if(!duoRole(o.view)||tempFromLink||draft)return;
+     const visual={...D.style(o),view:o.view,loopWish:o.loopWish},k=JSON.stringify(visual);
+     if(k===lastVisual)return;
+     try{
+        history.replaceState({...history.state,winterDuet:visual},'',location.pathname+location.search+'#'+o.scene+o.view);
+        lastVisual=k
+     }catch(_){}
+  }
   let take=null,filmStart=null,prevRound=-1,previousPause=false,dualOpen=false,releaseHandle=0;
   let takeSpan=read('takeSpan',18)===36?36:18, repeat=read('repeat',true)!==false, bare=false;
   let joinedAt=0,partnerBusy=false,wasPaired=false;
-  const timeTag=ms=>{const d=new Date(ms);return [d.getHours(),d.getMinutes(),d.getSeconds()].map(W.digits).join(':')};
+  // Use the same label even when the WebViews expose different time zones.
+  const timeTag=ms=>{const d=new Date(ms+28800000);return [d.getUTCHours(),d.getUTCMinutes(),d.getUTCSeconds()].map(W.digits).join(':')};
   let sceneData={},o,linkScene='',brightness=W.clamp(Number(read('brightness',100))||100,40,100),tempFromLink=false;
   const audio=new W.Jukebox(notify);
   const art=new W.Art(name=>notify('背景暂未载入，已切换为星夜。联网后可重新打开。'));
@@ -8334,7 +8504,11 @@ W.Companion=Companion;
   let hat=0,awaitingBuddy=false;
   function saved(scene){
     const base=W.empty(scene),x=read(scene,null);
+    // A fresh birthday entrance runs the whole reveal. Keep explicit
+    // surprise settings and previously shared postcards intact.
+    if(scene==='b')base.loopWish=true;
     if(!x||x.scene!==scene)return base;
+    if(scene==='b'&&x.holdCake===false)x.loopWish=true;
     // Pre-cinema preferences include the former defaults even when no type was chosen.
     if(scene!=='x'&&!Object.prototype.hasOwnProperty.call(x,'look')){
       if(x.font===(scene==='c'?1:0))x.font=base.font;
@@ -8343,7 +8517,7 @@ W.Companion=Companion;
     return W.clean(x);
   }
   function current(){
-     peerWords.clear();const inbound=W.decode(location.hash);
+     peerWords.clear();choseStyle.clear();lastSoloScene=lastVisual='';manualEnd=0;liveTick=null;const inbound=W.decode(location.hash);
      sceneData.x=saved('x');sceneData.n=saved('n');sceneData.c=saved('c');sceneData.b=saved('b');
      linkScene=inbound&&location.hash.includes('.')?inbound.scene:'';
      tempFromLink=!!linkScene;
@@ -8355,18 +8529,22 @@ W.Companion=Companion;
      }
      // A normal entrance starts with the automatic wish show. Keep custom
      // words, palette and other preferences, and honor explicit shared cards.
-     if(!tempFromLink&&o.scene===W.homeScene){
+     if(!duoRole(o.view)&&!tempFromLink&&o.scene===W.homeScene){
        const initial=W.empty(W.homeScene);
        if(o.particles!==initial.particles&&o.period===[68,18,12][o.particles])o.period=initial.period;
        o.particles=initial.particles;
        o.shape=initial.shape;
      }
      sceneData[o.scene]=o;
+     standardise();
      friend.reset();awaitingBuddy=false;
-     hat=(tempFromLink?o.hat:read('hat',0))===1?1:0;
+     hat=(tempFromLink||duoRole(o.view)?o.hat:read('hat',0))===1?1:0;
+     if(duoRole(o.view))lastSoloScene=o.scene;
      for(const data of Object.values(sceneData))data.hat=hat
   }
   function persist(){
+    choseStyle.add(o.scene);
+    rememberVisual();
     if(tempFromLink){route();return}
     const written={...o,view:'a'};
     if(peerWords.has(o.scene)){
@@ -8376,9 +8554,12 @@ W.Companion=Companion;
     save(o.scene,written);
   }
   function route(){
-    // Ordinary theme changes stay in this session. Keep layout on reload.
-    // The share buttons still generate full, explicit links with W.encode.
-    const h=tempFromLink?W.encode(o):(o.view==='a'?'':'#'+o.view);
+    // Reloading a dual screen keeps its theme + side. Never silently add
+    // private text to a regular URL, or remove the marker on a clean card.
+    lastVisual='';
+    if(duoRole(o.view)&&!tempFromLink){rememberVisual();return}
+    let h=tempFromLink?W.encode(o):(o.view==='a'?'':'#'+o.view);
+    if(tempFromLink&&!h.includes('.'))h+='.e30';
     try{history.replaceState(null,'',location.pathname+location.search+h)}catch(e){}
   }
   function notify(s,ms=2800){
@@ -8405,7 +8586,7 @@ W.Companion=Companion;
   function wishButton(){
      if(!wishing())return;
      const at=art.pose?art.pose.a:-4;
-     const label=paired()&&!mate()?'双屏点播':paused?'播放星愿':at>=1.98&&at<5?'放星海':at>=7.5&&at<9.45?'聚成树':at>=.02&&at<12.35?'星愿中':'变爱心';
+     const label=paired()&&!mate()?'双屏点播':paused?'变爱心':at>=1.98&&at<5?'放星海':at>=7.5&&at<9.45?'聚成树':at>=.02&&at<12.35?'星愿中':'变爱心';
      const node=$('call').querySelector('span');
      if(node.textContent!==label){
         node.textContent=label;$('call').setAttribute('aria-label',label);
@@ -8466,7 +8647,7 @@ W.Companion=Companion;
     friend.load(hat);
     if(local){
        if(!save('hat',hat))notify('本次可用，浏览器未保留帽色偏好。');
-       if(tempFromLink)route();
+       choseStyle.add(o.scene);if(tempFromLink)route();else rememberVisual();
        sendPair('companion');
     }
     buddyUI();report();render();
@@ -8478,8 +8659,8 @@ W.Companion=Companion;
     show('call',magic||x&&o.dream&&(!pair||mate()));
     if(magic)wishButton();
     else{
-      $('call').querySelector('span').textContent=paused?'播放星鹿':'唤星鹿';
-      $('call').setAttribute('aria-label',paused?'播放星鹿':'重放星鹿');
+      $('call').querySelector('span').textContent='唤星鹿';
+      $('call').setAttribute('aria-label','唤星鹿');
     }
     show('wishBox',magic);show('deer',magic&&(!pair||mate())&&o.dream&&o.shape<=1);
     if(magic){
@@ -8499,8 +8680,8 @@ W.Companion=Companion;
     document.body.dataset.night=String(!!o.starry);
     show('starryBox',car);show('cakeBox',birth);show('cinemaType',!x);show('displayBox',ny);
     show('formationRow',ny);show('colorHeading',!birth);show('colors',!birth);
-    $('loopWish').checked=!!o.loopWish;
-    $('surprise').checked=!o.loopWish;
+    $('loopWish').checked=pair?!o.holdCake:!!o.loopWish;
+    $('surprise').checked=!$('loopWish').checked;
     $('themeName').textContent=C.names[o.scene];
     $('themeBtn').setAttribute('aria-label','选择主题，当前'+C.names[o.scene]);
     $('noteBtnValue').textContent=birth&&!art.greetingVisible?'许愿后揭晓':o.verse||'添加一句话';
@@ -8508,9 +8689,9 @@ W.Companion=Companion;
     for(const b of document.querySelectorAll('[data-quick-face]'))b.setAttribute('aria-pressed',String(+b.dataset.quickFace===o.font));
     $('carBtnValue').textContent=['理想 i6','理想 L9','理想 MEGA'][o.model]||'';
     $('styleBtnValue').textContent=x?['原版','星尘','星河','星愿'][o.particles]:car?['灯塔海岸','极光旷野','樱花公路','银河远山'][o.color]:birth?['月光','莓果'][o.cake]:['轮播','金色瀑布','双星之约','星光编队'][o.display];
-    $('audioBtnValue').textContent=audio.playing?'播放中':audio.source==='local'?'本地歌单':'主题旋律';
+    $('audioBtnValue').textContent=audio.playing?'声音已开':audio.source==='local'?'本地歌单':'主题旋律';
     $('quickPause').querySelector('span').textContent=paused?'恢复动态':'暂停动态';
-    actionIcon('quickPause',paused?'play':'pause');
+    actionIcon('quickPause',paused?'wish':'pause');
     document.querySelectorAll('[data-look]').forEach(n=>n.setAttribute('aria-pressed',String(+n.dataset.look===o.look)));
     $('shade').dataset.side=(panel==='custom'&&o.view==='r'&&!car||['screens','themes','studio','motor','jukebox'].includes(panel)||birth&&(panel==='postcard'||art.greetingVisible&&['custom','controls'].includes(panel)))?'left':'right';
     if(o.view==='l'&&panel==='postcard')$('shade').dataset.side='right';
@@ -8600,7 +8781,7 @@ W.Companion=Companion;
     Object.keys(check).forEach(k=>$(k).checked=check[k]);
     $('glow').value=brightness;$('brightness').textContent=brightness+'%';
     pairingLine();menuSpacing();$('pauseBtn').querySelector('span').textContent=paused?'恢复动态':'暂停动态';
-    actionIcon('pauseBtn',paused?'play':'pause');set('pauseBtn',paused);
+    actionIcon('pauseBtn',paused?'wish':'pause');set('pauseBtn',paused);
   }
   function fillCars(){
     document.querySelectorAll('[data-model]').forEach(b=>{
@@ -8609,18 +8790,22 @@ W.Companion=Companion;
     });
   }
   function refresh(){
-     styles();art.fit(o,eco||low);render();hydrateType();previous=0;lag=duration=0;
+     styles();art.fit(o,eco||low||reduced);render();hydrateType();previous=0;lag=duration=0;
   }
   function change(scene){
-    if(scene===o.scene){wake();return}friend.reset();awaitingBuddy=false;premiere=null;art.greetingVisible=false;art.afterStart=Date.now()/1000;art.fire.clear();art.car.restart(Date.now()/1000);
+    if(scene===o.scene){conceal();return}friend.reset();awaitingBuddy=false;premiere=null;art.greetingVisible=false;art.afterStart=Date.now()/1000;art.fire.clear();art.car.restart(Date.now()/1000);
     const v=o.view;angleSpeed=0;drag=null;art.dragging=false;art.dream.reset();art.wish.reset();
-    o=sceneData[scene];o.view=v;tempFromLink=linkScene===scene;audio.change(scene);endPreview();route();refresh();sendPair('set');wake();
+    o=sceneData[scene];o.view=v;tempFromLink=linkScene===scene;manualEnd=0;liveTick=null;
+    standardise();audio.change(scene);endPreview();route();refresh();sendPair('set');conceal();
   }
   function openPanel(id){
      if(take)return;
      if(panel)dismiss(false,true);
      if(id==='screens')dualOpen=['l','r'].includes(o.view);
-     if(id==='studio')bare=o.look===2;
+     if(id==='studio'){
+        bare=o.look===2;lockedSlot=null;
+        if(paired()&&!mate()&&read('takeSpan',null)===null)takeSpan=D.span
+     }
      if(rehearsal!==null||queue)endPreview();
      opening=document.activeElement;clearTimeout(awayTimer);
      $('menu').classList.add('away');$('menu').hidden=true;
@@ -8634,7 +8819,7 @@ W.Companion=Companion;
     if(id==='jukebox')audio.ui();
     if(id==='postcard'){
        draft=Object.assign({},o);
-       show('sendWordsRow',mate());$('sendWords').checked=false;
+       show('sendWordsRow',!!(mate()&&bridge?.words));$('sendWords').checked=false;
        show('personalHint',paired());
        if(paired())$('personalHint').textContent=o.scene==='b'?'祝福会在副驾揭晓。私人文字默认不同步。':o.scene!=='c'?'祝福显示在中控。私人文字默认不同步。':mate()?'标题和祝福在中控，提车铭牌在副驾。可勾选下方选项，只把这次题字传给已连接的另一屏。':'标题和祝福请在中控编辑，提车铭牌请在副驾编辑。';
        $('subline').placeholder=o.scene==='b'?'如  Happy Birthday':'如  Our first ride';
@@ -8665,15 +8850,15 @@ W.Companion=Companion;
       else{
         peerWords.delete(o.scene);o=W.clean(o);art.opts=o;sceneData[o.scene]=o;
         if(!save(o.scene,Object.assign({},o,{view:'a'})))notify('本次可用。浏览器没有保留设置。');
-        if(tempFromLink)linkScene='';tempFromLink=false;route();
+        if(tempFromLink)linkScene='';tempFromLink=false;choseStyle.add(o.scene);route();
         if(o.scene!=='x'||draft.font!==o.font||draft.look!==o.look)sendPair('set');
-        if($('sendWords').checked&&mate())sendPair('words');
+        if($('sendWords').checked&&mate()&&bridge?.words)sendPair('words');
       }
     }
     art.letterPreview=false;draft=null;panel='';show('shade',false);show('menu');styles();render();
     if(wasWriting)sendPair('hi',0,{playing:false});
     if(quiet)conceal();else wake(3100);
-    if(opening&&opening.tagName==='BUTTON'&&document.activeElement!==document.body)opening.focus({preventScroll:true});
+    if(!quiet&&opening&&opening.tagName==='BUTTON'&&document.activeElement!==document.body)opening.focus({preventScroll:true});
   }
   function edit(){
     if(o.scene!=='x'){
@@ -8694,7 +8879,8 @@ W.Companion=Companion;
   }
   function shareUrl(role){
     let base=location.origin+location.pathname.replace(/(?:index|reel)\.html$/,'');
-    return base+W.encode(Object.assign({},o,{view:role||o.view}));
+    const hash=W.encode({...o,view:role||o.view});
+    return base+hash+(role&&!hash.includes('.')?'.e30':'');
   }
   async function copyLink(role){
     if(draft)edit();
@@ -8712,18 +8898,46 @@ W.Companion=Companion;
   const paired=()=>o&&['l','r'].includes(o.view)&&innerWidth/innerHeight>=1.11;
   let bridge=null,seen=-1e9,queue=null,receiving=false,nextPing=0,pairedRole='';
   const token=Math.random().toString(36).slice(2);
-  const mate=()=>paired()&&pairedRole!==o.view&&Date.now()-seen<6800;
-  const localState=()=>({scene:o.scene,look:o.look,hat:o.hat,starry:o.starry,color:o.color,model:o.model,cake:o.cake,font:o.font,loopWish:o.loopWish,display:o.display,ribbon:o.ribbon,dream:o.dream,lights:o.lights,logo:o.logo,sky:o.sky,turn:o.turn,clock:o.clock,particles:o.particles,shape:o.shape,period:o.period,angle:o.angle,numeral:o.numeral});
+  function resetInteraction(){
+    manualEnd=0;liveTick=null;friend.reset();awaitingBuddy=false;queue=premiere=rehearsal=goal=null;
+    art.wish.reset();art.dream.reset();art.rewind=null;art.greetingVisible=false;art.fire.clear();
+    angleSpeed=0;art.shift=.01;art.spin=new W.TreeSpin();art.car.drag=null;art.dragging=false;
+    show('endTest',false);art.lastInk='';lastCue=-1
+  }
+  function override(at,length){
+    if(paired()&&Number.isFinite(at))manualEnd=Math.round(at+length*1000);
+  }
+  function manualLength(){
+    return o.scene==='b'?o.holdCake?86400:29:o.scene==='n'?38.8:o.scene==='c'?Math.max(20,o.period+8):19.5
+  }
+  function automaticAt(ms){
+    if(take||!paired())return false;
+    if(manualEnd){
+       if(ms<manualEnd)return false;
+       resetInteraction()
+    }
+    return rehearsal===null
+  }
+  let sameSide=-1e9,returning=false;
+  const mate=()=>paired()&&pairedRole!==o.view&&Date.now()-seen>=0&&Date.now()-seen<6800;
+  const localState=()=>({scene:o.scene,look:o.look,hat:o.hat,starry:o.starry,color:o.color,model:o.model,cake:o.cake,font:o.font,loopWish:o.loopWish,holdCake:o.holdCake,display:o.display,ribbon:o.ribbon,dream:o.dream,lights:o.lights,logo:o.logo,sky:o.sky,turn:o.turn,clock:o.clock,particles:o.particles,shape:o.shape,period:o.period,angle:o.angle,numeral:o.numeral});
   function sendPair(action,at=0,extra={}){
-    if(!bridge||!paired()||receiving)return;
+    if(!bridge||!paired()||receiving||bridge.separate)return;
     const packet={token,from:o.view,action,at,visual:localState(),busy:panel==='postcard',...extra};
-    if(action==='hi'||action==='ok')packet.interaction=playingStar();
+    if(action==='hi'||action==='ok'){
+      packet.interaction=playingStar();
+      if(take)packet.shot=take.at
+    }
     if(action==='words')packet.words={title:o.title,verse:o.verse,sign:o.sign,sub:o.sub,plate:o.plate,date:o.date,who:o.who,drone:o.drone};
     try{bridge.postMessage(packet)}catch(e){}
   }
   function slot(now){return Math.ceil((now+4900)/30000)*30000}
   function filmControls(){
     const q=C.sheet(o,takeSpan),remote=paired()&&!mate();
+    // The printed slot is a promise: keep it until the user leaves, a
+    // connection changes, or it expires. Never recalculate it on a click.
+    if(!remote)lockedSlot=null;
+    else if(lockedSlot==null)lockedSlot=slot(Date.now());
     $('takeTheme').textContent=C.names[o.scene];$('takeName').textContent=q.name;
     const el=$(C.index[o.scene]),artCard=el.style.getPropertyValue('--cover');
     document.querySelector('.takeCover').style.setProperty('--cover',artCard);
@@ -8736,10 +8950,33 @@ W.Companion=Companion;
     });
     document.querySelectorAll('[data-span]').forEach(n=>n.setAttribute('aria-pressed',String(+n.dataset.span===takeSpan)));
     $('loopTake').checked=repeat;$('bareTake').checked=bare;$('bareTake').disabled=o.look===2;
-    $('startTake').querySelector('span').textContent=remote?'预约同一场 · '+timeTag(slot(Date.now())):mate()?'两屏一起开始 · 倒数 3 秒':'开始倒数 · 3 秒';
-    $('takeHint').textContent=remote?'未连接，请两屏选同一主题、时长和开始时间。用手机录像，轻点画面可退出。':
+    const expired=remote&&lockedSlot<=Date.now();
+    show('joinTake',remote);
+    $('joinTake').textContent='直接跟拍 · '+takeSpan+' 秒当前进度';
+    $('startTake').querySelector('span').textContent=remote?(expired?'场次已过 · 查看下一场':'预约同一场 · '+timeTag(lockedSlot)):mate()?'两屏一起开始 · 倒数 3 秒':'开始倒数 · 3 秒';
+    $('takeHint').textContent=remote?'两屏同主题、同时长，分别点「直接跟拍」，晚开也能跟上。要从头拍，请两边预约同一场。':
       mate()&&partnerBusy?'另一屏正在编辑，请等待对方保存或关闭。':'请先用手机开始录像。倒数后隐藏全部菜单，轻点画面可结束。';
     $('startTake').disabled=mate()&&partnerBusy
+  }
+  // Only a reload of this particular isolated tab can resume its take.
+  // No link parameters, identity, text, filenames or cross-tab storage.
+  function bookmarkFilm(t){
+    if(!paired()||t&&mate())return;
+    try{
+       const state={...history.state};
+       if(t)state.winterFilm={scene:o.scene,view:o.view,at:t.at,span:t.span,repeat:t.repeat,bare:t.bare,follow:t.follow===true};
+       else delete state.winterFilm;
+       history.replaceState(state,'',location.href)
+    }catch(_){}
+  }
+  function resumeFilm(){
+    if(!paired()||twin||tourStart!==null)return;
+    const t=history.state?.winterFilm;
+    if(!t)return;
+    const reload=performance.getEntriesByType?.('navigation')?.[0]?.type==='reload';
+    if(reload&&o.scene===t.scene&&o.view===t.view&&C.valid(t,Date.now())){
+       beginFilm({at:t.at,span:t.span,bare:t.bare,repeat:t.repeat,follow:t.follow===true})
+    }else bookmarkFilm(null)
   }
   function clearFilmUi(){
     clearTimeout(releaseHandle);show('reelBar',false);show('finishTake',false);show('slate',false);document.body.classList.remove('rolling');
@@ -8747,7 +8984,7 @@ W.Companion=Companion;
   }
   function stopFilm(tell=true,quiet=false){
     if(!take)return;
-    take=null;tourStart=null;clearFilmUi();prevRound=-1;report();
+    bookmarkFilm(null);take=null;tourStart=null;clearFilmUi();prevRound=-1;manualEnd=0;report();
     if(tell)sendPair('stopFilm');
     paused=previousPause;pausedAt=null;premiere=null;art.rewind=null;art.greetingVisible=false;
     art.spin=new W.TreeSpin();art.car.restart(Date.now()/1000);art.afterStart=Date.now()/1000;
@@ -8759,7 +8996,7 @@ W.Companion=Companion;
     if(!C.valid(t,Date.now())||panel==='postcard')return;
     if(panel)dismiss(false,true);
     if(take)stopFilm(false,true);
-    friend.reset();awaitingBuddy=false;previousPause=paused;take=t;filmStart=art.shift;
+    friend.reset();awaitingBuddy=false;manualEnd=0;liveTick=null;previousPause=paused;take=t;bookmarkFilm(t);filmStart=art.shift;
     clearTimeout(awayTimer);clearTimeout(noticeTimer);show('toast',false);show('endTest',false);
     queue=rehearsal=premiere=pausedAt=null;paused=false;prevRound=-1;angleSpeed=0;drag=null;
     art.rewind=null;art.greetingVisible=false;art.lastInk='';art.dragging=false;art.car.drag=null;art.fire.clear();
@@ -8781,7 +9018,11 @@ W.Companion=Companion;
   }
   function startFilm(){
     if(take||mate()&&partnerBusy)return;
-    const ms=Date.now(),at=paired()&&!mate()?slot(ms):ms+3000;
+    const ms=Date.now(),remote=paired()&&!mate();
+    if(remote&&(lockedSlot==null||lockedSlot<=ms)){
+       lockedSlot=slot(ms);filmControls();notify('上场已开始，请核对新时间，或直接跟拍。');return
+    }
+    const at=remote?lockedSlot:ms+3000;
     const data={at,span:takeSpan,repeat,bare:bare||o.look===2};
     save('takeSpan',takeSpan);save('repeat',repeat);
     beginFilm(data);sendPair('film',at,{take:data})
@@ -8791,28 +9032,47 @@ W.Companion=Companion;
     show(control);clearTimeout(releaseHandle);
     releaseHandle=setTimeout(()=>show(control,false),control==='reelBar'?5400:3600)
   }
+  function showProgress(){
+    const on=paired();
+    show('duetMeter',on);
+    if(!on)return;
+    const cue=paused?'已暂停':liveTick?D.chapter(o,liveTick):'互动中';
+    const time=liveTick?W.digits(Math.floor(liveTick.q))+' / 36 秒':'结束后自动跟上';
+    const name=C.names[o.scene]+' · '+cue;
+    if($('duetCue').textContent!==name)$('duetCue').textContent=name;
+    if($('duetTime').textContent!==time)$('duetTime').textContent=time;
+    $('duetFill').style.transform='scaleX('+(liveTick?liveTick.q/36:0)+')';
+  }
   function pairingLine(){
     if(!o)return;
-    buddyUI();
-    report();
+    buddyUI();report();
     if(panel==='studio')filmControls();
-    if(panel==='postcard')show('sendWordsRow',mate());
+    if(panel==='postcard')show('sendWordsRow',!!(mate()&&bridge?.words));
     const on=mate(),side=o.view==='l'?'副驾':'中控',active=paired();
-    const status=!active?'choose':on?'connected':wasPaired?'offline':Date.now()-joinedAt<4800?'waiting':'clock';
+    const status=!active?'choose':on?'connected':Date.now()-sameSide<6800?'duplicate':wasPaired?'offline':Date.now()-joinedAt<4800?'waiting':'clock';
     $('pairSignal').dataset.status=status;
     $('pairState').textContent={
-      choose:['l','r'].includes(o.view)?'竖屏预览 · 请把设备转为横屏':'选择本屏位置',
-      connected:'已连接'+side+' · '+(partnerBusy?'对方正在编辑':bridge?.transport||'本机'),
-      offline:'另一屏已离线 · 按时钟播放',
-      waiting:'等待'+side+' · 按时钟播放',
-      clock:'未检测到另一屏 · 按时钟播放'
+      choose:duoRole(o.view)?'竖屏预览 · 请把设备转为横屏':'选择本屏位置',
+      duplicate:'位置重复 · 请把另一屏设为'+side,
+      connected:'已连接'+side+' · '+(partnerBusy?'对方正在编辑':bridge?.transport||'本机窗口'),
+      offline:'已切回时钟同步 · 两屏独立播放',
+      waiting:'时钟同步 · 正在寻找'+side,
+      clock:'时钟同步 · 两屏独立播放'
     }[status];
-    $('pairInfo').textContent=on?'任一屏都能切换主题或开始拍同款。私人题字需另行勾选。':active?'在另一块屏打开同一页，选择「'+side+'」。若浏览器互相隔离，选相同主题和配色，拍同款选相同场次。':'两屏分别打开这个页面。中控选左，副驾选右，音乐只开一边。';
-    $('pairPlay').textContent=on?'开始联动':'按时钟欣赏';
-    $('pairPlay').disabled=!!partnerBusy&&on;show('pairPlay',active);
+    const note=active&&o.scene==='n'&&!o.clock&&o.sky?' 循环倒数为演示，跨年时按北京时间。':'';
+    $('duetCode').textContent='样式码  '+D.code(o);
+    showProgress();
+    $('pairInfo').textContent=(on?'任一屏可以换主题、点公仔或拍同款。题字默认不发送。':active?
+      '在'+side+'选同一主题，核对样式码和系统时间。晚开会自动跟上，单边触摸不会传到另一屏。':
+      '中控选左，副驾选右。选好位置即自动同步，音乐只开一边。')+note;
+    $('defaultPair').disabled=!!partnerBusy&&on;
   }
   function playingStar(){
     if(take)return 0;
+    if(paired()&&manualEnd&&Date.now()<manualEnd){
+       const anchor=friend.pass?.at??friend.at??premiere??rehearsal??(art.wish.start!=null?Math.round(art.wish.start*1000-240):0);
+       if(anchor)return Math.min(anchor,Date.now())
+    }
     if(o.scene==='b'){
        const since=friend.pass?.at||friend.at||premiere;
        if(since)return Math.min(since,Date.now())
@@ -8831,6 +9091,7 @@ W.Companion=Companion;
     if(at!=null&&(!Number.isSafeInteger(at)||at>Date.now()+2580||at<1))return;
     if(d.action==='pass'&&friend.pass&&(d.leg.at<friend.pass.at||d.leg.at===friend.pass.at&&d.from==='r'))return;
     if(d.action==='pass'&&paused)pauseMotion(false);
+    if(at||d.leg)override(Math.max(at||0,d.leg?.at||0),manualLength());
     premiere=at;friend.at=Number.isSafeInteger(at)&&d.companionAt===at-1850?d.companionAt:null;
     friend.pass=validLeg(d.leg)?{at:d.leg.at,from:d.leg.from,to:d.leg.to}:null;
     if(d.paused&&Number.isSafeInteger(d.still))pausedAt=d.still;
@@ -8838,9 +9099,13 @@ W.Companion=Companion;
     show('endTest',false);conceal();render()
   }
   function leadsPair(d){
+    if(take&&d.playing){
+       if(take.at!==d.shot&&Number.isSafeInteger(d.shot))return take.at>d.shot;
+       return o.view==='l'
+    }
     if(take)return true;
     if(d.playing)return false;
-    const other=Number.isSafeInteger(d.interaction)&&Math.abs(Date.now()-d.interaction)<(d.visual.scene==='b'?86400000:20000)?d.interaction:0;
+    const other=Number.isSafeInteger(d.interaction)&&Math.abs(Date.now()-d.interaction)<(d.visual.scene==='b'?86400000:80000)?d.interaction:0;
     const mine=playingStar();
     if(mine!==other)return mine>other;
     return o.view==='l'
@@ -8854,21 +9119,30 @@ W.Companion=Companion;
      if(!paired()||document.hidden)return;
      const now=Date.now();
      if(now>=nextPing){
-        sendPair('hi',0,{request:!mate(),playing:!!take});nextPing=now+1550;pairingLine()
+        sendPair('hi',0,{request:!mate()||returning,playing:!!take});returning=false;nextPing=now+1550;pairingLine()
      }
   }
   try{
      bridge=W.screenLink();
      bridge.onmessage=e=>{
        const d=e.data;
-       if(!paired()||!d||d.token===token||d.from!==(o.view==='l'?'r':'l')||!d.visual||!['x','n','c','b'].includes(d.visual.scene))return;
+       if(!paired()||!d||d.token===token||!d.visual||!['x','n','c','b'].includes(d.visual.scene))return;
+       if(d.from===o.view){
+          if(d.action==='hi'&&!mate()){
+             const fresh=Date.now()-sameSide>6800;sameSide=Date.now();
+             if(fresh&&panel==='screens')pairingLine()
+          }
+          return
+       }
+       if(d.from!==(o.view==='l'?'r':'l'))return;
        if(d.action==='bye'){seen=-1e9;partnerBusy=false;pairingLine();return}
        const fresh=!mate(),busyChanged=partnerBusy!==!!d.busy;
        seen=Date.now();pairedRole=d.from;partnerBusy=!!d.busy;wasPaired=true;
        if(fresh||busyChanged)pairingLine();
        if(d.action==='hi'){
          sendPair('ok',0,{playing:!!take});
-         if(!partnerBusy&&((fresh||d.request)&&leadsPair(d)||take&&!d.playing))sendWelcome();
+         const disagree=d.visual.scene!==o.scene||JSON.stringify(D.style(d.visual))!==JSON.stringify(D.style(o))||take&&d.playing&&d.shot!==take.at;
+         if(!partnerBusy&&((fresh||d.request||disagree)&&leadsPair(d)||take&&!d.playing))sendWelcome();
          return
        }
        if(d.action==='ok'){
@@ -8876,17 +9150,17 @@ W.Companion=Companion;
          return
        }
        if(d.action==='companion'&&[0,1].includes(d.visual.hat)){
-          setHat(d.visual.hat,false);return
+          setHat(d.visual.hat,false);rememberVisual();return
        }
        if(panel==='postcard'||!['sendStar','pass','set','cue','cancel','pause','resume','words','welcome','film','stopFilm','shift','deer','torch','restart'].includes(d.action))return;
        receiving=true;
        try{
          if(d.action==='stopFilm'){stopFilm(false);return}
-         if(d.action==='welcome'&&take&&take.at===d.take?.at)return;
+         if(d.action==='welcome'&&take&&take.at===d.take?.at&&take.span===d.take.span&&o.scene===d.visual.scene&&take.bare===d.take.bare&&take.repeat===d.take.repeat&&!!take.follow===!!d.take.follow)return;
          if((d.action==='film'||d.action==='welcome'&&d.take)&&!C.valid(d.take,Date.now()))return;
          if(take&&d.action!=='film'){
             if(d.action==='welcome'&&!d.take)return;
-            if(d.action!=='set'&&d.action!=='restart')return;
+            if(d.action!=='set'&&d.action!=='restart'&&!(d.action==='welcome'&&d.take))return;
             stopFilm(false,true)
          }
          if(d.action==='pass'){
@@ -8897,7 +9171,7 @@ W.Companion=Companion;
            if(Number.isFinite(d.angle)&&o.scene==='x'){art.shift=d.angle;angleSpeed=0;render()}
            return
          }
-         if(d.action==='deer'){art.dream.cue(d.at/1000);art.dream.pairedCue=d.at/1000;render();return}
+         if(d.action==='deer'){override(d.at,22);art.dream.cue(d.at/1000);art.dream.pairedCue=d.at/1000;render();return}
          if(d.action==='torch'){
            if(Number.isFinite(d.x)&&Number.isFinite(d.y)&&Math.abs(Date.now()-d.at)<2500){
               art.fire.touch(art.f.W*d.x-art.f.D,art.f.H*d.y,d.at/1000,art.f)
@@ -8906,6 +9180,7 @@ W.Companion=Companion;
          }
          if(d.action==='cancel'){
            friend.reset();endPreview();friend.glide(d.arc);
+           if(o.scene==='b')override(d.at||Date.now(),o.holdCake?86400:6);
            if(o.scene==='b'&&art.greetingVisible)art.rewind=(d.at||Date.now())/1000;
            premiere=null;art.greetingVisible=false;render();styles();conceal();return
          }
@@ -8922,7 +9197,7 @@ W.Companion=Companion;
          Object.keys(v).forEach(k=>{if(Object.hasOwnProperty.call(d.visual,k))v[k]=d.visual[k]});
          const next=W.clean({...o,...v});
          if(o.shape!==next.shape||o.particles!==next.particles)art.wish.reset();
-         if(next.cake!==o.cake||next.loopWish!==o.loopWish||next.model!==o.model||next.angle!==o.angle||next.turn!==o.turn||next.color!==o.color){
+         if(next.cake!==o.cake||next.holdCake!==o.holdCake||next.loopWish!==o.loopWish||next.model!==o.model||next.angle!==o.angle||next.turn!==o.turn||next.color!==o.color){
            premiere=null;art.greetingVisible=false;
            if(next.scene==='b')friend.reset();
            if(next.scene==='c')art.car.restart(Date.now()/1000)
@@ -8933,9 +9208,10 @@ W.Companion=Companion;
            for(const data of Object.values(sceneData))data.hat=hat
          }
          if(Number.isFinite(d.angle))art.shift=d.angle;
+         choseStyle.add(o.scene);rememberVisual();
          if(d.action==='restart'||d.action==='welcome'&&!d.take){
-            friend.reset();awaitingBuddy=false;premiere=null;queue=null;rehearsal=null;art.rewind=null;art.greetingVisible=false;
-            art.wish.reset();art.dream.reset();paused=!!d.paused;pausedAt=null;show('endTest',false);
+            manualEnd=0;friend.reset();awaitingBuddy=false;premiere=null;queue=null;rehearsal=null;art.rewind=null;art.greetingVisible=false;
+            art.wish.reset();art.dream.reset();paused=!!d.paused;pausedAt=paused&&Number.isSafeInteger(d.still)?d.still:null;show('endTest',false);
             if(Number.isFinite(d.bias)&&d.bias>=0&&d.bias<86400)friend.bias=d.bias;
             if(d.action==='restart'&&panel)dismiss(false,true)
          }
@@ -8948,8 +9224,8 @@ W.Companion=Companion;
          if(Number.isSafeInteger(st)&&Date.now()-st>=-800&&Date.now()-st<19500){
            playStar(st,d.arc);return
          }
-         if(d.action==='welcome'&&Number.isFinite(d.at)&&Date.now()-d.at>=0&&(o.scene==='b'||Date.now()-d.at<35000))runShow(d.at,false,d.arc);
-         if(d.action==='cue'&&Number.isFinite(d.at)&&Math.abs(Date.now()-d.at)<35000)runShow(d.at,false,d.arc);
+         if(d.action==='welcome'&&Number.isFinite(d.at)&&Date.now()-d.at>=0&&(o.scene==='b'||Date.now()-d.at<manualLength()*1000))runShow(d.at,false,d.arc);
+         if(d.action==='cue'&&Number.isFinite(d.at)&&Math.abs(Date.now()-d.at)<manualLength()*1000)runShow(d.at,false,d.arc);
        }finally{receiving=false}
      };
   }catch(e){}
@@ -8962,7 +9238,8 @@ W.Companion=Companion;
     if(still&&!paused)pausedAt=now;
     if(paused&&!still&&pausedAt!=null){
        const delta=Math.max(0,now-pausedAt);
-       friend.bias+=delta/1000;if(friend.arc)friend.arc.at+=delta
+       if(!paired()||manualEnd){friend.bias+=delta/1000;if(friend.arc)friend.arc.at+=delta}
+       if(paired()&&manualEnd)manualEnd+=delta
     }
     if(paused&&!still&&pausedAt!=null&&o.scene!=='x'){
       const lag=Math.max(0,now-pausedAt);
@@ -8984,7 +9261,7 @@ W.Companion=Companion;
   function playStar(at,arc){
     if(take)return;
     awaitingBuddy=false;queue=null;paused=false;pausedAt=null;art.rewind=null;
-    friend.at=at;friend.pass=null;friend.glide(arc);clearTimeout(awayTimer);conceal();
+    override(at,manualLength());friend.at=at;friend.pass=null;friend.glide(arc);clearTimeout(awayTimer);conceal();
     if(o.scene==='x'){
        angleSpeed=0;art.wish.reset();art.dream.reset();
        const origin=at/1000+3.76-8.85;
@@ -9002,7 +9279,7 @@ W.Companion=Companion;
        if(paused)pauseMotion(false);
        const m=friend.stats,from=m?.progress??0;
        const to=from<.018?1:from>.982?0:m?.target?0:1;
-       friend.arc=null;friend.pass={at:ms,from,to};
+       override(ms,manualLength());friend.arc=null;friend.pass={at:ms,from,to};
        queue=null;awaitingBuddy=false;clearTimeout(awayTimer);conceal();show('endTest',false);
        audio.chime(to?[81,86,88]:[86,83,79]);
        render();sendPair('pass',ms,{leg:friend.pass,showAt:premiere,companionAt:friend.at});return
@@ -9029,6 +9306,7 @@ W.Companion=Companion;
      return friend.at!=null&&ms-friend.at<1350&&!paused;
   }
   function runShow(at,companion=false,arc){
+    override(at,manualLength());
     if(!companion){friend.reset();friend.glide(arc)}
     if(wishing()&&o.shape>1){o.shape=1;persist()}
     queue=null;paused=false;pausedAt=null;styles();clearTimeout(awayTimer);conceal();
@@ -9053,7 +9331,7 @@ W.Companion=Companion;
     let phase=0;
     if(o.scene==='b'&&art.greetingVisible&&!o.loopWish){
        const arc=paused?null:friend.leave(art,ms);
-       friend.reset();friend.glide(arc);art.rewind=paused?null:ms/1000;premiere=null;art.greetingVisible=false;art.lastInk='';
+       override(ms,o.holdCake?86400:6);friend.reset();friend.glide(arc);art.rewind=paused?null:ms/1000;premiere=null;art.greetingVisible=false;art.lastInk='';
        sendPair('cancel',ms,{arc});styles();conceal();render();return
     }
     if(wishing()&&!separate){
@@ -9081,7 +9359,7 @@ W.Companion=Companion;
       const hop=wishing()?(o.shape===2?5220:o.shape===3?9610:0):0;
       const at=queue-hop;runShow(at);sendPair('cue',at);return;
     }
-    const d=new Date(queue),tag=[d.getHours(),d.getMinutes(),d.getSeconds()].map(W.digits).join(':');
+    const tag=timeTag(queue);
     const s='两屏都点同场 · '+tag+' 开始  ·  取消';
     if($('endTest').textContent!==s)$('endTest').textContent=s;
     show('endTest');
@@ -9092,7 +9370,7 @@ W.Companion=Companion;
   }
   function endPreview(){
     if(rehearsal===null&&!queue)return;
-    friend.reset();awaitingBuddy=false;queue=null;rehearsal=null;goal=null;show('endTest',false);art.fire.clear();report();if(twin)conceal();else wake();render();
+    manualEnd=0;friend.reset();awaitingBuddy=false;queue=null;rehearsal=null;goal=null;show('endTest',false);art.fire.clear();report();if(twin)conceal();else wake();render();
   }
   let typeRev=0;
   const inPageGlyphs=new Set(" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~·áéñóú–—’、。一万上下不世个中为主乐乘也了事于亮亲人今从以们伴作你倒儿先光公出初到动华去又友发只可同后吧吹和哪啦喜回圆圣在地场城士夜大天奔女好如妈始婆子安定宝客家寒小就山岁己带常平年开往得心必快念恭想意愿慢成我所提数新方旅日明星春是晚景更有朋望次欢止每永河浪海淋满漫火点烟热爱爸现球理甜生用由界白的皆相盼看真祝移站第简糕繁约纪终给美老而肩胜能自至花落蛋蝉行要见角记许诞请谢贝赴起跨路身车载边达过远追途都里长闪间限陪雪霞顺风黑！，？");
@@ -9130,9 +9408,17 @@ W.Companion=Companion;
   let lastChime='',lastCue=-1,wishCue=0;
   function render(){
     if(!art.f)return;
-    const ms=Date.now(),test=rehearsal!==null;
+    const ms=Date.now();
+    const wall=paused&&pausedAt!=null?pausedAt:ms;
+    const automatic=automaticAt(wall),test=rehearsal!==null;
     if(take&&!take.repeat&&ms>=take.at+take.span*1000){stopFilm(false,true);return}
-    const clock=take?C.frame(o,take,ms):W.showtime(ms,rehearsal,goal);
+    const clock=take?C.frame(o,take,ms):automatic?D.frame(o,wall):W.showtime(ms,rehearsal,goal);
+    const follow=take?.follow&&take.span===D.span;
+    if(follow){
+       const natural=D.frame(o,ms);
+       if(natural.duet.guided)clock.duet=natural.duet
+    }
+    liveTick=clock.duet||null;
     if(take){
       const q=clock.take;slate(q);
       if(prevRound!==q.loop){
@@ -9140,19 +9426,19 @@ W.Companion=Companion;
         lastCue=-1;lastChime='';art.dream.reset();art.wish.reset();wishCue=0;
       }
       const edge=q.pre?1:W.After.s(0,.38,q.q)*(1-W.After.s(q.span-.39,q.span,q.q));
-      const curtain=tourStart!==null?edge:q.pre?1:.27+.73*edge;
+      const curtain=follow?1:tourStart!==null?edge:q.pre?1:.27+.73*edge;
       $('world').style.opacity=String(curtain);
-    }else{
+    }else if(!automatic){
       clock.preview=test;
       clock.premiere=(o.scene==='c'||o.scene==='b')&&premiere!=null?Math.max(o.scene==='b'?-2:0,((paused&&pausedAt!=null?pausedAt:ms)-premiere)/1000):null;
     }
-    art.take=clock.take||null;
+    art.take=clock.take||(liveTick?.guided?liveTick:null);
     art.look=art.take&&art.take.bare?2:o.look;
     if(!test&&!o.clock&&o.scene!=='n')clock.last=false;
     const fullPause=paused&&!test;
     if(fullPause&&pausedAt===null)pausedAt=ms;
     if(!fullPause)pausedAt=null;
-    const sec=take?clock.take.t:(fullPause?pausedAt:ms)/1000;
+    const sec=take&&!follow?clock.take.t:(fullPause?pausedAt:ms)/1000;
     realAt=sec;
     if(o.scene==='c'&&clock.premiere!==null&&clock.premiere>=3.47&&clock.premiere<3.72&&lastCue!==premiere&&!fullPause){
        audio.chime([69,76,81,85,88]);lastCue=premiere;
@@ -9168,17 +9454,19 @@ W.Companion=Companion;
     }else lastChime='';
     art.render(sec,sec,clock,fullPause);
     friend.draw(art,sec,clock);
+    if(panel==='screens')showProgress();
+    if(twin)report(clock,ms);
     if(panel==='custom'&&friend.img?.loaded)friend.portrait($('buddyFace'),sec);
     if(take&&clock.take.pre)return;
     if(o.scene==='b'){
       const label=art.greetingVisible&&!o.loopWish?'回到蛋糕':'许个愿';
       const btn=$('makeWish').querySelector('span');if(btn.textContent!==label)btn.textContent=label;
-      if(!take&&o.loopWish&&clock.premiere!==null&&clock.premiere>=35.9){
+      if(!take&&!automatic&&o.loopWish&&clock.premiere!==null&&clock.premiere>=35.9){
         if(!art.f.dual)art.afterStart=premiere/1000+30;
         premiere=null
       }
     }
-    if(!take&&o.scene==='c'&&clock.premiere!==null&&clock.premiere>o.period+8){
+    if(!take&&!automatic&&o.scene==='c'&&clock.premiere!==null&&clock.premiere>o.period+8){
       art.car.restart(sec);premiere=null;
     }
     if(wishing()){
@@ -9198,7 +9486,7 @@ W.Companion=Companion;
     requestAnimationFrame(animate);
     if(document.hidden||!art.f)return;
     if(tourStart!==null)tourBeat(Date.now());ping();if(queue)waitForStart(Date.now());
-    const interval=paused&&rehearsal===null?(o.scene==='x'?990:250):(eco||low?48:31);
+    const interval=paused&&rehearsal===null?(o.scene==='x'?990:250):(eco||low||reduced?48:31);
     if(now-previous<interval)return;
     const dt=previous?Math.min((now-previous)/1000,.25):0;
     if(rehearsal!==null&&Date.now()-rehearsal>=38800)endPreview();
@@ -9262,9 +9550,15 @@ W.Companion=Companion;
     $('quickPause').onclick=togglePause;
     $('quickSave').onclick=capture;$('hideAll').onclick=()=>dismiss(false,true);
     $('dualBtn').onclick=()=>{dualOpen=true;styles()};
-    $('pairPlay').onclick=()=>{
-       dismiss(false,true);friend.reset();const now=Date.now();pauseMotion(false);art.dream.reset();art.wish.reset();art.rewind=null;
-       art.afterStart=now/1000;premiere=null;art.car.restart(now/1000);render();sendPair('restart',now,{paused:false});
+    $('defaultPair').onclick=()=>{
+       if(!paired()||mate()&&partnerBusy)return;
+       const visual=freshVisual(o.scene);
+       o=sceneData[o.scene]=W.clean({...o,...visual,loopWish:o.scene==='b'});
+       choseStyle.add(o.scene);
+       hat=o.hat;for(const item of Object.values(sceneData))item.hat=hat;
+       resetInteraction();paused=false;pausedAt=null;route();refresh();
+       sendPair('restart',Date.now(),{paused:false,angle:art.shift});dismiss(false,true);
+       notify(mate()?'已统一双屏样式，保留各自题字。':'本屏已恢复标准样式，另一屏可点同一按钮。')
     };
     document.querySelectorAll('[data-look]').forEach(n=>n.onclick=()=>{
        o.look=Number(n.dataset.look);art.lastInk='';styles();render();
@@ -9274,6 +9568,12 @@ W.Companion=Companion;
     $('loopTake').onchange=()=>{repeat=$('loopTake').checked};
     $('bareTake').onchange=()=>{bare=$('bareTake').checked};
     $('startTake').onclick=startFilm;
+    $('joinTake').onclick=()=>{
+       if(!paired()||mate()||take)return;
+       save('takeSpan',takeSpan);save('repeat',repeat);
+       const run={at:D.mark(Date.now(),takeSpan).at,span:takeSpan,repeat,bare:bare||o.look===2,follow:true};
+       beginFilm(run)
+    };
     $('abortTake').onclick=$('finishTake').onclick=()=>stopFilm();
     $('surprise').onchange=()=>{$('loopWish').checked=!$('surprise').checked;$('loopWish').onchange()};
     const fromTheme=fn=>()=>{if(panel)dismiss(false,true);fn()};
@@ -9293,7 +9593,7 @@ W.Companion=Companion;
     });
     document.querySelectorAll('button[data-cake]').forEach(b=>b.onclick=()=>{friend.reset();premiere=null;art.greetingVisible=false;o.cake=+b.dataset.cake;persist();refresh();sendPair('set')});
     document.querySelectorAll('[data-display]').forEach(b=>b.onclick=()=>{o.display=+b.dataset.display;o.sky=true;art.afterStart=Date.now()/1000;persist();styles();render();sendPair('set')});
-    $('loopWish').onchange=()=>{friend.reset();o.loopWish=$('loopWish').checked;art.afterStart=Date.now()/1000;art.rewind=null;premiere=null;art.greetingVisible=false;persist();styles();render();sendPair('set')};
+    $('loopWish').onchange=()=>{friend.reset();o.loopWish=$('loopWish').checked;o.holdCake=!o.loopWish;manualEnd=0;art.afterStart=Date.now()/1000;art.rewind=null;premiere=null;art.greetingVisible=false;persist();styles();render();sendPair('set')};
     $('birthday').onclick=pickScene('b');$('makeWish').onclick=fromTheme(celebrate);
     $('orbitOn').onchange=()=>carPose(art.car.current,$('orbitOn').checked);
     $('orbitTime').oninput=()=>{if(o.turn){o.period=W.rotations[+$('orbitTime').value];carPose(art.car.current,true)}};
@@ -9326,18 +9626,26 @@ W.Companion=Companion;
     $('linkBtn').onclick=()=>copyLink();$('leftCopy').onclick=()=>copyLink('l');$('rightCopy').onclick=()=>copyLink('r');
     function summonDeer(){
       paused=false;styles();angleSpeed=0;art.wish.reset();
-      const now=Date.now();art.dream.cue(now/1000);if(mate()){art.dream.pairedCue=now/1000;sendPair('deer',now)}
+      const now=Date.now();override(now,22);art.dream.cue(now/1000);if(mate()){art.dream.pairedCue=now/1000;sendPair('deer',now)}
       audio.chime([74,81,86]);render();conceal();
     }
     $('deer').onclick=()=>{dismiss(false);summonDeer()};
     $('call').onclick=fromTheme(()=>{if(wishing())celebrate();else summonDeer()});
     $('rehearse').onclick=fromTheme(preview);$('endTest').onclick=()=>{endPreview();sendPair('cancel')};
     document.querySelectorAll('[data-view]').forEach(n=>n.onclick=()=>{
-       if(paired())sendPair('bye');
-       art.wish.reset();art.dream.reset();o.view=n.dataset.view;seen=-1e9;nextPing=0;joinedAt=Date.now();wasPaired=false;partnerBusy=false;
-       dualOpen=['l','r'].includes(o.view);route();refresh();
-       if(!dualOpen)dismiss(false,true);
-       ping();
+       // Choosing a position joins the current show. Only an explicit re-selection
+       // during a manual scene should take a connected pair back to the clock.
+       const same=paired()&&o.view===n.dataset.view;
+       if(same&&mate()&&partnerBusy){dismiss(false,true);return}
+       if(same&&(paused||manualEnd))sendPair('restart',Date.now(),{paused:false,angle:.01});
+       if(paired()&&!same)sendPair('bye');
+       o.view=n.dataset.view;
+       if(!same){seen=sameSide=-1e9;joinedAt=Date.now();wasPaired=false;partnerBusy=false}
+       nextPing=0;dualOpen=duoRole(o.view);
+       resetInteraction();paused=false;pausedAt=null;
+       if(dualOpen){standardise();lastSoloScene=o.scene;hat=o.hat}
+       else lastSoloScene='';
+       route();refresh();dismiss(false,true);ping();
     });
     document.querySelectorAll('#colors button[data-color]').forEach(n=>n.onclick=()=>{
        chooseColor(+n.dataset.color);
@@ -9369,7 +9677,7 @@ W.Companion=Companion;
     $('pauseBtn').onclick=togglePause;
     $('reset').onclick=()=>{
       friend.reset();premiere=null;art.car.restart(Date.now()/1000);const view=o.view;peerWords.delete(o.scene);o=sceneData[o.scene]=W.empty(o.scene);o.hat=hat;o.view=view;if(tempFromLink)linkScene='';tempFromLink=false;sceneData[o.scene]=o;
-      brightness=100;save('brightness',100);low=eco=false;save('eco',false);paused=!!reduced;art.shift=0;art.dream.reset();art.wish.reset();persist();route();refresh();sendPair('set');
+      brightness=100;save('brightness',100);low=eco=false;save('eco',false);paused=false;pausedAt=null;art.shift=0;art.dream.reset();art.wish.reset();persist();route();refresh();sendPair('set');
     };
     $('menu').addEventListener('click',e=>{if(!panel&&rehearsal===null&&!['fullBtn','call','unveil','carGo','makeWish'].includes((e.target.closest('button')||{}).id))wake()});
     const touch=$('interaction');
@@ -9482,12 +9790,15 @@ W.Companion=Companion;
     });
     let timer=0;
     window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(refresh,115)});
-    window.addEventListener('hashchange',()=>{if(take)stopFilm(false,true);if(paired())sendPair('bye');seen=-1e9;joinedAt=Date.now();wasPaired=false;nextPing=0;if(panel)dismiss(false);endPreview();premiere=null;art.car.restart(Date.now()/1000);art.afterStart=Date.now()/1000;current();art.wish.reset();art.dream.reset();audio.change(o.scene);refresh();wake()});
+    window.addEventListener('hashchange',()=>{if(take)stopFilm(false,true);if(paired())sendPair('bye');seen=sameSide=-1e9;joinedAt=Date.now();wasPaired=false;nextPing=0;if(panel)dismiss(false);endPreview();premiere=null;art.car.restart(Date.now()/1000);art.afterStart=Date.now()/1000;current();paused=false;pausedAt=null;art.wish.reset();art.dream.reset();audio.change(o.scene);refresh();conceal()});
     document.addEventListener('visibilitychange',()=>{
       if(document.hidden){audio.stop();set('audioBtn',false);drag=null;art.car.drag=null;art.dragging=false;previous=0}
-      else{art.lastInk='';nextPing=0;if(tourStart!==null)tourBeat(Date.now());ping();render()}
+      else{art.lastInk='';returning=true;nextPing=0;if(tourStart!==null)tourBeat(Date.now());render();ping()}
     });
     window.addEventListener('pagehide',()=>{audio.stop();sendPair('bye')},{capture:true});
+    window.addEventListener('pageshow',ev=>{
+       if(ev.persisted){previous=nextPing=0;returning=true;art.lastInk='';render();ping()}
+    });
     window.addEventListener('online',()=>{if(!art.images[art.assetKey])art.fetch(art.assetKey)});
   }
   // Local review has two real rendering contexts. Only non-personal status
@@ -9495,6 +9806,7 @@ W.Companion=Companion;
   // then reaches the right through the normal playback transport.
   const twin=window.parent!==window&&['cinema-left','cinema-right'].includes(window.name);
   let reportKey='',tourStart=null,tourIndex=-1,warmed=-1,tourSpan=18;
+  let screenSample=null;
   function chooseReel(index,span){
     if(tourStart===null)return;
     tourSpan=span;
@@ -9502,11 +9814,22 @@ W.Companion=Companion;
     tourStart=now-span*1000*index;tourIndex=warmed=-1;
     show('reelBar',false);tourBeat(now)
   }
-  function report(){
+  function report(clock,stamp){
     if(!twin||!o)return;
+    // Read-only progress for the local display tester. Only report rendered
+    // frames. The preview never feeds a time, frame or position back to us.
+    if(clock){
+       const q=clock.duet;
+       if(q&&!paused){
+          const sample=Math.floor(q.ms/80);
+          if(screenSample?.start!==q.at||screenSample?.bucket!==sample||screenSample?.scene!==o.scene){
+             screenSample={start:q.at,bucket:sample,q:q.ms,cue:D.chapter(o,q),scene:o.scene}
+          }
+       }else screenSample=null
+    }
     const testing=rehearsal!=null&&o.scene==='n';
     $('endTest').classList.toggle('useBar',testing&&!!mate());
-    const state={bus:'yilu.report',role:o.view,scene:o.scene,hat:o.hat,gifts:o.particles===3&&o.shape===0,testing,connected:!!mate(),film:!!take,edit:panel==='postcard'};
+    const state={bus:'yilu.report',progress:screenSample,ready:!!(art.friend.stats&&art.images[art.assetKey]),asleep:paused,isolated:!!bridge?.separate,style:D.code(o),role:o.view,scene:o.scene,hat:o.hat,gifts:o.particles===3&&o.shape===0,testing,connected:!!mate(),film:!!take,edit:panel==='postcard'};
     const k=JSON.stringify(state);
     if(k===reportKey)return;
     reportKey=k;
@@ -9523,6 +9846,14 @@ W.Companion=Companion;
            if(take)stopFilm(false,true);
            if(panel)dismiss(false,true);
            document.querySelector('[data-view="'+d.role+'"]').click();if(panel)dismiss(false,true);conceal();return
+        }
+        if(bridge?.separate){
+           if(['x','n','c','b'].includes(d.scene)){
+              if(take)stopFilm(false,true);
+              if(panel)dismiss(false,true);
+              change(d.scene);conceal();report()
+           }
+           return
         }
         if(!mate()||o.view!=='l')return;
 
@@ -9576,7 +9907,7 @@ W.Companion=Companion;
     }
   }
   function clampSpeed(x){return Math.max(-6,Math.min(6,x))}
-  current();audio.change(o.scene);art.afterStart=Date.now()/1000;art.ready=()=>{if(panel==='motor')fillCars();render()};joinedAt=Date.now();bind();refresh();wake(3950);setupCompanionPages();ping();requestAnimationFrame(animate);
+  current();audio.change(o.scene);art.afterStart=Date.now()/1000;art.ready=()=>{if(panel==='motor')fillCars();render()};joinedAt=Date.now();bind();refresh();conceal();setupCompanionPages();resumeFilm();ping();requestAnimationFrame(animate);
 
 })(window.Winter);
 
