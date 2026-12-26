@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#111f3c">
-<title>保卫小萝卜 V2.0 · 星光童话大冒险</title>
+<title>保卫小萝卜 V2.1 · 星光童话大冒险</title>
 <style>
 * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
 :root { background:#11203d; color:#fff6d9; font:700 20px/1.3 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; color-scheme:dark }
@@ -102,7 +102,7 @@ footer { text-align:center; position:absolute; width:100%; bottom:8px; color:#d5
 }
 .wave-grid small { white-space:nowrap; margin-left:5px; color:#cee3e8; font-size:14px }
 
-/* 2.0 • glove-friendly controls and optional night profile */
+/* Glove-friendly controls and optional night profile */
 body.night::after { content:""; position:fixed; inset:0; background:#140e29; opacity:.22; z-index:6; pointer-events:none }
 .soft * { animation:none!important; transition:none!important }
 #map .ribbon { position:absolute; top:567px; min-height:64px; padding:0 22px; gap:12px; border-radius:36px; color:#fff1be; border:2px solid #78a4b9; background:linear-gradient(#2c5668,#142740); box-shadow:inset 0 2px #ffffff26,0 4px #09182e,0 9px 19px #00132d4d }
@@ -167,6 +167,258 @@ body.night::after { content:""; position:fixed; inset:0; background:#140e29; opa
 
 
 </style>
+<style>
+/* V2.1. All hit areas are measured after the viewport transform. */
+body { --touch:58px; --prime:64px; --world:#266974 }
+button,button.nav,#panel .buttons button,.round,#map button.ribbon {
+  min-height:max(var(--touch),58px); min-width:max(var(--touch),58px)
+}
+.round { border-radius:50%; width:max(var(--touch),60px); height:max(var(--touch),60px) }
+#map .ribbon { min-height:max(var(--prime),64px); top:562px; font-size:21px }
+#map #start { min-height:max(var(--prime),76px) }
+#map .arrow { height:max(75px,var(--prime)); width:max(75px,var(--prime)) }
+#map #score, #leave { min-height:max(var(--touch),62px) }
+#bar { top:6px; align-items:center; justify-content:space-between; height:75px }
+#bar .nav, #bar .slab { min-height:max(var(--prime),64px) }
+#bar button { font-size:22px }
+#bar #speed { font-size:25px; min-width:83px }
+#bar #waves { font-size:23px }
+#early { min-height:max(65px,var(--touch)); padding-inline:22px }
+#play .wing { display:none }
+#assist button { position:relative }
+#assist button>* { pointer-events:none }
+#map .top { gap:12px; top:19px }
+body:not(.panoramic) #map .top.left { left:17px; gap:9px }
+body:not(.panoramic) #map #leave { padding-inline:14px; gap:4px }
+body:not(.panoramic) #map #leave:not([hidden])+#score { padding-inline:13px; gap:10px }
+body:not(.panoramic) #map #score span { gap:5px }
+#autoView { display:flex; align-items:center; justify-content:center; gap:11px; color:#b8eddd;
+  margin:14px 0 6px; font-size:18px; line-height:30px; font-weight:700 }
+#autoView::before { content:""; width:10px; height:10px; border-radius:50%; background:#7ae3bd; box-shadow:0 0 12px #51ffd580 }
+#panel .books button,#panel .buttons button { min-height:max(66px,var(--touch)) }
+#veil { z-index:4 }
+#panel { z-index:5 }
+#notice { z-index:3 }
+#panel .close { right:17px; top:15px }
+#panel h2 { padding-inline:42px }
+#panel.guide p { line-height:1.53 }
+#panel .wave-grid>div { min-width:0 }
+#panel .guide-grid>div canvas,#panel .wave-grid>div canvas { flex-shrink:0 }
+#panel .pref .nav { padding-inline:17px }
+#panel.collection .entry { min-height:116px }
+#panel.result .row.buttons { flex-wrap:nowrap }
+#panel.result .buttons button { padding-inline:20px }
+#panel.result .buttons { margin-top:19px }
+#panel.result p { line-height:1.5 }
+#panel.result #laurel { height:181px }
+#panel.result .award { margin-top:10px }
+#wheel button.buy { font-size:16px; font-weight:850 }
+#wheel button.buy>canvas { margin-top:-8px }
+#wheel button.buy span { font-size:17px }
+#wheel button.buy:disabled { filter:saturate(.26) brightness(.72) }
+#wheel .upgrade:not(:disabled) { --tint:#87efbc }
+#tip { line-height:1.25 }
+body.low #bar { top:4px; gap:12px; left:22px; right:22px; height:80px }
+body.low #bar .round { height:var(--prime); width:var(--prime) }
+body.low #bar .nav { padding-inline:18px }
+body.low #bar #funds { padding-inline:15px; min-width:226px }
+body.low #tip { font-size:19px; left:290px; right:290px }
+body.low #bottom { padding-inline:26px }
+body.low #early { font-size:21px; min-width:244px }
+body.low footer { font-size:15px; bottom:4px }
+body.low #chapter { font-size:28px }
+body.low #score { padding-inline:16px; gap:12px }
+body.low #map .top { top:17px; gap:10px }
+body.low #map .top.left { left:18px }
+body.low #map .top.right { right:18px }
+body.low .row.top .round svg { width:33px; height:33px }
+body.low #panel .close { width:var(--prime); height:var(--prime); top:10px }
+body.low #panel.guide { padding-block:25px 23px }
+body.low #panel:not(.result):not(.draft) h2 { margin-bottom:34px }
+body.low #panel.settings .pref { padding-block:14px }
+body.low #panel.result .buttons { margin-top:15px }
+/* In a live 18-column run the narrow version folds both wings below the field. */
+.folded #bottom { top:618px; height:75px; padding-inline:28px }
+.folded #tip { bottom:24px }
+.folded #stageInfo { top:618px; left:32px; padding:8px 10px; width:190px; height:75px;
+  flex-direction:row; flex-wrap:wrap; gap:4px 9px; align-content:center; justify-content:center }
+.folded #stageInfo:not([hidden])~#bottom #levelName { visibility:hidden }
+.folded #stageInfo .hpbar { width:145px; flex-basis:85% }
+.folded.family #assist { top:618px; right:28px; flex-direction:row; gap:12px; width:auto }
+.folded.family #assist b { display:none }
+.folded.family #assist button { width:125px; height:75px; font-size:17px; gap:1px; flex-direction:row; padding-right:6px }
+.folded.family #assist button canvas { width:48px!important; height:42px!important }
+.folded.family #assist button span { white-space:nowrap }
+.folded.family #upcoming { display:none }
+.folded.family #tip { right:448px; left:235px }
+.folded.family #early { position:absolute; left:44%; transform:translateX(-50%); bottom:3px }
+.folded.family #bottom:has(#early:not([hidden])) #tip { display:none }
+.folded #play:not([hidden])~#notice { top:630px; max-width:550px }
+.folded.family #play:not([hidden])~#notice { top:626px; left:43%; max-width:505px; font-size:17px }
+/* Starlit chapter carousel for very wide windows. */
+.panoramic #map .top.left,.panoramic.low #map .top.left { left:calc(var(--bleed) + 43px) }
+.panoramic #map .top.right,.panoramic.low #map .top.right { right:calc(var(--bleed) + 43px) }
+.panoramic #map .top { top:25px }
+.panoramic #map .arrow {
+  position:absolute; left:calc(640px - var(--planet)); top:151px; transform:translateX(-50%);
+  width:350px; height:395px; display:flex; flex-direction:column; justify-content:flex-end;
+  border:none; box-shadow:none; background:none; gap:13px; border-radius:80px; padding-bottom:6px
+}
+.panoramic #map #next { left:calc(640px + var(--planet)); right:auto }
+.panoramic #map .arrow span {
+  display:flex; align-items:center; justify-content:center; gap:13px; min-width:220px;
+  padding:15px 26px; font-size:25px; letter-spacing:2px; border-radius:45px; color:#fff3ca;
+  background:linear-gradient(#305475,#162d50); border:2px solid #b3e4f5a8;
+  box-shadow:inset 0 3px #defaff1f,0 5px #091c37,0 12px 25px #0713314a
+}
+.panoramic #map .arrow:hover span { border-color:#ffe296 }
+.panoramic #map #next span { flex-direction:row-reverse }
+.panoramic #map .arrow svg { width:26px; height:26px; color:#ffdd80 }
+.panoramic #map .arrow small { font-size:18px; color:#c4e4f1; text-shadow:0 2px 5px #0b1a32 }
+.panoramic #map .ribbon { font-size:24px; padding-inline:29px }
+.panoramic #map #modes { right:902px }
+.panoramic #map #skins { left:902px }
+.panoramic #map #start { font-size:30px; height:84px }
+.panoramic #map #dots { top:667px }
+/* The two illustrated consoles live outside the grid. The existing buttons
+   are reflowed in place so a resize cannot duplicate event handlers. */
+.wide #bar,.wide #bottom,.wide #funds { display:contents }
+.wide #funds>i { display:none }
+.wide #bar>*:not(#funds),.wide #coins,.wide #life,.wide #levelName,.wide #early,.wide #upcoming {
+  position:absolute; margin:0; z-index:1
+}
+.wide #bar button,.wide.low #bar button.nav,.wide.low #bar button.round {
+  top:20px; height:78px; min-height:max(78px,var(--touch)); font-size:23px;
+  border:2px solid #83b9c995; box-shadow:inset 0 3px #ddffff21,0 5px #071831,0 8px 12px #07182a54;
+  padding:0; border-radius:39px; background:linear-gradient(159deg,#2c5268,#162e4c 78%)
+}
+.wide #bar #exit { left:var(--dock); width:calc(var(--rail) - 184px); gap:8px }
+.wide #bar #manual { left:calc(var(--dock) + var(--rail) - 170px); width:78px }
+.wide #bar #sound { left:calc(var(--dock) + var(--rail) - 78px); width:78px }
+.wide #bar #manual svg,.wide #bar #sound svg { width:33px; height:33px }
+.wide #bar #waves { right:calc(var(--dock) + 210px); min-width:0; width:calc(var(--rail) - 210px); font-size:22px; gap:6px }
+.wide #bar #waves svg:first-child { color:#ffdd79; width:24px }
+.wide #bar #waves small { font-size:17px }
+.wide #bar #speed { right:calc(var(--dock) + 121px); min-width:78px; width:78px; font-size:26px }
+.wide #bar #pause { right:var(--dock); width:110px; min-width:0; gap:8px }
+.wide #bar #pause svg { width:24px }
+.wide #bar #pause.active,.wide #bar #speed.active { color:#ffe089; border-color:#ffce68 }
+.wide #bar button.nav:hover,.wide #bar button.round:hover { border-color:#fae5aa }
+.wide #play .wing {
+  display:block; position:absolute; width:var(--rail); top:122px; bottom:28px; border-radius:42px;
+  background:radial-gradient(ellipse 100% 53% at 40% -12%,var(--world),transparent),
+    linear-gradient(156deg,#1e4359f7,#102a43fa 64%,#132039fa);
+  box-shadow:inset 0 3px #d8ffff21,inset 0 -5px #0b1d36ac,0 5px 0 2px #081931,0 16px 25px #02142d69;
+  border:2.5px solid #719eb3
+}
+.wide #workshop { left:var(--dock) }
+.wide #outpost { right:var(--dock) }
+.wide #levelName { left:calc(var(--dock) + 26px); font-size:26px; top:142px; line-height:1.32; flex-direction:column; align-items:flex-start; gap:2px }
+.wide #levelName b { font-size:17px; font-weight:850; color:#ffe182; letter-spacing:3px }
+.wide #coins {
+  left:calc(var(--dock) + var(--rail) - 157px); width:134px; top:149px;
+  height:52px; font-size:27px; border-radius:29px; background:#082439be;
+  border:2px solid #ffe18a63; box-shadow:inset 0 3px #06182f75; gap:8px
+}
+#shelf {
+  position:absolute; inset:98px 18px 65px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr)); gap:12px
+}
+.blueprint {
+  position:relative; display:grid; grid-template-columns:auto auto; grid-template-rows:76px 33px; gap:0 10px;
+  justify-items:center; justify-content:center; align-content:center; border-radius:26px;
+  background:radial-gradient(ellipse 100% 85% at 50% 3%,var(--mist),transparent),linear-gradient(#27475d,#10283f);
+  border:2px solid var(--tint); box-shadow:inset 0 2px #ffffff25,inset 0 -4px #09203d65,0 4px #071933;
+  font-size:20px; text-shadow:0 2px #112340
+}
+.blueprint canvas { grid-column:span 2; pointer-events:none }
+.blueprint strong { display:flex; align-items:center; color:#ffda73; gap:3px; font-size:20px; font-variant-numeric:tabular-nums }
+.blueprint strong svg { width:22px; height:22px }
+.blueprint.active { border-color:#fff5be; background:radial-gradient(ellipse at 50% 0,var(--mist),#286663); box-shadow:inset 0 0 0 3px #fff290,0 0 20px #e3ec7754 }
+.blueprint.active::before { content:"✓"; position:absolute; top:9px; right:10px; background:#ffdc77; color:#244237; border-radius:20px; width:30px; line-height:30px; text-shadow:none }
+.blueprint:disabled { filter:saturate(.32) brightness(.75); border-color:#6e92a7 }
+#buildHelp { position:absolute; bottom:21px; width:100%; font-size:18px; color:#c6e4ef; line-height:1.35; text-align:center; font-weight:650 }
+#portrait { position:absolute; left:10px; top:-2px }
+.wide #life { top:140px; right:calc(var(--dock) + 28px); width:calc(var(--rail) - 172px); white-space:nowrap; height:38px; gap:8px; font-size:27px; line-height:32px; color:#fff0b0 }
+.wide #life svg { flex:none; width:30px; height:30px }
+.wide #life::after { content:"/ 10"; color:#c6dfe7; font-size:18px; margin-top:3px }
+.wide #life::before { content:"萝卜生命"; margin-right:auto; color:#ffede0; font-size:19px; white-space:nowrap }
+.wide #vital { position:absolute; left:142px; top:61px; right:25px }
+#health { display:flex; gap:4px; height:15px; border-radius:8px; overflow:hidden; box-shadow:0 2px #0b2336 }
+#health i { background:linear-gradient(#ffaea1,#ff6c70 66%,#ee5164); border-radius:3px; flex:1 }
+#health .empty { background:#10243a }
+#tally { margin-top:10px; text-align:left; font-size:17px; color:#d7efed; font-weight:650 }
+.wide #stageInfo {
+  top:209px; right:calc(var(--dock) + 21px); left:auto;
+  width:calc(var(--rail) - 167px); height:32px; padding:0; gap:6px; flex-direction:row;
+  font-size:17px; color:#ffe08e; border:none; background:transparent; justify-content:start; white-space:nowrap
+}
+.wide #stageInfo .hpbar { height:10px; flex:1; min-width:25px }
+.wide #stageInfo span { font-size:15px }
+#callTitle { position:absolute; top:130px; width:100%; line-height:29px; font-size:20px; letter-spacing:3px; color:#ffe39a; display:flex; align-items:center; justify-content:center; gap:13px }
+#callTitle::before,#callTitle::after { content:""; width:20%; height:2px; background:linear-gradient(90deg,transparent,#ffd88bc9) }
+#callTitle::after { transform:rotate(180deg) }
+.wide #orders,.wide #assist { display:grid; grid-template-columns:1fr; grid-template-rows:repeat(3,86px); gap:12px; width:auto; position:absolute; align-items:stretch }
+.wide #orders { top:175px; left:21px; right:21px }
+.wide #assist { top:299px; right:calc(var(--dock) + 23px); width:calc(var(--rail) - 46px) }
+.wide #assist>b { display:none }
+#orders button,.wide #assist button {
+  border:2px solid #659bb0; box-shadow:inset 0 3px #eaffff15,inset 0 -4px #06193653,0 4px #081934;
+  border-radius:26px; display:flex; flex-direction:row; text-align:left; justify-content:flex-start;
+  height:auto; width:100%; font-size:22px; color:#fff5de; background:linear-gradient(118deg,#307274,#173952 69%);
+  gap:11px; padding:0 22px 0 10px
+}
+#orders button:nth-child(2),.wide #assist button[data-skill="1"] { background:linear-gradient(118deg,#8d5145,#573953 69%); border-color:#d78e60 }
+#orders button:nth-child(3),.wide #assist button[data-skill="2"] { background:linear-gradient(118deg,#51467e,#303157 69%); border-color:#867ec1 }
+#orders b,#orders small, .wide #assist span::after { display:block }
+#orders small,.wide #assist span::after { font-size:16px; margin-top:2px; color:#d3eaf6; font-weight:600 }
+#orders button:nth-child(2) small { color:#ffdd98 }
+#orders svg { margin-left:auto; width:33px; height:33px; color:#ffedd6 }
+#orders button.active { border-color:#ff9f83; box-shadow:inset 0 0 0 2px #ff7471,0 4px #081934 }
+#orders button.active svg { color:#ff716f }
+#orders button:disabled,.wide #assist button:disabled { filter:saturate(.44) brightness(.79) }
+.wide #assist button { padding-left:24px; gap:20px }
+.wide #assist span::after { content:attr(data-info) }
+.wide #assist button:not(:disabled)::after { content:""; flex:none; width:12px; height:12px; margin-left:auto;
+  margin-right:6px; border:2px solid #c2ffee; border-radius:50%; background:#7bffcd; box-shadow:0 0 14px #5aeac586 }
+.wide #early,.wide #upcoming { top:601px; min-height:65px; bottom:auto; right:calc(var(--dock) + 27px); width:calc(var(--rail) - 54px); padding:0; gap:8px }
+.wide #early { font-size:22px; top:596px; height:70px; min-height:max(70px,var(--touch)) }
+.wide #upcoming { font-size:19px; color:#d4edf4; text-shadow:none }
+.wide #upcoming canvas { flex-shrink:0 }
+.wide #bottom #tip { top:660px; bottom:auto; left:0; right:0; height:33px; font-size:20px }
+.wide #play:not([hidden])~#notice { top:652px; line-height:22px; padding:9px 25px; height:44px }
+.wide #play:not([hidden])~footer { bottom:4px }
+.wide.slim #bar #exit { width:calc(var(--rail) - 164px); font-size:20px; gap:0 }
+.wide.slim #bar #manual { left:calc(var(--dock) + var(--rail) - 154px); width:72px }
+.wide.slim #bar #sound { left:calc(var(--dock) + var(--rail) - 72px); width:72px }
+.wide.slim #bar #waves { right:calc(var(--dock) + 171px); width:calc(var(--rail) - 171px); font-size:20px; gap:5px }
+.wide.slim #bar #waves small { font-size:16px }
+.wide.slim #bar #waves svg,.wide.slim #bar #pause svg { display:none }
+.wide.slim #bar #speed { right:calc(var(--dock) + 93px); width:70px; min-width:var(--touch) }
+.wide.slim #bar #pause { width:83px; font-size:21px }
+.wide.slim #levelName { left:calc(var(--dock) + 20px); font-size:23px }
+.wide.slim #coins { left:calc(var(--dock) + var(--rail) - 135px); width:118px; font-size:24px }
+.slim .blueprint { font-size:17px; column-gap:6px }
+.slim .blueprint strong { font-size:17px }
+.slim .blueprint strong svg { width:19px; height:19px }
+.slim #shelf { left:13px; right:13px; column-gap:10px }
+.slim #buildHelp { font-size:16px }
+.slim #orders button,.wide.slim #assist button { padding:0 12px 0 4px; gap:6px; font-size:20px }
+.wide.slim #assist button { padding-left:18px; gap:16px }
+.slim #orders small,.wide.slim #assist span::after { font-size:15px }
+.slim #portrait { left:2px; top:3px }
+.slim #portrait canvas { width:121px!important; height:117px!important }
+.slim #vital { left:121px; right:18px }
+.wide.slim #life { right:calc(var(--dock) + 20px); width:calc(var(--rail) - 143px); font-size:23px; gap:5px }
+.wide.slim #life::before { content:"生命"; font-size:17px }
+.slim #tally { font-size:15px; white-space:nowrap }
+.wide.slim #stageInfo { right:calc(var(--dock) + 14px); width:calc(var(--rail) - 137px); font-size:15px }
+.wide.slim #early { font-size:20px; gap:4px; right:calc(var(--dock) + 22px); width:calc(var(--rail) - 44px) }
+.wide.slim #upcoming { gap:3px; font-size:16px; white-space:nowrap }
+.wide.slim #upcoming canvas { width:34px!important; height:auto!important }
+
+
+</style>
 </head>
 <body>
 <canvas id="base" aria-hidden="true"></canvas>
@@ -202,6 +454,16 @@ body.night::after { content:""; position:fixed; inset:0; background:#140e29; opa
       <button id="speed" class="nav">1×</button>
       <button id="pause" class="nav"></button>
     </div>
+    <aside id="workshop" class="wing" aria-label="快捷建塔">
+      <div id="shelf"></div>
+      <div id="buildHelp"></div>
+    </aside>
+    <aside id="outpost" class="wing" aria-label="守卫与支援">
+      <div id="portrait"></div>
+      <div id="vital"><div id="health"></div><div id="tally"></div></div>
+      <div id="callTitle"></div>
+      <div id="orders"></div>
+    </aside>
     <div id="assist" hidden></div>
     <div id="stageInfo" hidden></div>
     <div id="wheel" hidden></div>
@@ -238,7 +500,7 @@ const props = {
   M:['蘑菇',72,30], L:['树桩',135,44], C:['宝箱',185,65], R:['陨石',240,62], T:['帐篷',165,50], I:['糖冰',195,55]
 }
 const worlds = ['星光森林','月色海湾','极光雪原']
-// Each waypoint / obstacle uses a column (0…9,a,b) followed by a row (0…6).
+// Each waypoint / obstacle uses a column (0…9,a…h) followed by a row (0…6).
 const designs = [
   ['萤火小径','01 31 35 75 71 a1 a4 b4','M10 M23 L14 C43 M46 T52 R64 M80 C93 M96 Lb1 M86 L50 T06 R02','nnfnasffab',315],
   ['松果弯道','05 25 21 61 64 94 91 b1','L00 M11 C13 R35 T40 M43 C54 M66 L72 M85 M90 Ta3 Rb5 M33 L53 C82 T32','nfnasafsfab',315],
@@ -251,8 +513,8 @@ const designs = [
   ['雪松哨站','00 02 42 40 60 63 93 91 b1 b5','M11 C23 T25 M30 L43 R36 C51 M80 R75 L81 M84 Ta0 M15 L95 C55','nsafsfaaffsasb',430],
   ['极光之巅','03 13 10 50 54 24 26 a6 a1 71 74 84','M01 L02 C22 M35 R41 L43 M61 C63 T65 R80 M83 C95 Tb2 Mb0 Rb6','nfasaffsasaafsb',370]
 ]
-const parse = s => ({x:parseInt(s[0],12), y:+s[1]})
-const key = (x,y) => y*12+x
+const parse = s => ({x:parseInt(s[0],18), y:+s[1]})
+const key = (x,y) => y*18+x
 const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y)
 function route(str) {
   const bends=str.split(' ').map(parse), path=[bends.shift()]
@@ -301,7 +563,7 @@ const levels=designs.map(([name,bends,items,pattern,cash],i)=>{
   const alt=i===8?route('06 04 44 46 66 63 93 91 b1 b5'):null
   const tides=i===4?'12 23 24 33 41 54 64 82 84 93 a4'.split(' ').map(parse).filter(p=>!path.some(q=>dist(p,q)===0)):[]
   const jumps=i===5?[[3,6],[17,20]]:[]
-  return {i,name,world:i<4?0:i<7?1:2,path,alt,tides,jumps,tip:tips[i],boss:({3:'pine',6:'crab',9:'snow'})[i]||'stag',
+  return {i,name,cols:12,reach:1,pace:1,world:i<4?0:i<7?1:2,path,alt,tides,jumps,tip:tips[i],boss:({3:'pine',6:'crab',9:'snow'})[i]||'stag',
     road:new Set(path.concat(alt||[]).map(p=>key(p.x,p.y))),
     props:items.split(' ').map(s=>({kind:s[0],...parse(s.slice(1))})),
     waves:[...pattern].map((c,w)=>{
@@ -311,8 +573,37 @@ const levels=designs.map(([name,bends,items,pattern,cash],i)=>{
       return data
     }),cash}
 })
-function chooseMap(i,mode){
-  const map=levels[i]
+// 独立的全景路线。列号 0…h，关卡和存档仍用原来的 0…9。
+const vistas=[
+  ['01 31 35 75 71 b1 b5 f5 f2 h2','M10 M23 L14 C43 M46 T52 R64 M80 C93 M96 T06 R02 L50 Rb0 L84 Md1 Mc4 Ld6 Te3 Mf0 Cg4 Mh5 Rh0 M60',385],
+  ['05 25 21 61 64 94 91 d1 d5 g5 g2 h2','L00 M11 C13 R35 T40 M43 C54 M66 L72 M85 M90 Ta3 M33 L53 C82 T32 Rb5 Lc2 Md0 Re3 Mf4 Cg1 Th6 M75 Mf0',395],
+  ['01 g1 g3 13 15 h5','M10 T20 C32 M52 R64 L74 M24 R96 C92 Ta0 Lb4 M46 M54 C84 M06 Lc2 Me0 Mh3 Rf4 Lc6 Te6 C02 Mf2',410],
+  ['03 13 11 51 54 24 26 96 91 d1 d4 b4 b6 g6 g2 h2','M01 L14 C23 T30 R42 M45 L63 M74 C83 R85 Ma0 Mb3 T72 Cc2 Lb0 Te3 Rh6 Mf1 Lf4 Mh4 Me5',415],
+  ['02 32 34 04 06 76 71 b1 b4 94 96 e6 e1 g1 g5 h5','T10 M13 L21 C44 R50 M52 C63 L55 R83 M85 Ma0 Ta3 M86 Me0 Mc2 Cc4 Ld5 Th3 Rg6 Mf2 Lf4 M15',415],
+  ['06 03 23 20 60 64 34 36 a6 a2 d2 d5 g5 g1 h1','L10 M14 C12 M31 R42 L55 C73 M75 T81 R94 La0 Mb5 M51 Mc1 Lc3 Rc6 Tf2 Cg0 M53 Lh4 Rf6 M91',495],
+  ['01 51 54 14 16 86 80 b0 b3 93 95 e5 e1 h1 h5','M03 C12 T20 M25 R33 M45 L42 C63 M71 R75 Ta2 Lb6 M92 M62 Ld0 Cc3 Rd4 Mf2 Mg4 Tg6 Rh0',435],
+  ['04 24 21 91 94 54 56 d6 d1 g1 g4 h4','L00 C12 M15 R13 T36 M32 C43 R52 L65 M73 C85 Ta3 Mb0 Lb5 I33 I42 I82 I63 I35 I83 Ic2 Ic4 Ie3 If5 Mg6 Me0 Th1 Cg5 Ra1',440],
+  ['00 02 42 40 70 73 b3 b1 e1 e5 h5','M11 C23 T25 M30 L43 R36 C51 M80 R65 L81 M84 Ta0 M15 C55 L95 Rc2 Md4 Lg2 Rf6 Th1 Mg4 Md0',510],
+  ['03 13 10 50 54 24 26 86 81 c1 c4 a4 a6 g6 g1 h1','M01 L02 C22 M35 R41 L43 M61 C63 T65 R80 Mb3 Cd1 Tb2 Mb0 Rb5 Re3 Mf5 Mf1 Ce5 Lh2 Ld4 Mh3',455],
+  ['03 13 10 90 92 32 34 74 76 d6 d1 g1 g4 h4','L00 M15 T21 C53 R63 C84 M85 Tb2 Lb5 M51 Lc0 Te3 Cg6 Mh1 Rf5 La3',500]
+]
+function panorama(base,endless){
+  const n=endless?10:base.i,[bends,items,cash]=vistas[n]
+  const path=route(bends)
+  const alt=n===8?route('06 04 44 46 76 73 b3 b1 e1 e5 h5'):null
+  const jumps=n===5?[[3,7],[17,21],[30,34]]:[]
+  const tides=n===4?'23 41 54 64 82 92 a5 b5 c3 d2 d4 f3 f5'.split(' ').map(parse):[]
+  const props=items.split(' ').map(p=>({kind:p[0],...parse(p.slice(1))}))
+  const road=new Set(path.concat(alt||[]).map(p=>key(p.x,p.y)))
+  // Account for shortcuts when setting travel time. Keep extra distance valuable.
+  const travel=(path,jumps)=>path.length-1-jumps.reduce((s,[a,b])=>s+b-a,0)
+  const length=travel(path,jumps)/travel(base.path,base.jumps)
+  return {...base,path,alt,jumps,tides,cash,props,road,cols:18,reach:1.08,
+    pace:1+(length-1)*.39,tip:n===5?'三对旋涡会抄近路，守住同色出口':base.tip}
+}
+const horizons=levels.map(l=>panorama(l,false))
+function chooseMap(i,mode,wide){
+  const map=wide?horizons[i]:levels[i]
   if(mode==='blitz'){
     const waves=[0,2,4,6,8,map.waves.length-1].map(n=>({...map.waves[n],interval:.5}))
     return {...map,waves,cash:map.cash+80}
@@ -320,10 +611,11 @@ function chooseMap(i,mode){
   if(mode==='endless'){
     const path=route('03 13 10 90 92 32 34 74 76 b6')
     // This island belongs to this run. Never append waves to a campaign map.
-    return {i:3,name:'永夜花园',world:0,boss:'pine',path,alt:null,jumps:[],tides:[],
+    const garden={i:3,cols:12,reach:1,pace:1,name:'永夜花园',world:0,boss:'pine',path,alt:null,jumps:[],tides:[],
       road:new Set(path.map(p=>key(p.x,p.y))),cash:410,tip:'每五波一位首领，守住十波挑一份祝福',
       props:'L00 M15 T21 C53 R63 C84 M85 Tb2 Lb5 M51'.split(' ').map(p=>({kind:p[0],...parse(p.slice(1))})).filter(o=>!path.some(q=>dist(o,q)===0)),
       waves:Array.from({length:10},(_,j)=>endWave(j+1))}
+    return wide?panorama(garden,true):garden
   }
   return map
 }
@@ -332,14 +624,14 @@ function endWave(n){
   if(n%5===0)w.boss=['pine','crab','snow'][(n/5-1)%3]
   return w
 }
-const valid=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<12&&y>=0&&y<7
-const range=t=>towers[t.type].range[t.level-1]
+const valid=(x,y,cols)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<cols&&y>=0&&y<7
+const range=(t,level=t.level)=>towers[t.type].range[level-1]*(t.reach||1)
 const price=t=>towers[t.type].cost[t.level]
 const refund=t=>Math.floor(t.paid*.8)
 const step=1/60
 class Battle {
-  constructor(i,emit=()=>{},random=Math.random,mode='classic'){
-    this.mode=mode;this.map=chooseMap(i,mode)
+  constructor(i,emit=()=>{},random=Math.random,mode='classic',wide=false){
+    this.mode=mode;this.map=chooseMap(i,mode,wide)
     this.family=mode==='family';this.endless=mode==='endless'
     this.perks=[0,0,0,0,0,0];this.picks=null;this.cleared=0
     this.iceUntil=0;this.readyAt=[0,0,0];this.nextLane=0;this.kills=0
@@ -355,7 +647,7 @@ class Battle {
   }
   at(x,y){return this.towers.find(t=>t.x===x&&t.y===y)||this.items.find(t=>t.x===x&&t.y===y)}
   wet(x,y){return this.highTide&&this.map.tides.some(p=>p.x===x&&p.y===y)}
-  canBuild(x,y){return !this.wet(x,y)&&valid(x,y)&&!this.map.road.has(key(x,y))&&!this.at(x,y)}
+  canBuild(x,y){return !this.wet(x,y)&&valid(x,y,this.map.cols)&&!this.map.road.has(key(x,y))&&!this.at(x,y)}
   build(x,y,type){
     if(this.status!=='play'||!this.canBuild(x,y)||!Number.isInteger(type)||!towers[type])return
     const paid=towers[type].cost[0]
@@ -364,7 +656,7 @@ class Battle {
     return this.place(x,y,type,1,paid)
   }
   place(x,y,type,level,paid){
-    const t={x,y,type,level,paid,cd:0,angle:-Math.PI/2,id:++this.serial}
+    const t={x,y,type,level,paid,reach:this.map.reach,cd:0,angle:-Math.PI/2,id:++this.serial}
     t.built=this.time;this.towers.push(t);this.emit('build',t);return t
   }
   upgrade(t){
@@ -400,7 +692,7 @@ class Battle {
     const growth=kind==='b'?Math.max(1.5,2.65-Math.max(0,i-4)*.23):2.65
     const tuning=this.endless?(.78+.026*w):this.mode==='blitz'?1.15:i===8?.88:1
     const max=Math.round(hp*(53+14*w+growth*w*w)*(1+i*.135)*tuning)
-    const m={kind,d,alt:!!alt,id:++this.serial,hp:max,max,speed:speed*(.78+.023*i+.017*Math.min(20,w)),gold,bite}
+    const m={kind,d,alt:!!alt,id:++this.serial,hp:max,max,speed:speed*this.map.pace*(.78+.023*i+.017*Math.min(20,w)),gold,bite}
     if(this.mode==='blitz')m.speed*=1.21
     if(summoned)m.gold=1
     if(kind==='b'){
@@ -476,7 +768,7 @@ class Battle {
       this.emit('ring',t,range(t));return
     }
     this.bullets.push({x:t.x,y:t.y,o,k,l,atk,angle:t.angle,
-      speed:[10,8,9,0,10,7][k],tx:o.x,ty:o.y,left:15,hit:k===2?new Set():null})
+      speed:[10,8,9,0,10,7][k],tx:o.x,ty:o.y,left:this.map.cols+3,hit:k===2?new Set():null})
     if(k===2&&this.perks[2]){
       const b=this.bullets[this.bullets.length-1]
       for(let j=0;j<this.perks[2];j++)this.bullets.push({...b,angle:b.angle+(j%2?-1:1)*(.085+.055*Math.floor(j/2)),hit:new Set()})
@@ -489,7 +781,7 @@ class Battle {
       this.around(b,.48,o=>{
         if(!b.hit.has(o.id)){b.hit.add(o.id);this.hurt(o,b.atk);this.emit('slice',o)}
       })
-      return b.left>0&&b.x>=-.6&&b.x<=11.6&&b.y>=-.6&&b.y<=6.6
+      return b.left>0&&b.x>=-.6&&b.x<=this.map.cols-.4&&b.y>=-.6&&b.y<=6.6
     }
     if(b.o.hp>0){b.tx=b.o.x;b.ty=b.o.y}
     const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy)
@@ -523,7 +815,7 @@ class Battle {
     this.emit('summon',m,n)
   }
   bossTick(m){
-    if(m.boss==='pine'&&m.d>=m.nextCall){this.summon(m,2);m.nextCall+=6}
+    if(m.boss==='pine'&&m.d>=m.nextCall){this.summon(m,2);m.nextCall+=this.map.cols===18?8.5:6}
     if(m.boss==='crab'&&this.time>=m.nextCall){
       m.guard=this.time+2.5;m.nextCall=this.time+6
       const t=this.towers.filter(t=>!(t.bubble>this.time)).sort((a,b)=>dist(m,a)-dist(m,b))[0]
@@ -616,10 +908,81 @@ class Battle {
     }
   }
 }
-const api={bosses,perks,levels,worlds,towers,foes,props,Battle,step,key,dist,range,price,refund}
+const api={bosses,perks,levels,horizons,worlds,towers,foes,props,Battle,step,key,dist,range,price,refund}
 if(typeof module!=='undefined'&&module.exports)module.exports=api
 else root.Orchard=api
 })(globalThis)
+
+</script>
+<script>
+/* One transform for painting, aim, touches and menus. Positions in model units
+   never depend on the window after a battle starts. */
+const Cabin=(()=>{
+'use strict'
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi))
+function measure(w,h,columns){
+  const zoom=Math.max(.01,Math.min(w/1280,h/720))
+  const width=w/zoom,ext=(width-1280)/2
+  const panoramic=width>=2016
+  const cols=columns||(panoramic?18:12)
+  const wings=panoramic||(cols===12&&width>=1680)
+  const folded=cols===18&&!wings
+  // With an 18-column run still in progress a 1024 px screen has 8 px
+  // left on each side. Collapse the controls, never discard a single cell.
+  const pitch=folded?Math.min(75,(width-20)/18):!wings?78:
+    cols===18?Math.min(86,Math.max(56/zoom,(width-728)/18)):panoramic?86:78
+  const cy=wings?351:folded?350:360,mag=pitch/78
+  const space=(width-pitch*cols)/2
+  const rail=clamp(space-78,300,412),inset=clamp((space-rail)/2,20,70)
+  const margin=space-ext
+  const paneX=640+width*.323
+  const hot=Math.ceil(56.1/zoom)
+  const grade=wings?'panorama':folded?'folded':'standard'
+  const toUI=(x,y)=>({x:640+(x-640)*mag,y:cy+(y-360)*mag})
+  const fromUI=(x,y)=>({x:640+(x-640)/mag,y:360+(y-cy)/mag})
+  const point=(x,y)=>({x:margin+(x+.5)*pitch,y:cy+(y-3)*pitch})
+  return {zoom,width,ext,cols,panoramic,wings,folded,grade,pitch,mag,cy,space,margin,rail,
+    inset,railX:inset-ext,hot,paneX,point,toUI,fromUI}
+}
+// Choose an arc when possible. A corner needs an inward facing fan with
+// its own empty centre, so tapping the very same tile always cancels.
+function wheel(v,p,upgrade){
+  const {x,y}=v.point(p.x,p.y)
+  const left=v.wings?v.railX+v.rail+12:10-v.ext
+  const right=1280-left
+  const top=v.wings?12:90,base=v.wings?645:v.folded?609:631
+  const fit=(ps,w,h)=>ps.every(([u,a],i)=>
+    u-w/2>=left&&u+w/2<=right&&a-h/2>=top&&a+h/2<=base&&
+    (Math.abs(x-u)>=w/2+v.pitch*.49||Math.abs(y-a)>=h/2+v.pitch*.49)&&
+    ps.slice(0,i).every(([s,t])=>Math.abs(s-u)>=w+5||Math.abs(t-a)>=h+5))
+  const side=x>=640?-1:1,down=y<=(top+base)/2?1:-1
+  if(upgrade){
+    const pair=[[x-127,y],[x+127,y]]
+    if(fit(pair,136,82))return pair
+    const u=clamp(x+side*143,left+69,right-69)
+    const mid=clamp(y,top+98,base-98)
+    return [[u,mid-50],[u,mid+50]]
+  }
+  const ring=Array.from({length:6},(_,i)=>{
+    const a=i*Math.PI/3-Math.PI/2
+    return [x+137*Math.cos(a),y+130*Math.sin(a)]
+  })
+  if(fit(ring,94,89))return ring
+  const arc=Array.from({length:6},(_,i)=>{
+    const a=i*Math.PI/5
+    return [x-209*Math.cos(a),y+down*178*Math.sin(a)]
+  })
+  if(fit(arc,94,89))return arc
+  // Three pairs curve away from the cell at both top and bottom corners.
+  const mid=clamp(y,top+153,base-153)
+  return Array.from({length:6},(_,i)=>{
+    const j=Math.floor(i/2)-1
+    return [x+side*(124+106*(i%2)+(j===0?20:0)),mid+j*103]
+  })
+}
+return {measure,wheel}
+})()
+if(typeof module!=='undefined'&&module.exports)module.exports=Cabin
 
 </script>
 <script>
@@ -1103,10 +1466,10 @@ function bay(ext){
 function snow(ext){
   const {sky,pine,crystal}=Scenery
   sky(2,ext)
-  P('M-400 570 Q64 333 263 390 Q450 294 571 324 Q710 254 834 273 Q1024 167 1194 327 L1680 573 1680 793 -400 793Z',G(263,605,'#cdeeff','#7196d8','#222d56'), '#dafaff',4)
+  P('M-1600 640 Q-988 340 -400 570 Q64 333 263 390 Q450 294 571 324 Q710 254 834 273 Q1024 167 1194 327 Q1550 535 1680 510 T3000 510 L3000 810 -1600 810Z',G(263,605,'#cdeeff','#7196d8','#222d56'), '#dafaff',4)
   for(let j=0;j<21;j++)pine(25+j*63,450+Math.sin(j/4)*48,.9+(j%5)*.25,2)
   fort(1010,278,.94)
-  P('M-300 719 Q-43 490 270 414 T701 338 Q943 243 1110 293 Q1214 341 1580 534 L1580 725Z',G(294,691,'#e6fcff','#9bd0ff','#5674bc','#16203f'),'#e5fcff',4)
+  P('M-1580 711 Q-970 403 -300 616 Q-43 490 270 414 T701 338 Q943 243 1110 293 Q1214 341 1580 534 T2900 533 L2900 822 -1580 822Z',G(294,691,'#e6fcff','#9bd0ff','#5674bc','#16203f'),'#e5fcff',4)
   const d='M337 441 C455 366 559 476 610 369 S820 367 904 303'
   P(d,null,'#3963ab',33);P(d,null,'#a5e3ff',27)
   Art.c.setLineDash([4,18]);P(d,null,'#fff5a8',8);Art.c.setLineDash([])
@@ -1142,7 +1505,7 @@ function floating(w,t,ext){
     O(x,y,1+i%3*.6,'#edfaff94')
   }
 }
-return {boss,hero,bubble,ice,house,bay,snow,floating,crown}
+return {boss,hero,bubble,ice,house,fort,island,bay,snow,floating,crown}
 })()
 
 </script>
@@ -1381,6 +1744,51 @@ function landscape(w,ext){
     end()
   }
 }
+// Chapter shortcuts are tiny neighbouring worlds, connected to the main
+// island by star trails. Their whole silhouettes double as touch targets.
+function neighbours(w,v,endless){
+  const r=rand(w+1504)
+  for(const d of [-1,1]){
+    const n=(3+w+d)%3,x=640+d*(v.paneX-640)
+    const depth=Math.min(1.22,(Math.abs(x-640)-484)/239)
+    const a=640+d*472,b=x-d*112*depth
+    for(let j=0;j<19;j++){
+      const t=j/18,u=a+(b-a)*t,h=358-Math.sin(t*pi)*45
+      if(endless||j%2&&depth<1)continue
+      O(u,h,3.6,'#ffe8a8b8')
+      if(j===8){glow(u,h,22,'#ffe65d70');star(u,h,10)}
+    }
+    go(x,351,depth)
+    glow(0,-33,208,['#78fc9c42','#9ce9ff5c','#93dfff57'][n])
+    if(n===1){
+      Story.island(0,0,1.02)
+      beacon(74,-15,1.29)
+      for(let j=0;j<9;j++)E(r()*240-120,83+r()*14,7+r()*14,1.3,'#cffcff70')
+    }else{
+      E(0,42,139,43,'#112646a1')
+      for(let i=-3;i<=3;i++){
+        go(i*36,50,1-Math.abs(i)*.10,.13*i)
+        P('M-28 -21 L-13 16 8 33 28 -20Z',G(-13,33,n?'#669cda':'#697895','#232f56'),ink,2)
+        end()
+      }
+      E(0,14,152,54,n===2?'#638cd5':'#2c705e',ink,3)
+      E(0,0,155,52,G(-48,52,...themes[n].grass),themes[n].rim,4)
+      for(const s of [-1,1]){pine(115*s,-11,1.14,n);pine(92*s,-24,1.45,n)}
+      if(n===2){Story.fort(44,-24,.79);crystal(-108,16,1.03);crystal(115,23,.78)}
+      else{Story.house(59,-20,1.11);mushroom(-105,16,1.23);lamp(88,26,.78)}
+      for(let j=0;j<15;j++){
+        const x=r()*215-107,y=24+r()*15
+        sprig(x,y,.39+r()*.35,n)
+        if(j%3===1)flower(x,y-8,.6,j%2?'#fff08f':'#ffb3c7')
+      }
+    }
+    shadow(-18,12,47)
+    Story.boss(['pine','crab','snow'][n],-18,-25,1.48,.2)
+    star(-97,-128,11);sparkle(118,-89,7);sparkle(145,-110,4)
+    if(endless)label(Orchard.bosses[['pine','crab','snow'][n]][0],0,107,23,white,ink)
+    end()
+  }
+}
 function logo(){
   const chars=[...'保卫小萝卜'],rot=[-.12,-.05,0,.06,.14]
   go(640,75,1)
@@ -1429,11 +1837,11 @@ function node(x,y,n,active,locked,record,t){
   }
   end()
 }
-function sparks(t,ext,small=false){
+function sparks(t,ext,small=false,edge=172){
   for(let i=1;i<=45;i++){
     const x=((i*283.7)%(1280+2*ext))-ext+16*Math.sin(i+t*.5)
     const y=72+((i*183.7)%601)+14*Math.sin(i+t*.73)
-    if(small&&x>145&&x<1135)continue
+    if(small&&x>edge-24&&x<1304-edge)continue
     go(x,y);alpha(.5+.42*Math.sin(t*2+i*43))
     glow(0,0,16,'#fcf0705f');if(i%4)sparkle(0,0,2+i%4,'#fffab2');else O(0,0,2.3,'#ffef90');end()
   }
@@ -1463,7 +1871,7 @@ function actors(w,selected,save,t,ext,skin=0,pet=false,endless=false){
   })
   sparks(t,ext)
 }
-return {themes,first,positions,logo,actors,landscape,sky,pine,bush,flower,sprig,lamp,beacon,crystal,rand,label,sparks}
+return {themes,first,positions,logo,neighbours,actors,landscape,sky,pine,bush,flower,sprig,lamp,beacon,crystal,rand,label,sparks}
 })()
 
 </script>
@@ -1473,54 +1881,86 @@ const Board=(()=>{
 const {go,end,alpha,E,O,B,P,L,G,glow,star,sparkle,shadow,carrot,monster,prop,tower,coin,portal,ink,white,pi,tau}=Art
 const {themes,sky,bush,pine,flower,lamp,sprig,rand,label}=Scenery
 const {range,key,towers}=Orchard
-const tile=78, left=172, top=87
+const tile=78,top=87
+let left=172,view
+function configure(v){
+  view=v
+  left=640-view.cols*tile/2
+}
+function beginBoard(){
+  go(640,view.cy,view.mag)
+  Art.c.translate(-640,-360)
+}
 const X=p=>left+tile*(p.x+.5),Y=p=>top+tile*(p.y+.5)
 function floor(map,ext){
-  const w=map.world,h=themes[w],r=rand(207+map.i)
+  const w=map.world,h=themes[w],r=rand(207+map.i),edge=1280-left
   sky(w,ext)
-  const limit=ext+190
-  for(let side=0;side<2;side++){
-    go(side===0?0:1280,0,side?-1:1,0,1)
-    for(let x=-ext-35;x<160;x+=75){
+  // Forest edges sit outside the playable rectangle. Every motif is authored
+  // at its native aspect, including after a live window resize.
+  for(const d of [1,-1]){
+    go(d===1?0:1280,0,d,0,1)
+    for(let x=-ext-40;x<view.margin;x+=74){
       if(w!==1)pine(x,398+r()*125,2.1+r()*2.1,w,h.fir[2])
       bush(x,552+r()*98,2+r()*2,w,true)
     }
+    if(view.wings&&view.space>565){
+      const x=view.margin-122
+      if(w===1)Scenery.beacon(x,436,2.3)
+      if(w===2)Story.fort(x,465,1)
+      if(!w){pine(x+41,462,2.55,w);Story.house(x,448,1.5)}
+      bush(x-49,463,1.6,w)
+    }
     end()
   }
-  B(147,81,986,571,56,'#122638',ink,4)
-  B(147,71,986,571,56,G(70,635,...h.floor),'#152f42',4)
+  beginBoard()
+  const span=map.cols*tile
+  B(left-25,81,span+50,571,56,'#122638',ink,4)
+  B(left-25,71,span+50,571,56,G(70,635,...h.floor),'#152f42',4)
+  B(left-20,76,span+40,560,49,null,['#98edb14d','#89e0ff63','#c9eaff8a'][w],3.6)
   Art.c.save()
-  Art.c.beginPath();Art.c.rect(162,78,956,557);Art.c.clip()
-  for(let i=0;i<440;i++){
-    const x=156+r()*959,y=79+r()*564
+  Art.c.beginPath();Art.c.rect(left-10,78,span+20,557);Art.c.clip()
+  for(let i=0;i<map.cols*37;i++){
+    const x=left-16+r()*(span+23),y=79+r()*564
     E(x,y,2+r()*12,.8+r()*3,i%2?'#ffffff0c':'#13263714')
     if(i%9===0)sprig(x,y,.22,w)
   }
   Art.c.restore()
-  for(let side=0;side<2;side++){
-    go(side?1280:0,0,side?-1:1,0,1)
+  const rim=640+ext/view.mag
+  for(const d of [1,-1]){
+    go(d===1?0:1280,0,d,0,1)
     for(let i=0;i<9;i++){
       const y=133+i*62
       if(i===2||i===6){
-        if(w!==1)pine(117,y,1.42,w)
-        else {bush(96,y,1.75,w);Scenery.beacon(104,y,1.19)}
-      }else bush(120,y,.9+r()*.41,w)
-      for(let j=0;j<4;j++)flower(112+r()*55,y-r()*27,.38+r()*.37,j%2?'#ffc899':'#a3dfde')
+        if(w!==1)pine(left-57,y,1.32,w)
+        else {bush(left-71,y,1.58,w);Scenery.beacon(left-63,y,1.14)}
+      }else bush(left-51,y,.9+r()*.41,w)
+      for(let j=0;j<4;j++)flower(left-60+r()*46,y-r()*24,.38+r()*.37,j%2?'#ffc899':'#a3dfde')
     }
-    if(w===2){Scenery.crystal(87,366,1.41);Scenery.crystal(112,596,1.12)}
-    else if(!w){lamp(82,362,1.14);lamp(106,596,.89)}
-    for(let x=-ext-10;x<limit+1280;x+=47+r()*26){
-      if(x<163||x>1102)bush(x,675,1.65+r(),w,true)
-      else if(!side){bush(x,86,.86,w,true);bush(x,661,.72,w,true)}
-    }
-    for(let i=0;i<12;i++)sprig(145+r()*20,100+r()*502,.45+r()*.5,w)
+    if(w===2){Scenery.crystal(left-79,366,1.41);Scenery.crystal(left-61,596,1.12)}
+    else if(!w){lamp(left-81,362,1.14);lamp(left-65,596,.89)}
+    for(let i=0;i<12;i++)sprig(left-27+r()*16,100+r()*502,.45+r()*.5,w)
     end()
   }
-  B(-ext,597,1280+2*ext,125,0,G(597,707,'#07162e00','#0b1936cc','#0e1b33'))
-  B(-ext,0,1280+2*ext,94,0,G(0,93,'#0d1c36','#0b1936cc','#0b193600'))
+  for(let x=Math.min(640-rim,640-rim/view.mag)-35;x<Math.max(640+rim,640+rim/view.mag)+75;x+=42+r()*24){
+    if(x<left-15||x>edge+15)bush(x,675,1.65+r(),w,true)
+    else {bush(x,86,.86,w,true);bush(x,670,.86,w,true)}
+  }
+  // Small garlands at the rim, kept clear of first-row health bars.
+  if(view.wings)for(let i=0;i<=map.cols;i++){
+    const x=left+i*tile
+    for(const y of [73,653]){
+      if(i%3!==1)flower(x-6,y-8,.51,i%2?'#ffa884':'#fff09e')
+      if(i%3===1){glow(x,y-8,16,'#ffe5946d');sparkle(x,y-8,4.3,'#fff4bb')}
+    }
+  }
+  end()
+  const bottom=view.cy+view.pitch*3.5
+  B(-ext,bottom-28,1280+2*ext,765-bottom,0,G(bottom-28,711,'#07162e00','#0b1936cb','#0e1b33'))
+  B(-ext,0,1280+2*ext,view.wings?55:94,0,G(0,view.wings?54:93,'#0d1c36','#0b1936cc','#0b193600'))
+  beginBoard()
   const c=Art.c
   // Paint the ground once. The edge of each glade falls away into adjacent turf.
-  for(let j=0;j<7;j++)for(let i=0;i<12;i++){
+  for(let j=0;j<7;j++)for(let i=0;i<map.cols;i++){
     if(map.road.has(key(i,j)))continue
     const x=X({x:i}),y=Y({y:j})
     go(x,y)
@@ -1582,13 +2022,13 @@ function floor(map,ext){
     }
     end()
   })
+  end()
 }
 function habitat(g,t,ext,soft){
   const w=g.map.world
   if(!soft){
-    Scenery.sparks(t,ext,true)
     for(let j=0;j<18;j++){
-      const d=j%2?1:-1,x=640+d*(488+(j*39)%(138+ext)),y=143+(59*j)%478
+      const d=j%2?1:-1,x=640+d*(g.map.cols*39+26+(j*39)%Math.max(1,view.space/view.mag-32)),y=143+(59*j)%478
       go(x,y,.7,Math.sin(t*1.9+j)*.22)
       if(w===2)sparkle(0,(t*10+j)%35,3.7,'#defaffbb')
       else if(w===1)E(0,0,10+6*Math.sin(t*2+j),1.6,'#a4f6ff73')
@@ -1607,7 +2047,7 @@ function habitat(g,t,ext,soft){
     end()
   }
   g.map.jumps.forEach((pair,i)=>pair.forEach((j,k)=>{
-    const p=g.map.path[j],f=i?'#f982ec':'#55f4e3'
+    const p=g.map.path[j],f=['#55f4e3','#f982ec','#ffcb51'][i]
     go(X(p),Y(p));O(0,0,30,'#1d344ace',f,3)
     go(0,0,1,t*(k?2:-2));P('M-21 4 Q-20 -21 2 -21 C25 -21 25 19 0 16 Q-16 16 -9 3',null,f,5);end()
     label(k?'出':'入',0,1,17,white,ink,3);end()
@@ -1620,7 +2060,7 @@ function burst(v,t,soft){
   if(type==='pop'||type==='coin'){
     if(!soft){
       const f=Math.min(1,u*u*1.45)
-      const cx=x+(v.wallet-x)*f,cy=y+(45-y)*f-Math.sin(f*pi)*76
+      const cx=x+(v.wallet.x-x)*f,cy=y+(v.wallet.y-y)*f-Math.sin(f*pi)*76
       go(cx,cy,1,0,1);alpha(Math.min(1,(1-u)*4))
       coin(0,0,10+Math.sin(u*7)*2);sparkle(-11,-5,5);end()
     }
@@ -1735,8 +2175,10 @@ function bullet(b){
   }
   end()
 }
-function draw(g,events,choice,ext,uiTime,settings){
+function draw(g,events,choice,ext,uiTime,settings,armed=-1){
   const soft=settings.soft
+  if(!soft)Scenery.sparks(g.time,ext,true,view.margin)
+  beginBoard()
   const t=g.time,p=g.map.path
   habitat(g,t,ext,soft)
   portal(X(p[0]),Y(p[0]),1.03,t)
@@ -1746,6 +2188,16 @@ function draw(g,events,choice,ext,uiTime,settings){
     const q={x:2,y:2}
     O(X(q),Y(q),26+Math.sin(t*4)*3,null,'#ffe380',2.7)
     star(X(q),Y(q)-31+3*Math.cos(t*5),9)
+  }
+  if(armed>=0){
+    const color=towers[armed].color
+    const r=25+(soft?0:2*Math.sin(uiTime*4))
+    for(let i=0;i<g.map.cols;i++)for(let j=0;j<7;j++){
+      if(!g.canBuild(i,j))continue
+      const x=X({x:i}),y=Y({y:j})
+      E(x,y,r,.76*r,color+'2e',color+'ac',2.2)
+      L(x-6,y,x+6,y,color,3.5);L(x,y-6,x,y+6,color,3.5)
+    }
   }
   for(const o of g.items){
     const x=X(o),y=Y(o)
@@ -1788,8 +2240,11 @@ function draw(g,events,choice,ext,uiTime,settings){
       sparkle(17,-10,5);end()
     }
     if(m.poisonEnd>t)for(let i=0;i<3;i++)O(x+21-i*7,y-8-((u*22+i*14)%24),3.2,'#cb8bff',white,1)
-    if(m.shell>0)health({...m,hp:m.shell,max:m.max*.16},73,y-69,'#9ffff8')
-    if(m.hp<m.max||boss)health(m,boss?74:41,y-(boss?59:37),m.poisonEnd>t?'#d38dff':m.slowEnd>t?'#79f6ff':'#ff7a74')
+    // In single-panel mode the first row sits immediately below the HUD.
+    // Put both boss bars under the sprite when a top bar would be covered.
+    const barsBelow=!view.wings&&boss&&y<156
+    if(m.shell>0)health({...m,hp:m.shell,max:m.max*.16},73,barsBelow?y+42:y-69,'#9ffff8')
+    if(m.hp<m.max||boss)health(m,boss?74:41,barsBelow?y+52:y-(boss?59:37),m.poisonEnd>t?'#d38dff':m.slowEnd>t?'#79f6ff':'#ff7a74')
   }
   for(const b of g.bullets)bullet(b)
   for(const v of events){
@@ -1800,16 +2255,17 @@ function draw(g,events,choice,ext,uiTime,settings){
   if(g.focus)crosshair(g.focus,g.paused?uiTime:t)
   if(choice){
     const x=X(choice),y=Y(choice),o=choice.tower
-    B(-ext,78,1280+ext*2,560,0,'#07123152')
-    if(o&&o.level<3)ring(x,y,towers[o.type].range[o.level]*tile,'#ffdb650f','#ffde71',true)
-    const r=(o?range(o):towers[choice.preview].range[0])*tile
+    B(left-12,78,1280-2*left+24,560,19,'#07123152')
+    if(o&&o.level<3)ring(x,y,range(o,o.level+1)*tile,'#ffdb650f','#ffde71',true)
+    const r=(o?range(o):towers[choice.preview].range[0]*g.map.reach)*tile
     ring(x,y,r,'#83ffe419','#99f7e9')
     B(x-35,y-35,70,70,17,'#a9fff521','#b5fff5',3)
     if(o)tower(o.type,o.level,x,y,1.02,o.angle,t)
     else{go(x,y);alpha(.86);tower(choice.preview,1,0,0,1,-1.57,uiTime);end()}
   }
+  end()
 }
-return {X,Y,tile,left,top,floor,draw}
+return {X,Y,tile,get left(){return left},top,floor,draw,configure}
 })()
 
 </script>
@@ -1906,17 +2362,24 @@ const Journal=(()=>{
   }
   const glyph=id=>'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="'+glyphs[id]+'"/></svg>'
   const eligible=save=>[true,...[3,6,9].map(i=>!!save.best[i].stars),save.best.every(v=>v.clear),save.best.every(v=>v.stars===3)]
-  function init({$,pic,read,write,save,modal,close,notify,guide,changed,muted}){
+  function init({$,pic,read,write,save,modal,close,notify,guide,changed,muted,profile}){
     const pref=read('settings',{})
     const settings={soft:!!pref.soft,night:!!pref.night,skin:eligible(save)[pref.skin]?Number(pref.skin):0,volume:[.2,.42,.68,.92].includes(pref.volume)?pref.volume:.68}
     const raw=read('seen',[])
     const found=new Set(Array.isArray(raw)?raw.filter(k=>monsters.includes(k)):[])
     let mode='classic',record=Math.max(0,Math.floor(Number(read('record',0))||0))
+    function sync(){
+      const ids=read('seen',[])
+      if(Array.isArray(ids))for(const id of ids)if(monsters.includes(id))found.add(id)
+      record=Math.max(record,Math.floor(Number(read('record',0))||0))
+    }
     function meet(k){
       if(!monsters.includes(k)||found.has(k))return
-      found.add(k);write('seen',[...found])
+      sync();found.add(k);write('seen',[...found])
     }
     function best(w){
+      if(w<=record)return
+      sync()
       if(w>record){record=w;write('record',record)}
     }
     function apply(){
@@ -1972,7 +2435,8 @@ const Journal=(()=>{
       $('towerBook').onclick=guide
     }
     function preferences(){
-      modal('settings','座舱设置 · V2.0','<div id="prefList"></div><p>独立运行时自动尝试保持屏幕常亮，嵌入时由大厅管理。</p>')
+      modal('settings','座舱设置 · V2.1','<div id="prefList"></div><div id="autoView"></div><p>独立打开时尝试保持常亮，在大厅内由大厅管理。</p>')
+      $('autoView').textContent=profile()
       const rows=[
         ['画面亮度','night',[false,true],['标准','柔光']],
         ['动态效果','soft',[false,true],['完整','轻量']],
@@ -1997,9 +2461,156 @@ const Journal=(()=>{
     $('settings').innerHTML=glyph('settings')
     $('modes').onclick=drawModes;$('skins').onclick=dress;$('settings').onclick=preferences
     apply()
-    return {settings,meet,collection,best,drawModes,preferences,get record(){return record},get mode(){return mode},get name(){return modes[ids.indexOf(mode)]}}
+    return {settings,meet,collection,sync,best,drawModes,preferences,get record(){return record},get mode(){return mode},get name(){return modes[ids.indexOf(mode)]}}
   }
   return {init}
+})()
+
+</script>
+<script>
+/* Wide-screen controls drive exactly the same rules as taps on the board.
+   The HUD remains in the DOM through resize so that dialogs keep their state. */
+const Cockpit=(()=>{
+'use strict'
+const {towers,range,dist,props}=Orchard
+const glyph='<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="14" r="9.2"/><circle cx="14" cy="14" r="3"/><path d="M14 1v6m0 14v6M1 14h6m14 0h6"/></svg>'
+const coin='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFBA32" stroke="#FFE49D" stroke-width="2"/><circle cx="12" cy="12" r="7" fill="#EB902C"/><path d="m12 5 6 7-6 7-6-7Z" fill="#FFF0A4"/></svg>'
+function apply(v){
+  const body=document.body,css=body.style
+  body.dataset.layout=v.grade
+  body.classList.toggle('wide',v.wings)
+  body.classList.toggle('folded',v.folded)
+  body.classList.toggle('panoramic',v.panoramic)
+  body.classList.toggle('slim',v.rail<372)
+  body.classList.toggle('low',v.zoom<.96)
+  for(const [name,n] of Object.entries({bleed:-v.ext,rail:v.rail,dock:v.railX,
+    touch:v.hot,prime:Math.max(v.hot,Math.min(80,Math.ceil(64/v.zoom))),planet:v.paneX-640})){
+    css.setProperty('--'+name,n+'px')
+  }
+  css.setProperty('--zoom',v.zoom)
+}
+function chapters(v,world,save,icon){
+  for(const d of [-1,1]){
+    const n=(world+d+3)%3,el=document.getElementById(d<0?'prev':'next')
+    let label=icon(d<0?'back':'right')
+    const title=Orchard.worlds[n]
+    if(v.panoramic){
+      const start=Scenery.first(n),end=Scenery.first(n+1)||10
+      const stars=save.best.slice(start,end).reduce((s,b)=>s+b.stars,0)
+      label='<span>'+label+'<b>'+title+'</b></span><small>'+(start>save.open?'通关第 '+start+' 关解锁':'已收集 '+stars+' / '+(end-start)*3+' 颗星')+'</small>'
+    }
+    el.setAttribute('aria-label',(d<0?'上一章 ':'下一章 ')+title)
+    el.innerHTML=label
+  }
+}
+function init({$,pic,arm,order}){
+  let game,was='',faces=[],cards=[],calls=[]
+  function put(el,s){if(el.textContent!==s)el.textContent=s}
+  function workshop(){
+    cards=towers.map((def,k)=>{
+      const b=document.createElement('button')
+      b.className='blueprint';b.dataset.blueprint=k
+      b.setAttribute('aria-label',def.name+' '+def.cost[0]+' 金币')
+      b.style.setProperty('--tint',def.color)
+      b.style.setProperty('--mist',def.color+'4a')
+      b.innerHTML='<span>'+def.name+'</span><strong>'+coin+def.cost[0]+'</strong>'
+      b.prepend(pic(96,79,(x,y)=>{
+        Art.glow(x,y,43,def.color+'56')
+        Art.shadow(x,y+26,34)
+        Art.tower(k,1,x,y+5,1.13,k===5?-1.1:-1.33,.2)
+      }))
+      b.onclick=()=>arm(k)
+      return b
+    })
+    $('shelf').replaceChildren(...cards)
+  }
+  function launch(g,skin){
+    if(g===game)return
+    game=g;was='';faces=[]
+    if(!cards.length)workshop()
+    const hue=['#237575','#3369a3','#545299'][g.map.world]
+    document.body.style.setProperty('--world',hue)
+    $('portrait').replaceChildren(pic(134,130,(x,y)=>{
+      const {go,end,O,E,G,glow,star,sparkle,shadow,carrot,ink}=Art
+      go(x,y)
+      O(0,0,55,ink);O(0,-3,54,G(-56,53,hue,'#4ca9a1','#97de90'),'#ffdc89',3)
+      O(0,-3,49,null,'#fffcdb5c',2);glow(0,-4,51,'#fffbb36b')
+      shadow(0,34,34);carrot(3,4,.99,.35,'ha',skin)
+      star(-46,18,11);sparkle(35,-32,7);sparkle(-43,-24,5)
+      E(33,35,2,2,'#ffffcb');end()
+    }))
+    $('health').innerHTML='<i></i>'.repeat(10)
+    $('callTitle').textContent=g.family?'伙伴魔法':'集火指令'
+    $('orders').hidden=g.family
+    calls=[]
+    if(!g.family){
+      calls=['拦截前锋','开启宝箱','锁定首领'].map((name,i)=>{
+        const b=document.createElement('button')
+        b.dataset.order=i
+        b.innerHTML='<span><b>'+name+'</b><small></small></span>'+glyph
+        b.onclick=()=>order(i)
+        return b
+      })
+      $('orders').replaceChildren(...calls)
+    }
+  }
+  function targets(){
+    const g=game
+    const front=g.mobs.reduce((a,b)=>!a||b.d>a.d?b:a,null)
+    const boss=g.mobs.find(m=>m.boss)
+    const loot=g.items.filter(o=>o.kind==='C')
+    let best=-1,prop=null
+    for(const o of (loot.length?loot:g.items)){
+      const score=g.towers.filter(t=>dist(o,t)<=range(t)).length*10+1-o.hp/o.max
+      if(score>best){best=score;prop=o}
+    }
+    return [front,prop,boss]
+  }
+  function orders(g){
+    const picks=targets()
+    for(const [i,b] of calls.entries()){
+      const m=picks[i]
+      const key=i===0?m?.boss||m?.kind||'n':i===1?m?.kind||'C':m?.boss||g.map.waves.slice(Math.max(g.wave-1,0)).find(w=>w.boss)?.boss||g.map.boss
+      if(faces[i]!==key){
+        if(faces[i])b.firstChild.remove()
+        b.prepend(pic(81,74,(x,y)=>{
+          if(Orchard.bosses[key])Story.boss(key,x,y+6,.87)
+          else if(!i)Art.monster(key,x,y+4,.99)
+          else if(key==='I')Story.ice(x,y,.88)
+          else Art.prop(key,x,y,.96)
+        }))
+        faces[i]=key
+      }
+      const on=!!m&&g.focus===m
+      const sub=m?(on?'再点取消':i===1?props[m.kind][0]+'  +'+m.gold+' 金币':(Orchard.bosses[m.boss]||Orchard.foes[m.kind])[0]):
+        ['等待出怪','已全清',g.endless?'每五波出现':g.wave===g.map.waves.length&&g.spawned===g.map.waves.at(-1).units.length?'已击退':'终波登场'][i]
+      if(i===1)put(b.querySelector('b'),m?.kind==='C'?'瞄准宝箱':'清理障碍')
+      put(b.querySelector('small'),sub)
+      b.disabled=!m||g.status!=='play'
+      b.classList.toggle('active',on)
+      if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',String(on))
+    }
+  }
+  function refresh(g,choice,armed){
+    const id=[g.hp,g.cash,g.kills,g.items.length,g.focus?.id,g.wave,g.spawned,g.mobs.length,
+      g.towers.length,armed,choice?.tower?.id,!!choice,g.status,g.paused].join('.')
+    if(id===was)return
+    was=id
+    for(const [k,b] of cards.entries()){
+      b.disabled=g.cash<towers[k].cost[0]||g.status!=='play'
+      b.classList.toggle('active',armed===k)
+      b.setAttribute('aria-pressed',String(armed===k))
+    }
+    put($('buildHelp'),armed>=0?'点空地建'+towers[armed].name+' · 再点炮塔取消':
+      choice&&!choice.tower?'点左侧炮塔也可直接建造':choice?'点炮塔可预选下一座':'先选炮塔，再点空地建造')
+    const slim=document.body.classList.contains('slim')
+    put($('tally'),slim?'击退 '+g.kills+' · 道具 '+g.items.length:'击退 '+g.kills+' 只　·　剩 '+g.items.length+' 件道具')
+    for(const [i,v] of Array.from($('health').children).entries())v.classList.toggle('empty',i>=g.hp)
+    if(!g.family)orders(g)
+  }
+  return {launch,refresh,targets,reset(){was=''},leave(){game=null}}
+}
+return {apply,chapters,init}
 })()
 
 </script>
@@ -2045,35 +2656,113 @@ const save={open:clamp(Math.floor(+saved.open||0),0,9),best:levels.map((l,i)=>{
   const old=saved.best?.[i]
   return {stars:clamp(Math.floor(+old?.stars||0),0,3),gold:!!old?.gold,clear:!!old?.clear}
 })}
+// Two old head-unit windows can play separate games on the same origin.
+// Merge only achievements, never the other window's running battle or choices.
+function mergeProgress(value){
+  if(!value||typeof value!=='object'||Array.isArray(value)||
+     (value.best!=null&&!Array.isArray(value.best)))return false
+  save.open=Math.max(save.open,clamp(Math.floor(+value.open||0),0,9))
+  for(const [i,b] of save.best.entries()){
+    const v=value.best?.[i]
+    if(!v)continue
+    b.stars=Math.max(b.stars,clamp(Math.floor(+v.stars||0),0,3))
+    b.gold ||= !!v.gold;b.clear ||= !!v.clear
+  }
+  return true
+}
+function syncProgress(incoming){
+  if(unreadable.has('progress'))return
+  const current=read('progress',null)
+  if(!current)return
+  if(!mergeProgress(current)){unavailable=true;unreadable.add('progress');return}
+  if(incoming){
+    // Repair a simultaneous last-writer race only if a stronger value is missing.
+    if(!mergeProgress(incoming))return
+    const missing=save.open>(+current.open||0)||save.best.some((b,i)=>{
+      const v=current.best?.[i]
+      return b.stars>(+v?.stars||0)||(b.gold&&!v?.gold)||(b.clear&&!v?.clear)
+    })
+    if(missing)write('progress',save)
+  }
+}
 let muted=!!read('muted',false), selected=save.open,world=levels[selected].world
-let g=null,choice=null,dialog='',speed=1,events=[],zoom=1,ext=0,scale=1,frameTime=0,bank=0,clock=0
-let lastHud='',lastTip='',lastCash=-1,noticeUntil=0,mapPet=-1,wallet=366,wasNear=false
-let book,victoryTime=0,discovery=''
+let g=null,choice=null,dialog='',speed=1,events=[],zoom=1,ext=0,frameTime=0,bank=0,clock=0
+let lastHud='',lastTip='',lastCash=-1,noticeUntil=0,mapPet=-1,wasNear=false
+let book,victoryTime=0,discovery='',view,armed=-1
+const cockpit=Cockpit.init({$,pic,arm,order:quickFocus})
+const wallet={x:366,y:45}
+const hands=new Map()
 function walletPosition(){
   const r=$('coins').getBoundingClientRect()
-  wallet=640+(r.left-innerWidth/2)/zoom+14
+  Object.assign(wallet,view.fromUI(640+(r.left-innerWidth/2)/zoom+18,360+(r.top+r.height/2-innerHeight/2)/zoom))
 }
 const base=$('base').getContext('2d',{alpha:false}),stage=$('stage').getContext('2d')
-function art(ctx){Art.use(ctx);ctx.setTransform(scale,0,0,scale,scale*ext,0)}
+let quality=0,watch=0,late=0,steady=0,lastDraw=0
+function art(ctx){
+  Art.use(ctx)
+  const s=ctx.canvas.width/view.width
+  ctx.setTransform(s,0,0,s,s*ext,0)
+}
 function backdrop(){
+  lastDraw=0
   art(base)
-  if(!g){Scenery.landscape(world,ext);Scenery.logo()}
-  else Board.floor(g.map,ext)
+  if(!g){
+    Scenery.landscape(world,ext)
+    if(view.panoramic)Scenery.neighbours(world,view,book.mode==='endless')
+    Scenery.logo()
+  }else Board.floor(g.map,ext)
   art(stage)
 }
-function resize(){
-  zoom=Math.min(innerWidth/1280,innerHeight/720)
-  ext=Math.max(0,(innerWidth/zoom-1280)/2)
-  $('ui').style.setProperty('--zoom',zoom)
-  $('ui').style.setProperty('--bleed',-ext+'px')
-  // Letterbox narrow displays without changing the hit test's coordinate system.
-  const h=720*zoom, density=Math.min(2,devicePixelRatio,2880/innerWidth)
-  scale=zoom*density
+function raster(){
+  // The background is painted only on scene changes. Reduce the moving
+  // layer independently on a slow WebView. Touch coordinates stay in CSS px.
+  const low=view.zoom<.96&&!view.wings
+  const cap=view.wings?4096:low?1920:2880
+  const pixel=Math.min(2,window.devicePixelRatio||1,cap/innerWidth)
   for(const el of [$('stage'),$('base')]){
-    el.width=Math.round(innerWidth*density);el.height=Math.round(h*density)
-    el.style.height=h+'px';el.style.top=(innerHeight-h)/2+'px'
+    const d=el===$('base')?pixel:Math.min(pixel,Math.max(1, pixel*[1,.80,.63][quality]))
+    const w=Math.round(innerWidth*d),h=Math.round(720*zoom*d)
+    if(el.width!==w)el.width=w
+    if(el.height!==h)el.height=h
+    el.style.height=720*zoom+'px';el.style.top=(innerHeight-720*zoom)/2+'px'
   }
-  backdrop();if(choice)showWheel(choice);if(g)walletPosition()
+  lastDraw=0
+}
+function budget(dt,active){
+  if(!active||!dt||document.hidden)return
+  watch++
+  if(dt>.038)late++
+  if(watch<90)return
+  steady=late<4?steady+1:0
+  const target=late>=28?Math.min(2,quality+1):steady>=5?Math.max(0,quality-1):quality
+  if(target!==quality){quality=target;steady=0;raster()}
+  late=watch=0
+}
+function profile(){
+  const mode=view.panoramic?'全景战场':view.wings?'宽屏布局':'单屏布局'
+  return '自动适配 · '+mode+' · '+(g?'本局 ':'')+view.cols+' × 7'
+}
+function resize(){
+  if(!innerWidth||!innerHeight)return
+  hands.clear()
+  view=Cabin.measure(innerWidth,innerHeight,g?.map.cols)
+  zoom=view.zoom;ext=view.ext
+  Board.configure(view)
+  Cockpit.apply(view)
+  if($('autoView'))$('autoView').textContent=profile()
+  watch=late=steady=quality=0
+  raster()
+  if(!view.wings)armed=-1
+  if(!g)Cockpit.chapters(view,world,save,icon)
+  else{
+    if(view.wings)cockpit.launch(g,book.settings.skin)
+    cockpit.reset()
+    if(choice)showWheel(choice)
+    else hud()
+    walletPosition()
+  }
+  backdrop()
+  frameTime=0
 }
 function pic(width,height,fn){
   const old=Art.c,cv=document.createElement('canvas')
@@ -2110,6 +2799,18 @@ async function awake(){
   }catch{}finally{pending=false}
 }
 document.addEventListener('pointerdown',()=>{Sounds.unlock();awake()},{capture:true,passive:true})
+addEventListener('storage',e=>{
+  if(!e.newValue||!e.key?.startsWith(prefix))return
+  if(e.key===prefix+'progress'){
+    let remote
+    try{remote=JSON.parse(e.newValue)}catch{return}
+    syncProgress(remote)
+    if(!g&&!dialog)mapUI()
+  }else if(e.key===prefix+'record'||e.key===prefix+'seen'){
+    book.sync()
+    if(!g&&!dialog&&book.mode==='endless')mapUI()
+  }
+})
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){
     if(g&&g.status==='play'){pause(true);resumeAfter=false}
@@ -2127,6 +2828,7 @@ function exitGame(){
   }else showMap()
 }
 function mapUI(){
+  Cockpit.chapters(view,world,save,icon)
   const locked=selected>save.open&&book.mode!=='endless'
   $('score').innerHTML='<span>'+save.best.reduce((s,b)=>s+b.stars,0)+' <small>/ 30</small></span><i></i><span>'+save.best.filter(b=>b.gold).length+' <small>/ 10</small></span>'
   $('score').firstChild.prepend(pic(32,32,(x,y)=>Art.star(x,y,14)))
@@ -2155,9 +2857,10 @@ function mapUI(){
 function showMap(){
   if(g)g.paused=true
   $('tip').style.visibility='visible'
-  g=null;choice=null;events=[];dialog='';bank=0
+  cockpit.leave()
+  g=null;armed=-1;choice=null;events=[];dialog='';bank=0
   for(const id of ['play','wheel','notice','veil','panel'])display(id,false)
-  display('map',true);world=book.mode==='endless'?0:levels[selected].world;mapUI();backdrop();audioUI()
+  display('map',true);world=book.mode==='endless'?0:levels[selected].world;resize();mapUI();audioUI()
 }
 function flip(d){
   world=(world+d+worlds.length)%worlds.length
@@ -2166,14 +2869,15 @@ function flip(d){
 }
 function start(i){
   if(i>save.open||!levels[i])return
-  selected=i;world=levels[i].world;g=new Battle(i,event,Math.random,book.mode);wasNear=false
+  selected=i;world=levels[i].world;g=new Battle(i,event,Math.random,book.mode,view.panoramic);wasNear=false;armed=-1
   speed=1;events=[];discovery='';choice=null;dialog='';bank=0;frameTime=0;lastCash=-1;lastHud=lastTip=''
   for(const id of ['map','panel','veil','wheel','notice'])display(id,false)
   display('play',true)
   $('levelName').innerHTML='<b>'+(g.mode==='classic'?'第 '+num(i)+' 关':book.name)+'</b>'+g.map.name
+  document.body.classList.toggle('family',g.family)
   display('stageInfo',false);setupSkills()
   $('speed').textContent='1×';$('speed').classList.remove('active')
-  pause(false);backdrop();hud();walletPosition();Sounds.play('build')
+  resize();pause(false);Sounds.play('build')
 }
 function event(type,p,data){
   if(type==='seen'){book.meet(p.boss||p.kind);return}
@@ -2185,6 +2889,7 @@ function event(type,p,data){
   }
   if(type==='won'||type==='lost'){
     if(type==='won'&&g.mode==='classic'){
+      syncProgress()
       const r=save.best[selected]
       const allStars=save.best.every(v=>v.stars===3),allCleared=save.best.every(v=>v.clear)
       if(!r.stars)discovery=({3:'解锁探险家装扮',6:'解锁小水手装扮',9:'解锁小雪人装扮和无尽守卫'})[selected]||''
@@ -2218,8 +2923,11 @@ function pause(value){
 }
 function hud(){
   if(!g)return
+  if(g.paused||choice)lastDraw=0
+  if(armed>=0&&g.cash<towers[armed].cost[0])armed=-1
   if(g.family)skills()
   stageInfo()
+  if(view.wings)cockpit.refresh(g,choice,armed)
   if(lastCash!==g.cash){
     $('coins').textContent=g.cash;$('coins').prepend(pic(30,30,(x,y)=>Art.coin(x,y,14)))
     lastCash=g.cash;walletPosition()
@@ -2245,7 +2953,8 @@ function hud(){
   let text
   if(choice){
     text=t?towers[t.type].name+' Lv.'+t.level+(t.level<3?'　实线为当前射程，虚线为升级后射程':'　已满级'):'点选建造 · '+towers[choice.preview].name+'　'+towers[choice.preview].desc
-  }else if(g.paused)text='<b>已暂停</b>  可建塔、升级或点选集火'
+  }else if(armed>=0)text='<b>'+towers[armed].name+'</b> '+towers[armed].desc
+  else if(g.paused)text='<b>已暂停</b>  可建塔、升级或点选集火'
   else if(target)text='<b>集火'+(Orchard.bosses[target.boss]||props[target.kind]||foes[target.kind])[0]+'</b> '+(g.towers.some(v=>dist(v,target)<=range(v))?'再点一次取消':'暂时没有炮塔能打到')
   else if(g.family&&ready)text='一人负责建塔，一人施放魔法。准备好再开战'
   else if(g.towers.some(t=>t.bubble>g.time))text='点破困住炮塔的蓝色泡泡'
@@ -2254,12 +2963,29 @@ function hud(){
   else text='点怪物或障碍物集火，再点一次取消'
   if(lastTip!==text){$('tip').innerHTML=text;lastTip=text}
 }
+function arm(k){
+  if(!g||!view.wings||dialog||g.status!=='play'||g.cash<towers[k].cost[0])return
+  if(choice&&!choice.tower){
+    g.build(choice.x,choice.y,k);armed=-1;hideWheel()
+    return
+  }
+  if(choice)hideWheel()
+  armed=armed===k?-1:k
+  display('notice',false);Sounds.play('tap');hud()
+}
+function quickFocus(i){
+  if(!g||dialog||g.family||!view.wings||g.status!=='play')return
+  const o=cockpit.targets()[i]
+  if(!o)return
+  if(choice)hideWheel()
+  armed=-1;g.target(o);Sounds.play('tap');hud()
+}
 function hideWheel(){
   choice=null;display('wheel',false);$('wheel').replaceChildren();hud()
 }
 function showWheel(p){
-  choice=p;const wheel=$('wheel');wheel.replaceChildren();display('wheel',true);display('notice',false)
-  const x=Board.X(p),y=Board.Y(p),t=p.tower
+  armed=-1;choice=p;const wheel=$('wheel');wheel.replaceChildren();display('wheel',true);display('notice',false)
+  const t=p.tower
   function button(label,cost,u,v,fn,cls,disabled){
     const b=document.createElement('button')
     b.style.left=u+'px';b.style.top=v+'px';b.className=cls;b.disabled=disabled
@@ -2269,15 +2995,14 @@ function showWheel(p){
     b.onclick=()=>{if(choice!==p)return;fn();hideWheel()}
     wheel.append(b);return b
   }
+  const places=Cabin.wheel(view,p,!!t)
   if(t){
     const k=t.level===3
-    button(k?'已满级':'升级 Lv.'+(t.level+1),price(t),x-127,y,()=>g.upgrade(t),'action upgrade',k||price(t)>g.cash)
-    button('出售 80%',refund(t),x+127,y,()=>g.sell(t),'action sell',false)
+    button(k?'已满级':'升级 Lv.'+(t.level+1),price(t),...places[0],()=>g.upgrade(t),'action upgrade',k||price(t)>g.cash)
+    button('出售 80%',refund(t),...places[1],()=>g.sell(t),'action sell',false)
   }else{
     towers.forEach((def,i)=>{
-      const edge=p.y<2||p.y>4,a=edge?i*Math.PI/5:Math.PI*i/3-Math.PI/2
-      const u=edge?clamp(x,260,1020)-204*Math.cos(a):x+135*Math.cos(a)
-      const v=edge?y+(p.y<2?1:-1)*174*Math.sin(a):y+128*Math.sin(a)
+      const [u,v]=places[i]
       const cost=def.cost[0],b=button(def.name,cost,u,v,()=>g.build(p.x,p.y,i),'buy',g.cash<cost)
       b.style.setProperty('--tint',def.color);b.dataset.tower=i
       b.prepend(pic(54,50,(u,v)=>Art.tower(i,1,u,v+3,.78)))
@@ -2291,7 +3016,7 @@ function tap(x,y){
   if(!g||dialog||g.status!=='play')return
   if(choice){hideWheel();return}
   const u=(x-Board.left)/Board.tile,v=(y-Board.top)/Board.tile
-  if(u<0||u>=12||v<0||v>=7)return
+  if(u<0||u>=g.map.cols||v<0||v>=7){if(armed>=0){armed=-1;hud()}return}
   const p={x:Math.floor(u),y:Math.floor(v)},o=g.at(p.x,p.y)
   const mobPoint={x:u-.5,y:v-.5}
   let hit=null,best=Infinity
@@ -2301,6 +3026,14 @@ function tap(x,y){
     const score=d/radius-(m===g.focus ? .45 : m.kind==='b' ? .28 : 0)
     if(score<best){hit=m;best=score}
   }
+  if(armed>=0){
+    if(g.canBuild(p.x,p.y)){
+      const k=armed;armed=-1
+      if(g.build(p.x,p.y,k))hud()
+      return
+    }
+    armed=-1;hud()
+  }
   if(o&&g.rescue(o)){hud();return}
   if(!hit&&dist(p,g.map.path.at(-1))===0){g.pet=g.time;Sounds.play('pet');return}
   if(!o&&g.wet(p.x,p.y)){notify('潮水还没退，请稍后建塔');return}
@@ -2309,7 +3042,6 @@ function tap(x,y){
     showWheel({...p,tower:o,preview:0});Sounds.play('tap')
   }
 }
-const hands=new Map()
 $('stage').onpointerdown=e=>{
   if((e.isPrimary||g?.family)&&e.button===0)hands.set(e.pointerId,{x:e.clientX,y:e.clientY,game:g})
 }
@@ -2323,7 +3055,8 @@ $('stage').onpointerup=e=>{
     if(Math.hypot(x-u,y-v)<78){mapPet=clock+.9;Sounds.play('pet')}
     return
   }
-  tap(x,y)
+  const pos=view.fromUI(x,y)
+  tap(pos.x,pos.y)
 }
 function setupSkills(){
   const a=$('assist')
@@ -2339,8 +3072,8 @@ function setupSkills(){
       else Art.carrot(x,y+6,.53,0,'yay')
     }))
     function fire(){
-      if(!g?.family||choice||dialog||g.paused||b.disabled)return
-      if(g.skill(i))hud()
+      if(!g?.family||(choice&&!view.wings)||dialog||g.paused||b.disabled)return
+      if(g.skill(i)){if(choice&&i===1)showWheel(choice);else hud()}
       else notify(i===2?'萝卜已经满血啦':'等怪物出现再施法')
     }
     const touches=new Set()
@@ -2356,16 +3089,24 @@ function setupSkills(){
   }
 }
 function skills(){
-  display('assist',!choice)
+  display('assist',view.wings||!choice)
   $('assist').querySelectorAll('button').forEach((b,i)=>{
     const cd=Math.max(0,Math.ceil(g.readyAt[i]-g.time)),label=cd?cd+' 秒':['全场冰冻','流星打击','回血 +2'][i]
-    if(b.lastChild.textContent!==label)b.lastChild.textContent=label
-    b.disabled=!!cd||g.paused||g.prep>0||g.status!=='play'
+    const title=['全场冰冻','流星打击','回血 +2'][i]
+    const text=view.wings?title:label
+    if(b.lastChild.textContent!==text)b.lastChild.textContent=text
+    const sub=cd?cd+' 秒':g.paused?'暂停中':g.prep>0?'开战后可用':!g.mobs.length?'等待出怪':
+      i===2&&g.hp>=10?'生命已满':['冻住所有怪物','轰击集火目标','恢复萝卜生命'][i]
+    if(b.lastChild.dataset.info!==sub){
+      b.lastChild.dataset.info=sub;b.setAttribute('aria-label',title+' · '+sub)
+    }
+    b.disabled=!!cd||g.paused||g.prep>0||g.status!=='play'||!g.mobs.length||(i===2&&g.hp>=10)
   })
 }
 function stageInfo(){
   const info=$('stageInfo'),b=g.mobs.find(m=>m.boss)
-  if(choice||(!b&&!g.map.tides.length&&!g.endless&&!g.map.alt)){info.hidden=true;return}
+  $('tally').hidden=!!(b||g.map.tides.length||g.endless||g.map.alt)
+  if((choice&&!view.wings)||(!b&&!g.map.tides.length&&!g.endless&&!g.map.alt)){info.hidden=true;return}
   info.hidden=false
   let html
   if(b){
@@ -2398,7 +3139,7 @@ function draft(picks){
 }
 let resumeAfter=false
 function modal(name,title,html){
-  hideWheel();display('notice',false)
+  armed=-1;hideWheel();display('notice',false)
   if(!dialog)resumeAfter=!!g&&!g.paused
   dialog=name
   if(g&&name!=='result')pause(true)
@@ -2414,6 +3155,7 @@ function modal(name,title,html){
 function closeModal(){
   if(!dialog||dialog==='result'||dialog==='draft')return
   dialog='';releaseModal()
+  if(!g)mapUI()
   if(resumeAfter&&g)pause(false)
 }
 function releaseModal(){
@@ -2499,6 +3241,7 @@ function frame(now){
   if(!document.hidden)clock+=dt
   if(now>=noticeUntil&&!$('notice').hidden)display('notice',false)
   const active=g&&g.status==='play'&&!g.paused&&!choice&&!dialog&&!document.hidden
+  budget(dt,active)
   if(active){
     bank+=dt*speed
     while(bank>=step&&g.status==='play'&&!g.picks&&!g.paused){bank-=step;g.tick()}
@@ -2506,13 +3249,16 @@ function frame(now){
     hud()
   }else bank=0
   if(dialog==='result'&&!book.settings.soft)laurels()
+  const interval=dialog?200:g&&!active?50:(!g&&book.settings.soft)||quality===2?32:0
+  if(document.hidden||lastDraw&&now-lastDraw<interval){requestAnimationFrame(frame);return}
+  lastDraw=now
   art(stage);stage.clearRect(-ext-2,-1,1284+ext*2,723)
   if(g){
     $('tip').style.visibility=$('notice').hidden?'visible':'hidden'
     const near=g.mobs.some(m=>m.d>g.map.path.length-4)
     if(wasNear&&!near)g.relief=g.time
     wasNear=near
-    Board.draw(g,events,choice,ext,clock,book.settings)
+    Board.draw(g,events,choice,ext,clock,quality===2&&!book.settings.soft?{...book.settings,soft:true}:book.settings,armed)
   }else Scenery.actors(world,selected,save,clock,ext,book.settings.skin,clock<mapPet,book.mode==='endless')
   requestAnimationFrame(frame)
 }
@@ -2536,10 +3282,13 @@ $('pause').onclick=()=>{hideWheel();pause(!g.paused)}
 $('early').onclick=()=>{if(choice||g.paused)return;g.early();hud()}
 $('veil').onclick=closeModal
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(dialog)closeModal();else if(choice)hideWheel();else if(g)pause(!g.paused)}
+  if(e.key==='Escape'){if(dialog)closeModal();else if(choice)hideWheel();else if(armed>=0){armed=-1;hud()}else if(g)pause(!g.paused)}
 })
 addEventListener('resize',resize)
-book=Journal.init({$,pic,read,write,save,modal,close:closeModal,notify,guide,muted:()=>muted,
+window.visualViewport?.addEventListener('resize',()=>{
+  if(Math.abs(view.width*view.zoom-innerWidth)>.5||Math.abs(view.zoom-Math.min(innerWidth/1280,innerHeight/720))>.001)resize()
+})
+book=Journal.init({$,pic,read,write,save,modal,close:closeModal,notify,guide,profile,muted:()=>muted,
   changed(mode){if(mode==='endless')selected=Math.min(selected,save.open);world=mode==='endless'?0:levels[selected].world;mapUI();backdrop()}})
 resize();mapUI();audioUI();awake()
 if(unavailable)notify('当前浏览器只保留本次游玩进度')
