@@ -122,8 +122,12 @@ html,body{overscroll-behavior:none;height:100%;-webkit-text-size-adjust:100%}
 #cards[data-layout=grid] .title{font-size:min(2.12rem,calc(var(--cw)*.113),5vh)}
 #cards[data-layout=grid] .launch{height:min(2.65rem,calc(var(--cw)*.15))}
 #cards[data-layout=grid] .tag{font-size:max(11px,min(1rem,calc(var(--cw)*.061)))}
-#opening{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:1.25rem;align-items:center;justify-content:center;background:#07181bd4;pointer-events:none;font-size:clamp(17px,1.1rem,54px)}
-#opening i{height:2.65rem;width:2.65rem;border-radius:100%;border:3px solid #b5ccc735;border-top-color:#f7cc77;animation:roll 1s linear infinite}
+#opening{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:1.25rem;align-items:center;justify-content:center;background:radial-gradient(65% 105% at 50% 34%,#204342 0%,#0a1d24 54%,#041116);pointer-events:auto;font-size:clamp(17px,1.1rem,54px)}
+#viewer[aria-busy=true] iframe{opacity:0;pointer-events:none}
+.bootName{display:flex;align-items:center;justify-content:center;gap:.72em;font-weight:590;letter-spacing:.04em}
+.bootCover{width:min(42vw,41vh);aspect-ratio:16/10;border-radius:min(2vw,2.6vh);background-size:cover;background-position:50% 38%;box-shadow:inset 0 0 0 1px #ffffff28,0 15px 55px #020a0e8c}
+.bootCover:empty:not([style]){display:none}
+#opening i{height:1.36em;width:1.36em;border-radius:100%;border:3px solid #b5ccc735;border-top-color:#f7cc77;animation:roll 1s linear infinite}
 @keyframes roll{to{transform:rotate(360deg)}}
 @media(min-aspect-ratio:258/100){
  #hall{padding-inline:max(3.45vw,env(safe-area-inset-left))}
@@ -184,7 +188,7 @@ html,body{overscroll-behavior:none;height:100%;-webkit-text-size-adjust:100%}
 <button class="glass square" id="next" aria-label="下一页"><svg class="i"><use href="#arrow"/></svg></button>
 </nav>
 <p id="amount" aria-live="polite"></p></footer></div>
-<div id="viewer" hidden><div id="opening" role="status" hidden><i></i><span></span></div><button class="glass" id="rescue" hidden>‹ 返回大厅</button></div>
+<div id="viewer" hidden><div id="opening" role="status" hidden><div class="bootCover"></div><div class="bootName"><i></i><span></span></div></div><button class="glass" id="rescue" hidden>‹ 返回大厅</button></div>
 <div id="note" role="status" hidden></div>
 <div id="shade" hidden><section role="dialog" aria-modal="true" aria-label="双屏联机" id="sheet"><header><h2>落日对决 · 双屏联机</h2><button class="glass square" id="exit" aria-label="关闭">✕</button></header><p>两块屏都打开游戏厅，在中控建房，再用副驾屏输入六位房号。对战时请保持两屏在前台。</p><div class="options"><a data-seat="host" href="https://tank-laoqu.github.io/yilu/7/#host" target="_blank" rel="noopener noreferrer"><strong>中控建房 ↗</strong><small>显示左半幅</small></a><a data-seat="guest" href="https://tank-laoqu.github.io/yilu/7/#guest" target="_blank" rel="noopener noreferrer"><strong>副驾加入 ↗</strong><small>显示右半幅</small></a></div>
 <p class="mini">两屏各自提前打开《切水果》，进入「双屏同题」选同一题号。两边各自计时，结束后比较分数。</p><a class="check" data-seat="match" href="https://tank-laoqu.github.io/yilu/7/#match" target="_blank" rel="noopener noreferrer">打开《落日对决》高清完整版 ↗</a></section></div>
@@ -374,29 +378,39 @@ function launch(g,button,route='',direct=false){
    if(current!==frame)return;
    if(revision)options.set('v',revision);
    frame.src=url+(String(options)?'?'+options:'')+(duelHash.test(route)&&g.id==='sunset-duel'?route:'');
-   viewer.append(frame);frame.focus()
+   viewer.append(frame)
  }
  $('rescue').hidden=$('opening').hidden=$('note').hidden=true;hall.hidden=true;viewer.hidden=false;
+ viewer.setAttribute('aria-busy','true');
+ const cover=$('opening').querySelector('.bootCover');
+ const artwork=(button&&button.querySelector('.artwork'))||($('game-'+g.id)&&$('game-'+g.id).querySelector('.artwork'));
+ cover.removeAttribute('style');
+ if(artwork&&artwork.naturalWidth>0)cover.style.backgroundImage='url("'+artwork.src+'")';
+ $('opening').querySelector('span').textContent='正在打开「'+g.title+'」';
  launchFull=!direct&&!isFull();if(launchFull)fullscreen(true,false);
  try{
   if(direct)history.replaceState(null,'',location.pathname+location.search);
   const marker=route||'#play-'+g.id;
   history.pushState({gameBox:g.id,route},'',marker);historyActive=true
  }catch{}
- opening=setTimeout(()=>{if(current===frame){$('opening').querySelector('span').textContent='正在打开「'+g.title+'」';$('opening').hidden=false}},590);
- loading=setTimeout(()=>{if(current===frame)$('rescue').hidden=false},8500);
+ opening=setTimeout(()=>{if(current===frame)$('opening').hidden=false},115);
+ loading=setTimeout(()=>{if(current===frame)$('rescue').hidden=false},2250);
  frame.addEventListener('load',()=>{
    if(current!==frame)return;
-   clearTimeout(loading);clearTimeout(opening);$('opening').hidden=true;$('rescue').hidden=true;frame.focus();
+   clearTimeout(loading);clearTimeout(opening);
+   viewer.removeAttribute('aria-busy');$('opening').hidden=true;$('rescue').hidden=true;frame.focus();
    try{
     const doc=frame.contentDocument;
     if((!doc&&live)||(doc&&(!doc.body||!doc.body.children.length||doc.title.includes('Page not found')))){
       $('rescue').hidden=false;note('游戏未能打开，请返回大厅重试')
     }
     if(doc)doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented)closeGame()})
-   }catch{}
+   }catch{if(live)$('rescue').hidden=false}
  });
- frame.addEventListener('error',()=>{if(current===frame)$('rescue').hidden=false});
+ frame.addEventListener('error',()=>{if(current===frame){
+  clearTimeout(opening);$('rescue').hidden=false;$('opening').hidden=false;
+  $('opening').querySelector('span').textContent='载入失败，请返回大厅后重试'
+ }});
  keepAwake();
  if(!live){attach();return}
  // Each game owns its own release key. Opening a different game never fetches this one.
@@ -410,7 +424,7 @@ function launch(g,button,route='',direct=false){
 }
 function closeGame(pop=false){
  if(!current)return;
- clearTimeout(loading);clearTimeout(opening);const ended=current;current=null;ended.remove();
+ clearTimeout(loading);clearTimeout(opening);const ended=current;current=null;ended.remove();viewer.removeAttribute('aria-busy');
  $('opening').hidden=$('rescue').hidden=viewer.hidden=true;hall.hidden=false;
  if(launchFull&&isFull())fullscreen(false,false);launchFull=false;
  if(!pop&&historyActive&&history.state&&history.state.gameBox)history.back();
