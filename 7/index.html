@@ -90,7 +90,7 @@ html,body{overscroll-behavior:none;height:100%;-webkit-text-size-adjust:100%}
  .caption{left:5%;bottom:8%}.title{font-size:min(2.25rem,5.1vh)}.cap{display:none}.tag{margin-top:.27em}
  .launch{height:2.75rem}footer{font-size:.88rem}footer #pager{gap:.42rem}.artwork{left:auto;right:0;width:80%}
  .veil{background:linear-gradient(76deg,#041016f2,transparent 73%),linear-gradient(90deg,var(--low),transparent 85%)}
- #pager .square{min-width:44px}#pager:not([hidden])+#amount{display:none}
+ #pager .square{min-width:44px}#pager:not([hidden])+#credit #amount{display:none}
  #sheet .glass{width:45px}
 }
 @media(max-height:420px){#hall{grid-template-rows:56px minmax(0,1fr) 49px}.cap{display:none}.glass{min-height:42px}.brand{width:2.6rem;height:2.6rem}.title{font-size:2.15rem}.tag{font-size:1rem;margin-top:.3rem}.by{display:none}}
@@ -165,6 +165,94 @@ html,body{overscroll-behavior:none;height:100%;-webkit-text-size-adjust:100%}
 }
 @media(prefers-reduced-motion:reduce){#opening i{animation:none}}
 
+
+/* Author credit stays in the existing footer. Keep its touch area larger than its pill. */
+#credit{display:flex;align-items:center;gap:clamp(18px,3.125vh,36px);white-space:nowrap}
+#author{font-size:clamp(16px,min(1.5625vw,2.77778vh),32px);height:3.5em;max-height:13vh;min-height:56px;border-radius:1.6em;outline-offset:-2px}
+#author .chip{display:flex;align-items:center;justify-content:center;gap:.5em;height:2.5em;padding:0 .8125em 0 .9375em;border:1px solid #c3e4dd2b;background:#a8ded612;border-radius:1.5em}
+#author svg:first-child{width:1.0625em;height:1.0625em;color:#f5cd85}
+#author svg:last-child{width:.875em;height:.875em;color:#b5c5c4;margin-left:.0625em}
+#author small{font-size:.875em;font-weight:520;color:#cfdfdb;letter-spacing:.025em}
+#handle{font-size:.9375em;color:#ffda96;font-weight:670}
+#author:hover .chip,#author:focus-visible .chip,#author:active .chip{background:#a6d5c723;border-color:#ffda9666}
+@media(min-aspect-ratio:258/100){
+ #credit{gap:clamp(22px,3.82vh,44px)}
+ #author .chip{height:2.6875em;gap:.5625em;padding:0 1em}
+ #author small{font-size:.9375em}
+ #handle{font-size:1em}
+}
+@media(min-width:960px) and (min-aspect-ratio:11/10){footer #pager{position:absolute;left:50%;transform:translateX(-50%)}}
+@media(max-width:959px){
+ #credit{gap:10px}
+ #pager:not([hidden])+#credit #amount{display:none}
+ #pager:not([hidden])+#credit #author small{display:none}
+}
+@media(max-width:610px){
+ footer{gap:4px}
+ #pager:not([hidden])+#credit #handle{display:none}
+ #author .chip{gap:6px;padding:0 10px}
+ #author small{display:none}
+ #pager:not([hidden])+#credit #author small{display:block;font-size:13px}
+}
+@media(max-width:405px){
+ #pager:not([hidden])+#credit #author small{display:none}
+ #pager:not([hidden])+#credit .chip{width:56px;gap:3px}
+}
+@media(max-width:368px){#author .chip{padding:0 7px;gap:4px}#author svg:last-child{display:none}#credit{gap:6px}}
+@media(max-height:430px){#author{min-height:0;max-height:none;height:48px}}
+/* Match the approved 596 × 435 card at a 576 CSS-pixel cockpit height. */
+#about{
+ position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#061317a6;color:#ecf2f1;
+ -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow-y:auto;overscroll-behavior:contain;
+ font-size:clamp(16px,min(2.4vw,2.77778vh),32px);font-weight:400;line-height:normal
+}
+#about,#profile,#profile .info,#profile .bio,#profile .bio *{touch-action:pan-y}
+@media(min-aspect-ratio:258/100) and (min-width:1232px){#about{padding-left:50%}}
+#profile{position:relative;isolation:isolate;width:37.25em;max-width:calc(100vw - 24px);background:#10282b;border:1px solid #b5d3c647;border-radius:1.75em;box-shadow:0 1.625em 3.75em #0008;overflow:hidden}
+#profile .sky{display:block;width:100%;height:clamp(3.5em,100vh - 16.25em,12.375em)}
+#profile .profile-label{position:absolute;left:1.769em;top:1.46em;display:flex;gap:.54em;font-size:.8125em;font-weight:580;color:#f8ebd7;letter-spacing:.092em;align-items:center;text-shadow:0 2px 5px #07161b}
+#profile .profile-label svg{height:1.31em;width:1.31em;color:#ffcf84}
+#profileClose{position:absolute;top:.1875em;right:.25em;width:3.625em;height:3.625em;display:grid;place-items:center;border-radius:50%;z-index:1}
+#profileClose svg{width:2.3125em;height:2.3125em;padding:.5em;border:1px solid #ffffff4a;border-radius:50%;background:#06172080}
+#profileClose:focus-visible{outline-offset:-4px}
+#profileClose:hover svg{background:#0c2027}
+#profile .info{display:grid;grid-template-columns:minmax(0,1fr) 11.25em;align-items:center;gap:1.25em;padding:.25em 1.875em 1.5em}
+#profile .bio{padding-bottom:1.0625em}
+#profile h2{font-size:1.5625em;line-height:1.3;margin-bottom:.52em;font-weight:730}
+#who{color:#ffdb99;margin-left:.2em;white-space:nowrap}
+#profile .info p{color:#bad1ce;line-height:1.62;font-size:1.0625em;letter-spacing:.006em}
+#publicId{color:#b3cdc8;display:flex;align-items:center;letter-spacing:.03em;font-size:.9375em;gap:.667em;margin-top:1.4em}
+#publicId b{font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.05em;color:#ecf0e9}
+#qrWrap{display:flex;flex-direction:column;align-items:center;gap:.5em;border-radius:.75em;cursor:zoom-in}
+#qrWrap svg{display:block;width:11.25em;height:11.25em;border-radius:.75em}
+#qrText{color:#ccddd7;font-size:.8125em;line-height:1.46154;letter-spacing:.04em}
+#profile.zoomed{width:27.25em}
+#profile.zoomed .sky,#profile.zoomed .profile-label,#profile.zoomed .bio{display:none}
+#profile.zoomed .info{display:flex;justify-content:center;padding:3.75em 0 1.375em}
+.zoomed #qrWrap{cursor:zoom-out;gap:.75em}
+.zoomed #qrWrap svg{width:min(22.5em,100vw - 56px,100vh - 130px);height:min(22.5em,100vw - 56px,100vh - 130px)}
+.zoomed #qrText{font-size:1em;line-height:1.1875;color:#ffda96}
+#profile.zoomed::before{content:"抖音个人主页";position:absolute;top:1.235em;left:2.235em;font-size:1.0625em;letter-spacing:.06em;color:#ebf7f0}
+@media(max-width:619px) and (min-height:558px){
+ #profile{width:25em}
+ #profile .sky{height:clamp(6em,100vh - 455px,9em)}
+ #profile .info{display:flex;flex-direction:column;gap:1em;padding:.375em .5em 1.25em;text-align:center}
+ #profile .bio{padding-bottom:0}
+ #profile h2{font-size:min(5.9vw,22px);margin-bottom:.36em}
+ #profile .info p{font-size:.9375em}
+ #publicId{justify-content:center;margin-top:.5em}
+}
+@media(max-width:619px) and (max-height:557px){
+ #profile .info{gap:.5em;padding:.4em .75em 1em;grid-template-columns:1fr min(11.25em,38vw)}
+ #profile h2{font-size:clamp(14px,3.55vw,22px)}
+ #profile .info p,#publicId{font-size:clamp(11px,2.55vw,15px)}
+ #profile .bio{padding-bottom:0}
+ #publicId{flex-wrap:wrap;gap:3px;margin-top:.5em}
+ #profile:not(.zoomed) #qrWrap svg{width:min(11.25em,38vw);height:min(11.25em,38vw)}
+ #profile:not(.zoomed) #qrText{font-size:min(2.7vw,13px)}
+}
+@media(max-height:355px){#profile .sky{height:4em;opacity:.55}}
+
 </style>
 <script defer src="./box/catalog.js"></script>
 
@@ -187,7 +275,58 @@ html,body{overscroll-behavior:none;height:100%;-webkit-text-size-adjust:100%}
 <span id="pages" aria-live="polite"></span>
 <button class="glass square" id="next" aria-label="下一页"><svg class="i"><use href="#arrow"/></svg></button>
 </nav>
-<p id="amount" aria-live="polite"></p></footer></div>
+<div id="credit"><p id="amount" aria-live="polite"></p>
+<button id="author" aria-label="作者抖音 @tank 有个理想" aria-haspopup="dialog" aria-controls="about" aria-expanded="false"><span class="chip">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.8" cy="7" r="4"/><path d="M2 20v-1a6.5 6.5 0 0 1 6.5-6.5H11a6.5 6.5 0 0 1 5.2 2.7M20.3 13.3v-9c.4 1.3 1.2 1.9 2.3 2.3"/><ellipse cx="18.3" cy="14.1" rx="2.6" ry="2.1" transform="rotate(-20 18 14)" fill="currentColor" stroke="none"/></svg>
+<small>作者抖音</small><strong id="handle">@tank 有个理想</strong>
+<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+</span></button>
+</div></footer></div>
+<div id="about" role="dialog" aria-label="驻车游戏厅作者 tank 有个理想" aria-modal="true" hidden>
+<article id="profile">
+<svg preserveAspectRatio="xMidYMid slice" class="sky" viewBox="0 0 428 163" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#122337"/><stop offset=".39" stop-color="#414969"/><stop offset=".64" stop-color="#c67767"/><stop offset=".79" stop-color="#ffc582"/><stop offset="1" stop-color="#234858"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffefa4" stop-opacity=".95"/><stop offset=".44" stop-color="#ffae67" stop-opacity=".4"/><stop offset="1" stop-color="#f3896d" stop-opacity="0"/></radialGradient>
+<linearGradient id="road" x2="0" y2="1"><stop stop-color="#836169"/><stop offset="1" stop-color="#192c38"/></linearGradient>
+<linearGradient id="car" x2="0" y2="1"><stop stop-color="#ffe29f"/><stop offset=".55" stop-color="#ffac54"/><stop offset="1" stop-color="#c96730"/></linearGradient>
+<linearGradient id="veil" x2="0" y2="1"><stop stop-color="#10282b" stop-opacity="0"/><stop offset="1" stop-color="#10282b"/></linearGradient>
+<path id="pine" d="M-1 0v-7h-8l5-8h-3l5-7h-2l4-11 5 11H3l5 7H5l5 8H2v7Z"/>
+</defs>
+<rect width="428" height="163" fill="url(#sky)"/>
+<circle cx="293" cy="92" r="111" fill="url(#glow)"/>
+<circle cx="293" cy="92" r="26" fill="#ffe8a5"/>
+<g fill="#ffe3c4" opacity=".58"><path d="m192 78 51-2 24 2-50 1Z M310 83l43-2 42 1-53 2Z M269 88l26-1 12 2Z M231 95h60l-19 2h-34Z"/></g>
+<g fill="#ffe9b4"><circle cx="147" cy="44" r="1.2"/><circle cx="277" cy="21" r="1"/><circle cx="104" cy="68" r="1.4"/><circle cx="321" cy="50" r=".9"/><circle cx="368" cy="24" r="1"/><circle cx="53" cy="62" r=".7"/><circle cx="186" cy="53" r=".9"/><circle cx="370" cy="73" r="1.3"/><circle cx="252" cy="57" r=".85"/><path d="m207 23 1.3 5 4.5 1-4.5 1.1-1.3 5-1.1-5-5-1.1 5-1Z M341 33l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></g>
+<path d="m0 92 48-27 84 34 36-24 29 13 16-7 40 20 29-4 27 5 26-19 12 4 38-29 47 20v70H0Z" fill="#795765"/>
+<path d="m0 66 86 42 66-19 50 17 26-6 31 10 27-4 25 3 47-21 15 2 55-28v80H0Z" fill="#37465a"/>
+<path d="m0 81 64 18 97 8 63 8 85-4 30-12 36 3 53-26v87H0Z" fill="#183541"/>
+<g fill="#112e36"><use href="#pine" transform="translate(9 109) scale(2.5)"/><use href="#pine" transform="translate(43 115) scale(1.9)"/><use href="#pine" transform="translate(74 115) scale(1.24)"/><use href="#pine" transform="translate(105 120) scale(1.12)"/><use href="#pine" transform="translate(121 117) scale(.8)"/><use href="#pine" transform="translate(408 110) scale(1.8)"/><use href="#pine" transform="translate(390 116) scale(1.4)"/><use href="#pine" transform="translate(354 114) scale(.85)"/></g>
+<path d="M0 117q85-14 172 1l83-1 124-7 49-8v61H0Z" fill="#10282b"/>
+<path d="M292 110c-31 1-45 5-64 9Q134 139 0 132v31h331c-100-12-112-25-64-41 14-4 36-9 25-12" fill="url(#road)"/>
+<path d="M290 110c-16 1-38 4-62 9Q134 139 0 132m292-22c11 3-11 8-25 12-48 16-36 29 64 41" fill="none" stroke="#efa879" stroke-width="1.6"/>
+<path d="m273 114-9 2h-4l10-2m-15 5-16 5h-7l17-5M215 128l-21 8-18 1 26-8m-35 15-27 17H99l48-16" fill="#ffdea2"/>
+<g transform="translate(177 107)"><ellipse cx="18" cy="28" rx="25" ry="3" fill="#070e19" opacity=".7"/>
+<rect x="0" y="18" width="8" height="10" rx="2.5" fill="#081820"/><rect x="29" y="18" width="8" height="10" rx="2.5" fill="#081820"/>
+<path d="M1 12 4 3Q6 0 11 0H27Q32 0 33 4l3 8q3 2 3 7v4q-1 3-5 3H4q-6 0-6-4v-6Z" fill="url(#car)" stroke="#3f3135"/>
+<path d="M5 11 8 4Q9 3 11 3h17l3 8Z" fill="#22333d"/>
+<path d="m8 4 15-.4-8 7H6Z" fill="#455363"/>
+<path d="M0 14H37v5H0Z" fill="#583a39"/><path d="M2 16H35" stroke="#ff6e55" stroke-width="2.4"/>
+<path d="M2 16H8m21 0h6" stroke="#ffe5ab" stroke-width="2.3"/>
+<path d="M2 24H35" stroke="#362b2f" stroke-width="2"/><rect x="14" y="20" width="9" height="3" rx="1" fill="#ffefbd"/></g>
+<rect y="133" width="428" height="30" fill="url(#veil)"/>
+</svg>
+<div class="profile-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 6 14 17 3l4 4-11 11-6 1ZM14.5 5.5l4 4M4 21H20"/></svg>驻车游戏厅作者</div>
+<button id="profileClose" aria-label="关闭作者名片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div class="info"><div class="bio">
+<h2 id="hello">你好，我是<span id="who">tank 有个理想</span></h2>
+<p>下一款想玩什么游戏？<br>来抖音告诉我。</p>
+<div id="publicId">抖音号 <b>34677214482</b></div>
+
+</div>
+<button id="qrWrap" aria-label="放大抖音主页二维码" aria-pressed="false"><svg viewBox="0 0 45 45" aria-label="tank 有个理想的抖音个人主页二维码" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="45" height="45" fill="#fff"/><path d="M4 4h7v1h-7zM13 4h3v1h-3zM18 4h1v1h-1zM20 4h6v1h-6zM29 4h2v1h-2zM32 4h1v1h-1zM34 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM20 5h3v1h-3zM24 5h1v1h-1zM31 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM17 6h3v1h-3zM22 6h1v1h-1zM25 6h3v1h-3zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h3v1h-3zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h3v1h-3zM19 7h1v1h-1zM26 7h2v1h-2zM29 7h4v1h-4zM34 7h1v1h-1zM36 7h3v1h-3zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM22 8h4v1h-4zM27 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h3v1h-3zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h2v1h-2zM19 9h1v1h-1zM22 9h1v1h-1zM25 9h2v1h-2zM31 9h2v1h-2zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h7v1h-7zM12 11h1v1h-1zM14 11h2v1h-2zM20 11h1v1h-1zM24 11h2v1h-2zM30 11h3v1h-3zM4 12h1v1h-1zM6 12h5v1h-5zM15 12h1v1h-1zM18 12h2v1h-2zM21 12h1v1h-1zM23 12h2v1h-2zM28 12h1v1h-1zM30 12h2v1h-2zM34 12h5v1h-5zM5 13h1v1h-1zM8 13h2v1h-2zM11 13h4v1h-4zM17 13h1v1h-1zM19 13h2v1h-2zM22 13h2v1h-2zM25 13h3v1h-3zM29 13h1v1h-1zM31 13h5v1h-5zM37 13h1v1h-1zM39 13h1v1h-1zM4 14h3v1h-3zM10 14h1v1h-1zM15 14h1v1h-1zM17 14h2v1h-2zM22 14h1v1h-1zM25 14h2v1h-2zM28 14h1v1h-1zM31 14h1v1h-1zM33 14h4v1h-4zM39 14h2v1h-2zM4 15h2v1h-2zM8 15h1v1h-1zM14 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM25 15h2v1h-2zM28 15h1v1h-1zM30 15h4v1h-4zM35 15h2v1h-2zM40 15h1v1h-1zM4 16h1v1h-1zM8 16h1v1h-1zM10 16h3v1h-3zM14 16h4v1h-4zM20 16h1v1h-1zM23 16h1v1h-1zM26 16h1v1h-1zM29 16h12v1h-12zM5 17h1v1h-1zM8 17h1v1h-1zM11 17h2v1h-2zM17 17h4v1h-4zM22 17h1v1h-1zM24 17h4v1h-4zM32 17h2v1h-2zM35 17h1v1h-1zM4 18h3v1h-3zM8 18h4v1h-4zM13 18h2v1h-2zM16 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM29 18h4v1h-4zM35 18h3v1h-3zM39 18h2v1h-2zM4 19h2v1h-2zM7 19h2v1h-2zM14 19h1v1h-1zM17 19h1v1h-1zM23 19h5v1h-5zM30 19h1v1h-1zM32 19h1v1h-1zM34 19h3v1h-3zM39 19h2v1h-2zM5 20h3v1h-3zM10 20h1v1h-1zM12 20h4v1h-4zM17 20h2v1h-2zM21 20h1v1h-1zM24 20h1v1h-1zM26 20h2v1h-2zM29 20h2v1h-2zM32 20h1v1h-1zM34 20h1v1h-1zM38 20h2v1h-2zM11 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h2v1h-2zM22 21h1v1h-1zM24 21h10v1h-10zM35 21h1v1h-1zM38 21h2v1h-2zM4 22h1v1h-1zM10 22h1v1h-1zM12 22h6v1h-6zM19 22h4v1h-4zM24 22h1v1h-1zM29 22h6v1h-6zM36 22h1v1h-1zM38 22h3v1h-3zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM13 23h2v1h-2zM16 23h2v1h-2zM20 23h1v1h-1zM22 23h4v1h-4zM28 23h1v1h-1zM31 23h3v1h-3zM35 23h1v1h-1zM40 23h1v1h-1zM5 24h2v1h-2zM8 24h4v1h-4zM13 24h2v1h-2zM16 24h2v1h-2zM19 24h2v1h-2zM24 24h1v1h-1zM28 24h2v1h-2zM33 24h2v1h-2zM36 24h2v1h-2zM5 25h3v1h-3zM9 25h1v1h-1zM12 25h1v1h-1zM14 25h2v1h-2zM20 25h6v1h-6zM27 25h2v1h-2zM32 25h2v1h-2zM37 25h1v1h-1zM5 26h1v1h-1zM7 26h6v1h-6zM14 26h3v1h-3zM18 26h4v1h-4zM25 26h2v1h-2zM31 26h1v1h-1zM33 26h5v1h-5zM40 26h1v1h-1zM4 27h2v1h-2zM7 27h2v1h-2zM11 27h3v1h-3zM15 27h5v1h-5zM22 27h1v1h-1zM24 27h2v1h-2zM31 27h6v1h-6zM39 27h2v1h-2zM7 28h2v1h-2zM10 28h1v1h-1zM13 28h1v1h-1zM17 28h1v1h-1zM19 28h2v1h-2zM24 28h1v1h-1zM26 28h2v1h-2zM29 28h3v1h-3zM33 28h2v1h-2zM38 28h1v1h-1zM4 29h4v1h-4zM13 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM26 29h4v1h-4zM31 29h3v1h-3zM35 29h1v1h-1zM37 29h1v1h-1zM4 30h1v1h-1zM8 30h4v1h-4zM13 30h1v1h-1zM16 30h1v1h-1zM18 30h2v1h-2zM22 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM28 30h8v1h-8zM37 30h4v1h-4zM4 31h1v1h-1zM6 31h1v1h-1zM8 31h2v1h-2zM11 31h1v1h-1zM14 31h3v1h-3zM18 31h3v1h-3zM24 31h3v1h-3zM28 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM39 31h1v1h-1zM4 32h1v1h-1zM7 32h2v1h-2zM10 32h3v1h-3zM14 32h1v1h-1zM16 32h2v1h-2zM19 32h1v1h-1zM24 32h7v1h-7zM32 32h7v1h-7zM40 32h1v1h-1zM12 33h4v1h-4zM19 33h5v1h-5zM27 33h1v1h-1zM29 33h1v1h-1zM31 33h2v1h-2zM36 33h2v1h-2zM39 33h1v1h-1zM4 34h7v1h-7zM13 34h3v1h-3zM17 34h5v1h-5zM24 34h1v1h-1zM29 34h2v1h-2zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM38 34h3v1h-3zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM15 35h1v1h-1zM19 35h1v1h-1zM23 35h1v1h-1zM25 35h1v1h-1zM27 35h1v1h-1zM32 35h1v1h-1zM36 35h2v1h-2zM40 35h1v1h-1zM4 36h1v1h-1zM6 36h3v1h-3zM10 36h1v1h-1zM12 36h1v1h-1zM14 36h8v1h-8zM24 36h1v1h-1zM27 36h1v1h-1zM30 36h7v1h-7zM38 36h3v1h-3zM4 37h1v1h-1zM6 37h3v1h-3zM10 37h1v1h-1zM12 37h1v1h-1zM15 37h2v1h-2zM19 37h2v1h-2zM23 37h2v1h-2zM26 37h3v1h-3zM31 37h2v1h-2zM34 37h1v1h-1zM36 37h1v1h-1zM39 37h2v1h-2zM4 38h1v1h-1zM6 38h3v1h-3zM10 38h1v1h-1zM12 38h1v1h-1zM18 38h3v1h-3zM22 38h1v1h-1zM25 38h2v1h-2zM28 38h2v1h-2zM32 38h1v1h-1zM39 38h2v1h-2zM4 39h1v1h-1zM10 39h1v1h-1zM13 39h1v1h-1zM16 39h5v1h-5zM25 39h4v1h-4zM30 39h1v1h-1zM32 39h3v1h-3zM36 39h1v1h-1zM40 39h1v1h-1zM4 40h7v1h-7zM12 40h1v1h-1zM16 40h4v1h-4zM23 40h9v1h-9zM36 40h2v1h-2zM39 40h2v1h-2z" fill="#0a181b"/></svg><span id="qrText">扫码看主页 · 点按放大</span></button>
+</div></article>
+</div>
 <div id="viewer" hidden><div id="opening" role="status" hidden><div class="bootCover"></div><div class="bootName"><i></i><span></span></div></div><button class="glass" id="rescue" hidden>‹ 返回大厅</button></div>
 <div id="note" role="status" hidden></div>
 <div id="shade" hidden><section role="dialog" aria-modal="true" aria-label="双屏联机" id="sheet"><header><h2>落日对决 · 双屏联机</h2><button class="glass square" id="exit" aria-label="关闭">✕</button></header><p>两块屏都打开游戏厅，在中控建房，再用副驾屏输入六位房号。对战时请保持两屏在前台。</p><div class="options"><a data-seat="host" href="https://tank-laoqu.github.io/yilu/7/#host" target="_blank" rel="noopener noreferrer"><strong>中控建房 ↗</strong><small>显示左半幅</small></a><a data-seat="guest" href="https://tank-laoqu.github.io/yilu/7/#guest" target="_blank" rel="noopener noreferrer"><strong>副驾加入 ↗</strong><small>显示右半幅</small></a></div>
@@ -344,7 +483,7 @@ document.addEventListener('pointercancel',()=>drag=null);
 let resizing=0;
 window.addEventListener('resize',()=>{cancelAnimationFrame(resizing);resizing=requestAnimationFrame(refit)});
 for(const name of ['gesturestart','gesturechange','gestureend','touchmove','wheel']){
- document.addEventListener(name,e=>{if(!e.target.closest||!e.target.closest('#sheet')||e.ctrlKey||(e.touches&&e.touches.length>1)||name.startsWith('gesture'))e.preventDefault()},{passive:false});
+ document.addEventListener(name,e=>{if(!e.target.closest||!e.target.closest('#sheet,#about')||e.ctrlKey||(e.touches&&e.touches.length>1)||name.startsWith('gesture'))e.preventDefault()},{passive:false});
 }
 document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 // Each launch owns one browsing context. No parent-level listeners consume game input.
@@ -366,6 +505,7 @@ let launchFull=false;
 const duelHash=/^#(solo|match|pair|guest|host)(?:-[1-9]\d{5})?$/;
 function launch(g,button,route='',direct=false){
  if(current||!shade.hidden||!g)return;
+ if(!about.hidden)showAuthor(false);
  const frame=make('iframe');opener=button;current=frame;frame.title=g.title;frame.dataset.id=g.id;
  frame.allowFullscreen=true;frame.setAttribute('allow','autoplay');frame.setAttribute('referrerpolicy','no-referrer');
  let url='./games/'+encodeURIComponent(g.id)+'/'+g.entry;
@@ -451,10 +591,40 @@ window.addEventListener('message',e=>{
    try{history.replaceState({gameBox:'sunset-duel',route:e.data.route},'',e.data.route)}catch{}
  }
 });
-$('online').onclick=()=>{shade.hidden=false;hall.inert=true;$('exit').focus()};
+// The local author card never navigates the cockpit or loads a third-party widget.
+const about=$('about'),author=$('author'),profile=$('profile'),qr=$('qrWrap'),profileClose=$('profileClose');
+function zoomAuthor(on){
+ profile.classList.toggle('zoomed',on);
+ qr.setAttribute('aria-pressed',String(on));
+ qr.setAttribute('aria-label',on?'缩小抖音主页二维码':'放大抖音主页二维码');
+ $('qrText').textContent=on?$('handle').textContent:'扫码看主页 · 点按放大';
+ about.scrollTop=0;
+}
+function showAuthor(on){
+ if(current||!shade.hidden)return;
+ drag=null;
+ zoomAuthor(false);
+ about.hidden=!on;
+ hall.inert=on;
+ author.setAttribute('aria-expanded',String(on));
+ (on?profileClose:author).focus({preventScroll:true});
+}
+author.onclick=()=>showAuthor(true);
+profileClose.onclick=()=>showAuthor(false);
+about.onclick=e=>{if(e.target===about)showAuthor(false)};
+qr.onclick=()=>zoomAuthor(!profile.classList.contains('zoomed'));
+$('online').onclick=()=>{if(!about.hidden)return;shade.hidden=false;hall.inert=true;$('exit').focus()};
 $('exit').onclick=()=>{shade.hidden=true;hall.inert=false;$('online').focus()};
 shade.onclick=e=>{if(e.target===shade)$('exit').click()};
 window.addEventListener('keydown',e=>{
+ if(!about.hidden){
+  if(e.key==='Escape'){e.preventDefault();showAuthor(false)}
+  if(e.key==='Tab'){
+   e.preventDefault();
+   (document.activeElement===profileClose?qr:profileClose).focus();
+  }
+  return
+ }
  if(e.key==='Escape'){if(!shade.hidden)$('exit').click();else closeGame()}
  if(!current&&shade.hidden&&count>1){
   if(e.key==='ArrowRight')draw(page+1);if(e.key==='ArrowLeft')draw(page-1)
