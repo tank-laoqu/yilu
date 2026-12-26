@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#37170f"><meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'%3E%3Crect x='-32' y='-32' width='64' height='64' rx='15' fill='%234b1c13'/%3E%3Cpath d='M0-26 7-8 26-8 11 5 16 24 0 13-16 24-11 5-26-8-7-8Z' fill='%23ffc154'/%3E%3C/svg%3E">
-<title>落日对决 · 暮金版</title>
+<title>落日对决 V4 · 暮金版</title>
 <meta name="description" content="阿野与小葵的西部对决。按住枪套，听准信号再松手。仅在驻车时使用。">
 <meta name="robots" content="noindex,nofollow">
 <script>// Start both critical downloads during HTML transfer. Reuse each original
@@ -427,6 +427,88 @@ kbd{background:#1c070b3b;box-shadow:inset 0 .092rem .16rem #190b0650,0 .052rem .
   #modal.settings .secondary{margin-top:.79em}
   #modal.settings .body>.note:last-child{display:none}
 }
+
+/* V4. Keep the middle of the panorama free for the sun and the travelling shot. */
+.screenRead{display:flex;align-items:center;gap:.52em;margin-bottom:.7em;padding:0 .27em;color:#ffdaa7}
+.screenRead>.icon,.connDot{color:#8ce6d2}
+.screenRead small{margin-left:auto;letter-spacing:.08em;font:1.05em var(--west)}
+#modal.seats{width:min(41rem,94vw);font-size:.972rem}
+#modal.seats .choice{padding:.68em .8em;min-height:3.59em}
+#modal.seats .note{line-height:1.48;margin-top:.68em}
+#modal.seats h3{margin-top:.78em}
+#modal.seats .roomInfo{padding:.49em .65em;gap:.35em;justify-content:space-between}
+#modal.seats .roomInfo b{font-size:1.52em;letter-spacing:.11em}
+.routeChoice button{padding:.63em .23em}
+#roomDigits span{font-size:1.77rem;min-width:1.74em}
+#roomDigits span:nth-child(4){margin-left:.5em}
+.connDot{width:.55em;height:.55em;border-radius:50%;background:#88ebc6;box-shadow:0 0 .56em #57deab94}
+.bridge .room{white-space:nowrap}
+.linked.side0 [data-cmd=mode1],.linked.side1 [data-cmd=mode0],.linked.side1 .sound{display:none}
+.linked .rules{transform:none}
+.linked.side0 .rules{left:auto;right:0}
+.linked.side1 .rules{left:0}
+.linked.side0 header{justify-content:flex-start;gap:.84em}
+.linked.side1 header{justify-content:flex-end;gap:.84em}
+.linked.side1 .knobs{order:2}
+.linked.side1 .room{order:3}
+.linked.side1 .room .icon:first-child{color:#f6a199}
+.linked.side0 .room .icon:first-child{color:#8ce8ce}
+.linked .room .icon:first-child{width:1.41rem}
+.linked .room span{font-variant-numeric:tabular-nums}
+.linked .knobs{gap:.38em}
+.linked .knobs .round{font-size:1.02em}
+.linked .knobs [data-cmd=guide]{display:none}
+.linked .rules button{padding:0 1.04em}
+.linked.tight .rules{top:3.3rem}
+.linked.tight .room{font-size:.82rem}
+.bridge[data-kind=hello] .spot{top:var(--markY);font-size:calc(var(--markBase)*1)}
+.bridge .markHalf .logoText{font-size:4.52em}
+.bridge .markHalf .logoSub{font-size:.98em}
+.bridge.side0[data-kind=hello] .spot{right:1.19em}
+.bridge.side1[data-kind=hello] .spot{left:1.19em}
+.bridge[data-kind=connect] .callout em{font-size:1.53rem;letter-spacing:.085em;color:var(--cream);font-variant-numeric:tabular-nums}
+.bridge[data-kind=connect] .callout{max-width:93%}
+.bridge[data-kind=connect] .shout{white-space:normal}
+.bridge[data-kind=hello] .foot{min-width:fit-content}
+.bridge:not(.tight) .foot .soft{font-size:.93rem;padding:0 1.04em}
+@media (max-aspect-ratio:159/100){
+ .pairNow{display:none}
+}
+@media (max-aspect-ratio:120/100){.linked .knobs [data-cmd=fullscreen]{display:none}}
+/* Calibration keeps the reference marks on the actual game picture. */
+#alignment{position:fixed;inset:0;z-index:16;background:transparent;pointer-events:auto;touch-action:none}
+.aligning .scene header,.aligning .scene .wordmark,.aligning .scene .bottom,.aligning .scene .parking,.aligning .scene .spot,.aligning .scene .callout,.aligning .scene .foot{visibility:hidden}
+.aligning #toast,.aligning .greet{display:none}
+.horizonTest{position:absolute;inset:0;z-index:6;background:linear-gradient(180deg,#1e0b0c51,#1e100c11 43%,#1e0d0790);overflow:hidden;pointer-events:none}
+.horizonTest svg{display:block}
+.calGlass{position:absolute;top:50%;left:max(1.1rem,env(safe-area-inset-left));transform:translateY(-50%);
+ width:min(23.6em,43vw);max-height:94vh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
+ border:1px solid #fac67a;border-radius:1.26em;color:#ffebc3;background:linear-gradient(132deg,#552619fa,#36180ffc 60%,#432112fa);
+ box-shadow:inset 0 0 0 .22em #391a11,inset 0 0 0 .3em #e5a34a6b,0 1em 3em #210e0980;
+ padding:1.26em 1.37em 1.2em;font-size:min(2.38vh,2.24vw)}
+.remoteCal{left:auto;right:max(1.3rem,env(safe-area-inset-right));width:min(19em,39vw);padding:1.68em}
+.remoteCal p{line-height:1.72;color:#f2bd85;margin-top:.94em}
+.calOver{font: .78em var(--west);letter-spacing:.12em;color:#efa755}
+.calGlass h2{font-family:var(--book);font-size:1.82em;margin:.14em 0 .21em;letter-spacing:.03em}
+.calGlass small{font-weight:500;color:#eebd93;font-size:.9em;line-height:1.46}
+#calStatus{display:block;margin-bottom:.43em;color:#86ecd8}
+.calRow{padding:.77em 0 .72em;border-top:1px solid #ffcf7f3d}
+.calRow>div,.calKeys{display:flex;align-items:center;justify-content:space-between;gap:.56em}
+.calRow label{font-size:1.01em;font-weight:700}
+.calRow output{font-variant-numeric:tabular-nums;color:#ffda84;font-size:1.09em;font-weight:700}
+.calRow .calStep{margin:.34em 0 .22em}
+.calGlass button{flex:none;border-radius:.67em;background:#d7843521;line-height:1;border:1px solid #e4a96073;min-height:2.81em}
+.calStep button{width:2.55em;font-size:1.18em;min-height:2.38em}
+.calKeys{margin-top:.38em}
+.calKeys button{flex:1;font-size:.96em;min-height:3.18em}
+.calKeys [data-align=save]{flex:1.9;background:linear-gradient(#ffe6a4,#efaf51);color:#512511}
+.calStep input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;display:block;width:100%;height:2.8em;cursor:pointer;touch-action:none;background:none;font-size:1em;accent-color:#ffcc7d}
+.calStep input::-webkit-slider-runnable-track{height:.45em;border-radius:1em;background:linear-gradient(to right,#f5c06d var(--slide),#22130f var(--slide));box-shadow:0 1px 0 #ffcc7b3d}
+.calStep input::-webkit-slider-thumb{-webkit-appearance:none;width:1.65em;height:1.65em;border:2px solid #ffe6a6;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff8c7,#f4b248 53%,#d88829);margin-top:-.6em;box-shadow:0 .2em .25em #21070778}
+@media (min-aspect-ratio:240/100){.calGlass{width:min(23.6em,32vw)}}
+@media (max-aspect-ratio:113/100){.calGlass{width:53vw;font-size:min(2.28vh,2.43vw)}}
+@media (max-width:500px){#roomDigits span{min-width:1.66em}.calGlass{font-size:min(2.35vh,3.14vw);width:64vw}}
+
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
@@ -458,6 +540,7 @@ kbd{background:#1c070b3b;box-shadow:inset 0 .092rem .16rem #190b0650,0 .052rem .
 
 <main id="board" aria-label="落日对决"></main>
 <div id="intro" aria-hidden="true"><div><span>✦</span><strong>落日对决</strong><b>SUNSET DUEL</b><div class="loadtrack"><i id="loadingBar"></i></div><small id="loadingState">正在布置小镇</small><button type="button" id="retry" hidden>重新载入</button></div></div>
+<section id="alignment" hidden aria-label="双屏画面校准"></section>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="veil" hidden><section id="modal" role="dialog" aria-modal="true" aria-labelledby="heading"></section></div>
 <div id="voice" aria-live="polite" class="sr"></div>
@@ -628,7 +711,7 @@ function checkStore(){
 let board=$('board'),popup=$('modal'),dialog='',layout='match',room='',link=null,paused=false,peerBusy=false,peerSeen=false;
 let players=[],turn=0,accepted=0,seenHost=-1,lastPulse=-1,offlineNote='',toastClock=0;
 let soundOn=read('sound',true)===true,musicOn=read('music',true)===true;
-let reduced=read('lessMotion',!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
+let localReduced=!!read('lessMotion',!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)),reduced=localReduced;
 let eco=false;
 let grade=Number(read('level',1));if(![0,1,2].includes(grade))grade=1;
 let saved=read('best',[0,0]);if(!Array.isArray(saved)||saved.length!==2||!saved.every(Number.isFinite))saved=[0,0];
@@ -637,7 +720,7 @@ let otherAssets='',loadedFor='',bankStatus='',mayPlay=false;
 const localAssets=()=>bank.ready()&&(!online()||bank.baseReady(whoAt(mySeat())));
 const peerAssets=()=>!online()||otherAssets===whoAt(1-mySeat());
 const transportUp=()=>!!(link&&link.locked&&peerSeen&&!peerBusy);
-const readyLink=()=>localAssets()&&(!online()||transportUp()&&peerAssets());
+const readyLink=()=>!calOpen&&localAssets()&&(!online()||transportUp()&&peerAssets()&&alignmentReady());
 const seatName=i=>['阿野','小葵'][i^(game.swap?1:0)];
 const isHuman=i=>layout==='solo'?i===0:!online()||mySeat()===i;
 const active=()=>game.phase==='arm'||game.phase==='run';
@@ -683,6 +766,7 @@ function firingPose(age,elapsed,slow=false){
 }
 const FIRE_TIME=247,FLIGHT=255,HIT_TIME=FIRE_TIME+FLIGHT,LAND_TIME=HIT_TIME+674;
 function actionClock(g,t){
+  if(g.actionAt)return t-g.actionAt;
   let committed=g.finish;
   if(g.finishKind==='win'||g.finishKind==='tie'){
     const a=Math.min(g.releases[0],g.releases[1]);
@@ -695,7 +779,7 @@ function newRound(g,mode,reset=false,swap=false){
   const carry=g&&!reset;
   return {key:stamp(),prev:g?g.key:'',mode,swap,phase:'idle',held:[false,false],pressed:[null,null],lock:0,events:[],go:0,
     points:carry?g.points.slice():[0,0],history:carry?g.history.slice(-11):[],round:carry?g.round+(g.phase==='end'?1:0):1,
-    taps:[null,null],releases:[null,null],early:['',''],finish:0,finishKind:'',winner:-1,champion:false,replayAt:0,autoDue:null};
+    taps:[null,null],releases:[null,null],early:['',''],finish:0,actionAt:0,finishKind:'',winner:-1,champion:false,replayAt:0,autoDue:null};
 }
 function makePlan(mode,at,random=Math.random){
   const range=(a,b)=>a+Math.floor(random()*(b-a+1));
@@ -760,7 +844,7 @@ const audio=(()=>{
   const levels={idle:.205,arm:.088,run:.032,end:.135,replay:.059,paused:0};
   const bank=Object.create(null),shorts=new Set();
   let ctx,master,bed,loop,stage='idle',bad=false,loading=false,voice=null;
-  const enabled=()=>soundOn&&stage!=='paused'&&!document.hidden;
+  const enabled=()=>!guest()&&!joinOnEntry&&soundOn&&stage!=='paused'&&!document.hidden;
   function bytes(id){
     const raw=atob(MEDIA.sounds[id]),u=new Uint8Array(raw.length);
     for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);
@@ -813,7 +897,7 @@ const audio=(()=>{
     mixBed();
   }
   function unlock(){
-    if(!soundOn||bad)return;
+    if(guest()||joinOnEntry||!soundOn||bad)return;
     try{
       if(!ctx){
         const AC=window.AudioContext||window.webkitAudioContext;
@@ -1059,6 +1143,7 @@ const audio=(()=>{
   }
   function set(){if(soundOn)unlock();apply()}
   function status(){
+    if(guest()||joinOnEntry)return '由中控播放';
     if(!soundOn)return '已静音';
     if(bad)return '音频不可用';
     if(!ctx)return '轻触启用';
@@ -1068,10 +1153,134 @@ const audio=(()=>{
     return musicOn?'口令与配乐已开启':'仅口令与音效';
   }
   document.addEventListener('visibilitychange',apply);
-  return {unlock,fx,cue,mix,cancel,set,status};
+  return {unlock,fx,cue,mix,cancel,set,status,apply};
 })();
 
-// No intermediary. Both discovery and gameplay travel only over browser-local APIs.
+// Cloudflare carries only the room protocol. Assets always stay on Pages.
+const NETWORK='云端联机',ROOM_SERVER='wss://sunset-duel-v4.tank-laoqu-yilu.workers.dev/v4/pair';
+const modeNames=['自动选择','本机直连','云端联机'];
+let routing=read('route4',0);
+if(![0,1,2].includes(routing))routing=0;
+const inMemoryKeys=new Map();
+function randomPin(){
+ const n=globalThis.crypto?.getRandomValues?.(new Uint32Array(1));
+ return String(n?100000+n[0]%900000:rnd(100000,999999));
+}
+function roomKey(role,code){
+ const k=stored+'v4.'+role+'.'+code;
+ let v=inMemoryKeys.get(k);
+ try{v=v||sessionStorage.getItem(k)}catch{}
+ if(v&&/^[0-9a-f]{32}$/.test(v))return v;
+ if(!globalThis.crypto?.getRandomValues)return '';
+ v=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+ inMemoryKeys.set(k,v);
+ try{sessionStorage.setItem(k,v)}catch{}
+ return v;
+}
+const netWarnings={occupied:'房号已占用，请重新建房',full:'房间已有两人，请核对房号',expired:'房间已过期，请重新建房',
+ missing:'尚未找到中控，请核对房号',replaced:'本席位已在另一页打开',unavailable:'网络未连通，请点配对详情',unsupported:'浏览器不支持云端连接'};
+class RoomSocket{
+ constructor(parent){
+  this.p=parent;this.ws=null;this.state='standby';this.next=now()+(routing===2?0:parent.role==='host'?1250:1080);
+  this.tries=0;this.issue='';this.lastReceived=0;this.until=0;this.terminal=false;
+  this.available=!!(window.WebSocket&&globalThis.crypto?.getRandomValues);
+  if(!this.available)this.issue='unsupported';
+ }
+ status(){
+  if(this.issue)return netWarnings[this.issue];
+  return ({standby:'检测两屏通信',opening:'连接云端房间',ready:'云端房间已就绪',paired:'正在同步时间',retry:'正在重新连接'})[this.state]||'等待对屏';
+ }
+ get paired(){return this.state==='paired'&&this.ws?.readyState===1}
+ step(t){
+  if(this.p.dead||this.terminal||routing===1||!this.available||document.hidden)return;
+  if(this.p.transport&&this.p.transport!==NETWORK)return;
+  if(this.ws){
+   if(this.state==='opening'&&t-this.since>10000)this.drop('连接超时');
+   return;
+  }
+  if(t<this.next||navigator.onLine===false)return;
+  this.open();
+ }
+ open(){
+  const key=roomKey(this.p.role,this.p.code);
+  if(!key){this.terminal=true;this.issue='unsupported';return}
+  this.state='opening';this.since=now();
+  let socket;
+  try{socket=new WebSocket(ROOM_SERVER,['sunset.v4',this.p.role,'pin'+this.p.code,'key'+key])}
+  catch{this.drop('连接不可用');return}
+  this.ws=socket;
+  const alive=()=>this.ws===socket&&!this.p.dead;
+  socket.onmessage=e=>{
+   if(!alive()||typeof e.data!=='string'||e.data.length>16384)return;
+   let m;try{m=JSON.parse(e.data)}catch{return}
+   if(!m||typeof m!=='object')return;
+   this.lastReceived=now();
+   if(m.net==='registered'){
+    this.state='ready';this.until=m.until;this.issue='';this.tries=0;return;
+   }
+   if(m.net==='paired'){
+    if(this.p.transport&&this.p.transport!==NETWORK){this.stop();return}
+    if(this.p.target)this.p.detach('对屏重新连接，本局取消');
+    this.state='paired';this.issue='';this.tries=0;this.p.lastPing=-1e5;this.p.tick();return;
+   }
+   if(m.net==='left'){
+    this.state='ready';
+    if(this.p.target&&this.p.transport===NETWORK)this.p.detach('对屏离开，等待重连');
+    return;
+   }
+   if(m.net==='error'){
+    this.issue=Object.hasOwnProperty.call(netWarnings,m.why)?m.why:'unavailable';
+    this.terminal=this.issue!=='missing'||this.tries>=5;
+    this.drop(netWarnings[this.issue]);return;
+   }
+   if(this.paired)this.p.rx(m,NETWORK);
+  };
+  socket.onerror=()=>{if(alive())this.drop('网络发生变化，本局取消')};
+  socket.onclose=()=>{if(alive())this.drop('网络中断，本局取消')};
+ }
+ drop(text){
+  this.stop();
+  if(this.p.transport===NETWORK)this.p.detach(text);
+  this.state='retry';this.tries++;
+  this.next=now()+Math.min(20000,480*2**Math.min(this.tries,5))+rnd(0,260);
+  if(this.tries>=2&&!this.issue)this.issue='unavailable';
+ }
+ send(packet){
+  if(!this.paired)return;
+  try{
+   if(this.ws.bufferedAmount>65536){this.drop('网络拥堵，本局取消');return}
+   this.ws.send(JSON.stringify(packet));
+  }catch{this.drop('网络中断，本局取消')}
+ }
+ stop(){
+  const w=this.ws;this.ws=null;this.state='standby';
+  if(w)try{w.onmessage=w.onclose=w.onerror=null;w.close()}catch{}
+ }
+}
+function retryRoom(){
+ if(!link)return;
+ if(link.locked){tip('已经连接');return}
+ link.socket.terminal=false;link.socket.tries=0;link.socket.issue='';
+ link.socket.stop();link.socket.next=0;link.timedOut=false;link.born=now();link.tick();tip('正在重新检测');
+}
+window.addEventListener('online',()=>{if(link&&!link.locked&&!link.socket.terminal)link.socket.next=0});
+window.addEventListener('offline',()=>{if(link?.transport===NETWORK)link.socket.drop('车机已离线，本局取消')});
+function networkLead(){
+ if(!link||link.transport!==NETWORK)return online()?104:0;
+ const values=link.samples.slice(-8).map(s=>s.rtt).sort((a,b)=>a-b);
+ const high=values[Math.floor(values.length*.85)]||260;
+ return Math.round(clamp(high*.72+74,155,650));
+}
+function connectionLabel(){
+ if(!link)return '尚未连接';
+ if(link.locked)return link.transport+'已连接';
+ if(link.target)return '两屏正在校时';
+ if(routing===1)return link.bus.available?'等待本机直连':'本机通信不可用';
+ return link.socket.status();
+}
+
+
+// Discovery stays local. Private room credentials only travel over WSS.
 const CHANNEL='本机频道',STORAGE='共享存储';
 class LocalPipe{
   constructor(key,receive){
@@ -1105,26 +1314,27 @@ class LocalPipe{
     window.removeEventListener('storage',this.listener);
   }
 }
-const discoveryKey='yilu.sunset.web.v3.lobby';
+const discoveryKey='yilu.sunset.web.v4.lobby';
 class DuelLink {
   constructor(role,code){
-    this.role=role;this.code=code;this.id=stamp();this.key='yilu.sunset.web.v3.room.'+code;
+    this.role=role;this.code=code;this.id=stamp();this.key='yilu.sunset.web.v4.room.'+code;
     this.resume=stamp();this.echo='';this.lastGap=null;this.remoteView='';this.born=now();
     this.target='';this.heard=0;this.lastPing=-1e5;this.lastBeat=-1e5;
     this.seq=0;this.samples=[];this.locked=false;this.dead=false;this.transport='';
     this.incoming=new Set();this.results=[];this.batch=0;this.pending=new Map();this.sent=0;
     this.acks=0;this.peerChecks=0;this.readySince=0;this.timedOut=false;
-    this.bus=new LocalPipe(this.key,(data,via)=>this.rx(data,via));
-    if(role==='host'){
+    this.socket=new RoomSocket(this);
+    this.bus=new LocalPipe(this.key,(data,via)=>{if(routing!==2)this.rx(data,via)});
+    if(role==='host'&&routing!==2){
       this.lobby=new LocalPipe(discoveryKey,(data,via)=>{
         if(this.dead||this.target||this.locked||document.hidden||!data||data.type!=='discover'||typeof data.id!=='string')return;
         this.lobby.send({type:'offer',to:data.id,code:this.code,from:this.id},via);
       });
     }
-    this.task=setInterval(()=>this.tick(),140);
+    this.task=setInterval(()=>this.tick(),120);
     this.tick();
   }
-  get available(){return this.bus.available}
+  get available(){return (routing!==2&&this.bus.available)||(routing!==1&&this.socket.available)}
   get offset(){
     const sorted=this.samples.slice().sort((a,b)=>a.rtt-b.rtt).slice(0,Math.min(3,this.samples.length));
     if(!sorted.length)return 0;
@@ -1134,16 +1344,20 @@ class DuelLink {
   get med(){const a=this.samples.map(x=>x.rtt).sort((a,b)=>a-b);return a.length?a[Math.floor(a.length/2)]:null}
   tx(type,body={},force){
     if(this.dead)return;
-    const packet={v:1,id:this.id,no:++this.seq,to:this.target,role:this.role,code:this.code,type,body};
+    const packet={v:4,id:this.id,no:++this.seq,to:this.target,role:this.role,code:this.code,type,body};
     // Only the guest initiates the handshake, avoiding a cross-over where
     // two screens simultaneously pick different transports. Keep a single
     // return path for a live connection, including the acknowledgement.
-    let via=force||this.transport;
-    if(!via&&this.bus.bc&&this.bus.canStore)via=now()-this.born<1450||this.sent%2?CHANNEL:STORAGE;
-    this.bus.send(packet,via||null);
+    const via=force||this.transport;
+    if(via===NETWORK||(!via&&this.socket.paired&&(!this.bus.available||routing===2||now()-this.born>1250))){
+      this.socket.send(packet);return;
+    }
+    if(routing===2)return;
+    const probe=this.bus.bc&&this.bus.canStore?(this.sent%2?CHANNEL:STORAGE):null;
+    this.bus.send(packet,via||probe);
   }
   rx(p,via){
-    if(this.dead||!p||p.v!==1||p.code!==this.code||p.id===this.id||p.role!==(this.role==='guest'?'host':'guest')||
+    if(this.dead||!p||p.v!==4||p.code!==this.code||p.id===this.id||p.role!==(this.role==='guest'?'host':'guest')||
       typeof p.id!=='string'||typeof p.body!=='object'||!p.body||!Number.isSafeInteger(p.no)||(p.to&&p.to!==this.id))return;
     if(this.target&&this.target!==p.id)return;
     if(this.transport&&this.transport!==via)return;
@@ -1154,12 +1368,15 @@ class DuelLink {
     if(p.type==='bye'){if(this.target)this.detach('对方离开了');return}
     if(!this.target){
       if(!['ping','pong'].includes(p.type))return;
-      this.target=p.id;this.transport=via;this.handshake=t;this.lastPing=-1e5;this.timedOut=false;
+      this.target=p.id;this.transport=via;
+      if(via!==NETWORK)this.socket.stop();
+      this.handshake=t;this.lastPing=-1e5;this.timedOut=false;
     }
     this.heard=t;
     if((p.type==='state'||p.type==='pulse')&&Number.isInteger(b.width)&&Number.isInteger(b.height)&&b.width>0&&b.height>0){
       const aspect=b.width/b.height;
       if(aspect>.32&&aspect<5&&this.remoteAspect!==aspect){
+        if(this.remoteAspect&&inRound())interrupt('屏幕尺寸已变化，请重新就位');
         this.remoteAspect=aspect;pendingView=true;
       }
       this.remoteView=b.width+' × '+b.height;
@@ -1172,7 +1389,7 @@ class DuelLink {
       this.pending.delete(b.a);this.lastReply=t;
       this.samples.push({rtt,offset});if(this.samples.length>18)this.samples.shift();
       if(b.test===this.batch&&this.batch)this.results.push(rtt);
-      if(!this.locked&&this.samples.length>=3){
+      if(!this.locked&&this.samples.length>=(via===NETWORK?5:3)){
         this.locked=true;this.readySince=t;this.lastBeat=-1e5;onPairChange(true);
       }
     }else if(p.type==='flash'){
@@ -1194,17 +1411,21 @@ class DuelLink {
   tick(){
     if(this.dead)return;
     const t=now();
-    if(this.target&&((t-this.heard>3600)||(this.samples.length?t-this.lastReply>4300:t-this.handshake>4000)))this.detach('连接中断，本局作废');
+    this.socket.step(t);
+    if(this.target&&((t-this.heard>4300)||(this.samples.length?t-this.lastReply>4900:t-this.handshake>8200))){
+      if(this.transport===NETWORK)this.socket.drop('网络超时，本局取消');
+      else this.detach('连接中断，本局作废');
+    }
     if(!this.target&&t-this.born>8500)this.timedOut=true;
-    if((this.role==='guest'||this.target)&&t-this.lastPing>(this.locked?920:this.target?130:615))this.ping();
-    if(this.locked&&t-this.lastBeat>580){this.beat();this.lastBeat=t}
+    if((this.role==='guest'||this.target)&&t-this.lastPing>(this.locked?(active()?870:1440):this.target?105:305))this.ping();
+    if(this.locked&&t-this.lastBeat>(active()||calOpen?480:950)){this.beat();this.lastBeat=t}
   }
   beat(){
     if(this.dead||!this.locked)return;
-    const pausedNow=paused||document.hidden,screenInfo={width:innerWidth,height:innerHeight,asset:localAssets()?whoAt(mySeat()):''};
+    const pausedNow=paused||document.hidden,screenInfo={width:innerWidth,height:innerHeight,view:currentView(),cal:alignmentPacket(),asset:localAssets()?whoAt(mySeat()):''};
     // Both directions exchange the opposite incarnation before accepting input.
     // A pulse also repeats the latest rendering and input receipts.
-    if(this.role==='host')this.tx('state',{...screenInfo,game,busy:pausedNow,host:this.resume,
+    if(this.role==='host')this.tx('state',{...screenInfo,game,gap:this.lastGap,busy:pausedNow,host:this.resume,
       echo:this.echo,ack:accepted,ready:peerSeen,carry:carryKey});
     else this.tx('pulse',{...screenInfo,busy:pausedNow,...guestReceipt(),ack:seenHost});
   }
@@ -1215,9 +1436,199 @@ class DuelLink {
   }
   stop(){
     this.tx('bye');this.dead=true;clearInterval(this.task);
-    this.bus.stop();if(this.lobby)this.lobby.stop();
+    this.socket.stop();this.bus.stop();if(this.lobby)this.lobby.stop();
   }
 }
+
+// The host's visible height is the common unit. Each client renders only
+// its visible interval. The hidden bezel belongs to the flight path.
+const factoryCal=Object.freeze({gap:30,dy:0,zoom:1000});
+const calFields=[
+ ['gap','中缝宽度',0,160,'让圆环在屏框后自然相接'],
+ ['dy','副驾高低',-100,100,'把两段水平线调到一样高'],
+ ['zoom','副驾缩放',885,1115,'让两侧金色刻度一样长']
+];
+function validCal(v){return v&&calFields.every(([k,,a,b])=>Number.isSafeInteger(v[k])&&v[k]>=a&&v[k]<=b)}
+function safeCal(v){return validCal(v)?{gap:v.gap,dy:v.dy,zoom:v.zoom}:{...factoryCal}}
+const profileName=()=>layout==='pair'?'cal.preview4':'cal.host4';
+let cal=safeCal(null),priorCal=null,calOpen=false,revision=1,confirmed=0,mirrored=false,lastPeerView='',calTimer=0,calRaf=0,remoteWeak=false;
+const ownView=()=>innerWidth+' × '+innerHeight;
+const currentView=()=>link?.remoteView||'';
+const alignmentReady=()=>!!(link?.remoteAspect&&lastPeerView===ownView()&&confirmed===revision&&mirrored);
+const alignUI=()=>$('alignment');
+function resetAlignment(){
+ clearTimeout(calTimer);calTimer=0;cancelAnimationFrame(calRaf);calRaf=0;
+ if(calOpen&&priorCal)cal=safeCal(priorCal);
+ calOpen=false;priorCal=null;revision=1;confirmed=0;mirrored=false;lastPeerView='';remoteWeak=false;
+ cal=safeCal(read(profileName(),factoryCal));reduced=localReduced;
+ document.body.classList.remove('aligning');alignUI().hidden=true;alignUI().textContent='';
+ for(const s of players)if(s.guide)s.guide.hidden=true;
+ pendingView=true;
+}
+function alignmentPacket(){
+ if(guest())return {ack:confirmed,weak:localReduced};
+ return {rev:revision,edit:calOpen,weak:reduced,...cal};
+}
+function syncAlignment(b){
+ if(!link||!b.cal||!Number.isSafeInteger(guest()?b.cal.rev:b.cal.ack))return;
+ const v=b.cal;
+ let respond=false,resize=false;
+ if(typeof b.view==='string'&&b.view.length<=32&&lastPeerView!==b.view){
+  lastPeerView=b.view;respond=true;
+ }
+ if(guest()){
+  if(!validCal(v)||v.rev<revision||typeof v.edit!=='boolean'||typeof v.weak!=='boolean')return;
+  if(confirmed!==v.rev||!mirrored||v.edit!==calOpen||v.weak!==reduced){
+   const was=calOpen;
+   cal=safeCal(v);revision=confirmed=v.rev;mirrored=true;reduced=v.weak;
+   calOpen=v.edit;respond=resize=true;
+   if(calOpen!==was){
+    if(calOpen&&dialog)closePanel();
+    releaseAll();renderAlignUI();
+   }
+  }
+ }else{
+  const weak=v.weak===true;
+  if(weak!==remoteWeak){
+   remoteWeak=weak;
+   if((weak||localReduced)!==reduced){reduced=weak||localReduced;revision++;respond=resize=true}
+  }
+  if(v.ack===revision&&confirmed!==v.ack){
+   confirmed=v.ack;mirrored=true;respond=true;
+   updateAlignStatus();
+  }
+ }
+ if(resize){fit();updateAlignStatus()}
+ if(respond)publish();
+}
+function requestLayoutUpdate(){
+ if(!bridge())return;
+ if(!guest())revision++;
+ else confirmed=0;
+ if(online())publish();
+}
+function changeMotion(){
+ localReduced=!localReduced;keep('lessMotion',localReduced);
+ if(!guest())reduced=localReduced||remoteWeak;
+ requestLayoutUpdate();fit();
+}
+function panorama(s,w,h,other){
+ const side=s.seat,fac=cal.zoom/1000;
+ const unit=side===1?h*fac:h;
+ const left=(side===1?other:w)/h*unit;
+ const right=(side===1?w:other)/h*unit/fac;
+ const gap=unit*cal.gap/1000;
+ s.worldUnit=unit;s.h=unit;s.vh=h;s.pw=w;s.leftWidth=left;s.rightWidth=right;
+ s.w=left+gap+right;s.primary=left+gap*.5;s.gap=gap;
+ s.vx=side===1?left+gap:0;s.vy=side===1?-unit*cal.dy/1000:0;
+ const cx=s.primary-s.vx,cy=.5*unit-s.vy;
+ const tw=Math.max(2*Math.max(left,right)+gap,2.13*unit);
+ const th=Math.max(1.134*unit,tw/3.14,unit*(2/fac-1+2*Math.abs(cal.dy)/1000+.012));
+ const put=(k,v)=>s.node.style.setProperty(k,v+'px');
+ put('--tw',tw);put('--th',th);put('--markY',unit*.248-s.vy);put('--markBase',unit/42);
+ s.sky.style.left=cx+'px';s.sky.style.top=cy+'px';
+ // Apply the same radial falloff to each side of a single sky.
+ const shade=s.node.querySelector('.shade');
+ shade.style.backgroundSize='100% 100%, '+tw+'px '+th+'px';
+ shade.style.backgroundPosition='left center,'+(cx-tw/2)+'px '+(cy-th/2)+'px';
+ if(calOpen)drawRuler(s);
+}
+function drawRuler(s){
+ const h=s.h,w=s.pw,v=s.vh;
+ let el=s.guide;
+ if(!el){
+  el=s.guide=document.createElement('div');el.className='horizonTest';el.setAttribute('aria-hidden','true');s.node.appendChild(el);
+ }
+ el.hidden=false;
+ const x=s.primary-s.vx,y=.5*h-s.vy;
+ // One circle in world space. Lines carry on through the invisible strip.
+ let marks='';
+ for(let j=-8;j<=8;j++){
+  const pos=x+j*.045*h,step=h*(j%2===0?.019:.009);
+  marks+='M'+pos+' '+(y-step)+'v'+(step*2);
+ }
+ const r=h*.179;
+ el.innerHTML=`<svg width="100%" height="100%" viewBox="0 0 ${w} ${v}" preserveAspectRatio="none">
+  <path d="M0 ${y-r}H${w} M0 ${y+r}H${w}" stroke="#ffeeb5" stroke-width="1.5" stroke-dasharray="9 7"/>
+  <path d="M0 ${y}H${w}" stroke="#153936" stroke-width="5"/><path d="M0 ${y}H${w}" stroke="#6ffff1" stroke-width="2"/>
+  <g fill="none" stroke="#ffd481" stroke-width="3"><circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r*.52}" stroke-dasharray="5 4"/>
+  <path d="${marks}"/></g></svg>`;
+}
+function updateAlignStatus(){
+ if(!calOpen)return;
+ const status=$('calStatus');
+ if(status)status.textContent=guest()?'按中控提示对齐圆环':layout==='pair'?'双屏预览 · 数值单独保存':confirmed===revision?'副驾已同步':'正在同步副驾…';
+ for(const [k] of calFields){
+  const el=$('knob'+k);if(!el)continue;
+  if(+el.value!==cal[k])el.value=cal[k];
+  $('value'+k).textContent=(k==='dy'&&cal[k]>0?'+':'')+(cal[k]/10).toFixed(1)+'%';
+  el.style.setProperty('--slide',100*(cal[k]-Number(el.min))/(Number(el.max)-Number(el.min))+'%');
+ }
+}
+function renderAlignUI(){
+ const box=alignUI();box.hidden=!calOpen;document.body.classList.toggle('aligning',calOpen);
+ if(!calOpen){box.textContent='';for(const s of players)if(s.guide)s.guide.hidden=true;return}
+ const note='<span class="calOver">SUNSET DUEL　/　V4</span><h2>双屏画面校准</h2><small id="calStatus" role="status"></small>';
+ const row=([k,title,min,max,hint])=>`<section class="calRow"><div><label for="knob${k}">${title}</label><output id="value${k}"></output></div>
+ <div class="calStep"><button aria-label="${title}减小" data-nudge="${k}" data-add="-1">−</button>
+ <input id="knob${k}" aria-label="${title}" type="range" min="${min}" max="${max}" value="${cal[k]}" data-axis="${k}">
+ <button aria-label="${title}增大" data-nudge="${k}" data-add="1">＋</button></div><small>${hint}</small></section>`;
+ box.innerHTML=guest()?'<div class="calGlass remoteCal">'+note+'<p>由中控屏调整<br>青线等高，金环成圆</p></div>':
+  '<div class="calGlass" role="dialog" aria-label="双屏画面校准">'+note+calFields.map(row).join('')+
+  '<div class="calKeys"><button data-align="reset">还原</button><button data-align="discard">取消</button><button data-align="save">保存并返回</button></div></div>';
+ updateAlignStatus();
+}
+function beginAlignment(){
+ if(calOpen||!bridge()||inRound()||game.phase==='replay'||locked()){tip('请在两局之间调整画面');return}
+ if(online()&&(!link?.locked||(!guest()&&!peerSeen))){tip('请先连接两块屏幕');return}
+ if(dialog)closePanel();
+ if(guest()){
+  const paired=link,request=stamp(),start=now();
+  const requestAlignment=()=>{
+   if(link!==paired||!paired.locked||calOpen||dialog||inRound())return;
+   if(now()-start>4600){tip('请在中控关闭菜单后重试');return}
+   if(peerSeen&&!peerBusy)peerSend('align',{host:link.echo,resume:link.resume,request});
+   setTimeout(requestAlignment,540);
+  };
+  tip('已请中控打开校准');requestAlignment();return
+ }
+ priorCal=safeCal(cal);calOpen=true;revision++;releaseAll();audio.cancel();
+ renderAlignUI();fit();publish();
+}
+function closeAlignment(save){
+ if(!calOpen||guest())return;
+ clearTimeout(calTimer);calTimer=0;cancelAnimationFrame(calRaf);calRaf=0;
+ if(!save)cal=safeCal(priorCal);
+ const stored=save&&keep(profileName(),cal);
+ priorCal=null;calOpen=false;revision++;renderAlignUI();fit();publish();
+ tip(!save?'已撤销调整':stored?'已保存双屏画面':'本次已生效，浏览器未开放保存');
+}
+function adjustCal(axis,value){
+ if(!calOpen||guest())return;
+ const meta=calFields.find(v=>v[0]===axis);
+ if(meta)cal[axis]=clamp(Math.round(value),meta[2],meta[3]);
+ revision++;updateAlignStatus();
+ if(!calRaf)calRaf=requestAnimationFrame(()=>{calRaf=0;if(calOpen)fit()});
+ if(!calTimer)calTimer=setTimeout(()=>{calTimer=0;if(calOpen)publish()},72);
+}
+alignUI().addEventListener('input',e=>{if(e.target.dataset.axis)adjustCal(e.target.dataset.axis,+e.target.value)});
+alignUI().addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||guest())return;
+ const a=b.dataset.align,k=b.dataset.nudge;
+ if(a==='reset'){cal=safeCal(null);adjustCal();return}
+ if(a){closeAlignment(a==='save');return}
+ if(k)adjustCal(k,cal[k]+(+b.dataset.add));
+});
+function onResize(){
+ const dim=ownView();
+ if(online()&&link&&link.dim!==dim){
+  if(inRound())interrupt('屏幕尺寸已变化，请重新就位');
+  lastPeerView='';link.dim=dim;
+  publish();
+ }
+ fit();
+}
+
 
 let game=newRound(null,0,true),shown=null,frozenOffset=null,fitHeld=[null,null],reasons=['',''];
 let pending=[],nextSeq=0,reportAt=0,showSkew=null,remoteShown=null,planAck=false;
@@ -1231,12 +1642,27 @@ function publish(){
 // A unique grip spans down/up even when the host has advanced to a rematch.
 // Sequence numbers belong to a connection incarnation, not a round. Never
 // discard a queued packet without renegotiating that incarnation.
-let guestGrip='',hostGrip='',carryKey='',peerThrough=-Infinity;
-const INPUT_LIMIT=850,ACK_LIMIT=980;
+let guestGrip='',hostGrip='',carryKey='',peerThrough=-Infinity,releasePreview=null;
+const handHeld=i=>guest()&&i===1?(releasePreview==null&&(game.held[1]||fitHeld[1]!=null)):game.held[i];
+const INPUT_LIMIT=1320,ACK_LIMIT=1640;
+function cacheScore(){
+ if(layout!=='host'||!room)return;
+ const summary={score:game.points.slice(),mode:game.mode,round:game.round+(game.phase==='end'?1:0),swap:game.swap,at:Date.now()};
+ try{sessionStorage.setItem(stored+'round.'+room,JSON.stringify(summary))}catch{}
+}
+function resumeScore(){
+ if(layout!=='host')return;
+ try{
+  const x=JSON.parse(sessionStorage.getItem(stored+'round.'+room));
+  if(!x||Date.now()-x.at>3600000||x.at>Date.now()||!Array.isArray(x.score)||x.score.length!==2||
+     !x.score.every(n=>[0,1].includes(n))||![0,1].includes(x.mode)||!Number.isSafeInteger(x.round)||x.round<=0)return;
+  game.points=x.score;game.round=x.round;game.mode=x.mode;game.swap=!!x.swap;
+ }catch{}
+}
 function clearStream(){
   otherAssets='';
   peerSeen=false;accepted=0;pending=[];nextSeq=0;guestGrip='';hostGrip='';carryKey='';
-  peerThrough=-Infinity;fitHeld=[null,null];
+  peerThrough=-Infinity;fitHeld=[null,null];releasePreview=null;
 }
 function renewStream(){
   clearStream();
@@ -1252,7 +1678,7 @@ function confirmFrame(){
     link.tx('confirm',guestReceipt());
 }
 function resetMeter(){
-  shown=null;remoteShown=null;showSkew=null;frozenOffset=null;planAck=false;
+  shown=null;remoteShown=null;showSkew=null;frozenOffset=null;planAck=false;releasePreview=null;
   startedKey='';fitHeld=[null,null];reasons=['',''];peerThrough=-Infinity;
   audio.cancel();
 }
@@ -1261,6 +1687,7 @@ function roll(mode=game.mode,reset=false,swap=game.swap,rematch=false){
   game=newRound(previous,mode,reset,swap);
   carryKey=rematch?previous.key:'';hostGrip='';
   resetMeter();turn++;
+  if(reset&&layout==='host'&&link)cacheScore();
 }
 function interrupt(text,notify=true){
   const busy=inRound()||!!guestGrip,replay=game.phase==='replay';
@@ -1280,8 +1707,8 @@ function interrupt(text,notify=true){
 function setPaused(s){
   if(s===paused)return;
   paused=s;lastPaint=0;
-  if(s)interrupt('本局暂停，不计分');
-  else publish();
+  if(s&&(inRound()||guestGrip||game.phase==='replay'))interrupt('本局暂停，不计分');
+  else{if(s)releaseAll();publish()}
   audio.mix(s?'paused':'idle');
 }
 function setMode(mode){
@@ -1302,13 +1729,21 @@ function restart(){
 function replay(){
   if(!canReplay(game)||!resultAt(clock())||!readyLink())return;
   if(guest()){peerSend('replay',{key:game.key,host:link.echo,resume:link.resume});return}
-  game.phase='replay';game.replayAt=clock()+(online()?250:30);publish();
+  game.phase='replay';game.replayAt=clock()+(online()?networkLead()+60:30);publish();
 }
 function showResult(t){
-  settle(game,t+(online()?90:0));hostGrip='';carryKey='';publish();
+  if(online()&&Number.isFinite(shown)&&Number.isFinite(remoteShown)&&Math.abs(shown-remoteShown)>45){
+    interrupt('两屏提示相差过大，本局不计分');return;
+  }
+  if(online()&&game.taps.some(number)&&!game.taps.some(v=>v!==null&&v<0)&&(!shown||!remoteShown)){
+    interrupt('提示未同步，本局不计分');return;
+  }
+  const finish=t+networkLead();
+  if(online())game.actionAt=finish;
+  settle(game,finish);hostGrip='';carryKey='';cacheScore();publish();
 }
 function arm(t){
-  game.phase='arm';game.lock=t+ARM+(online()?160:0);
+  game.phase='arm';game.lock=t+ARM+(online()?Math.max(130,networkLead()):0);
   const q=makePlan(game.mode,game.lock);
   game.events=q.events;game.go=q.go;
   if(layout==='solo')game.autoDue=aiPlan(game,grade);
@@ -1343,6 +1778,9 @@ function up(side,t,seen){
     resetMeter();publish();return;
   }
   if(game.taps[side]!=null)return;
+  if(online()&&t>=game.go&&(!Number.isFinite(seen)||seen>t)){
+    interrupt('提示未显示，本局不计分');return;
+  }
   const ms=readTap(t,seen);
   game.held[side]=false;
   if(ms<=TIMEOUT){
@@ -1358,7 +1796,7 @@ function newGuestInput(kind,t){
 }
 function finger(side,isDown,t){
   const tm=clock(t);
-  if(!isHuman(side)||paused)return false;
+  if(!isHuman(side)||paused||calOpen)return false;
   if(!readyLink()){
     if(isDown)tip(!localAssets()?'牛仔正在准备，稍后重新按住':transportUp()&&!peerAssets()?'等待对屏牛仔就位':peerBusy?'对方正在查看菜单':'等待另一块屏幕连接');
     return false;
@@ -1367,7 +1805,7 @@ function finger(side,isDown,t){
     if(game.phase!=='idle'&&!resultAt(tm))return false;
     if(guest()){
       if(guestGrip)return false;
-      guestGrip=stamp();fitHeld[side]=tm;
+      releasePreview=null;guestGrip=stamp();fitHeld[side]=tm;
       newGuestInput('down',tm);
     }else if(!down(side,tm))return false;
     audio.fx('press',side?.57:-.57);
@@ -1376,13 +1814,13 @@ function finger(side,isDown,t){
   if(guest()){
     if(!guestGrip)return false;
     fitHeld[1]=null;
-    newGuestInput('up',tm);guestGrip='';
+    releasePreview=tm;newGuestInput('up',tm);guestGrip='';
   }else up(side,tm,shown);
   if(active())audio.fx('release',side?.5:-.5);
   return true;
 }
 function onPairChange(up,text){
-  clearStream();peerBusy=false;seenHost=-1;lastPulse=-1;
+  clearStream();peerBusy=false;seenHost=-1;lastPulse=-1;resetAlignment();
   if(!up){
     offlineNote=text||'连接中断';interrupt(offlineNote,false);
     if(guest()&&inRound())roll();
@@ -1390,11 +1828,15 @@ function onPairChange(up,text){
   }else {offlineNote='';publish()}
 }
 function cleanPlan(g){
-  return g&&typeof g.key==='string'&&[0,1].includes(g.mode)&&['idle','arm','run','end','replay'].includes(g.phase)&&
+  return g&&typeof g.key==='string'&&g.key.length<120&&typeof g.swap==='boolean'&&
+    Array.isArray(g.history)&&g.history.length<=14&&g.history.every(h=>h&&Number.isSafeInteger(h.round)&&[-1,0,1].includes(h.winner)&&Array.isArray(h.taps)&&h.taps.length===2&&h.taps.every(n=>n==null||Number.isFinite(n)))&&
+    (!g.actionAt||Number.isFinite(g.actionAt))&&Number.isFinite(g.replayAt)&&
+    Number.isSafeInteger(g.round)&&g.round>0&&[0,1].includes(g.mode)&&['idle','arm','run','end','replay'].includes(g.phase)&&
     ['held','points','pressed','releases','taps','early'].every(k=>Array.isArray(g[k])&&g[k].length===2)&&
     Array.isArray(g.history)&&Array.isArray(g.events)&&g.events.length<=6&&g.events.every(e=>e&&Number.isFinite(e.at)&&
     ['bell','kai','qiang','men','fan','ac','chuang','hua'].includes(e.id))&&
-    g.taps.every(x=>x===null||Number.isFinite(x))&&g.points.every(x=>Number.isInteger(x)&&x>=0&&x<=2)&&
+    g.pressed.concat(g.releases,g.taps).every(x=>x===null||Number.isFinite(x))&&g.held.every(x=>typeof x==='boolean')&&
+    g.early.every(x=>typeof x==='string'&&['','men','fan','ac','chuang','hua','kai','qiang','bell'].includes(x))&&g.points.every(x=>Number.isInteger(x)&&x>=0&&x<=2)&&
     [-1,0,1].includes(g.winner)&&[g.go,g.lock,g.finish,g.round].every(Number.isFinite);
 }
 function receiveState(b,no){
@@ -1407,6 +1849,8 @@ function receiveState(b,no){
   if(b.echo!==link.resume){publish();return}
   if(!Number.isSafeInteger(b.ack)||b.ack<0||b.ack>nextSeq){renewStream();publish();return}
   const old=game,g=b.game;game=g;
+  if(Number.isFinite(b.gap)&&Math.abs(b.gap)<250)link.lastGap=b.gap;
+  syncAlignment(b);
   peerSeen=!!b.ready;peerBusy=!!b.busy;otherAssets=typeof b.asset==='string'?b.asset:'';
   if(g.swap!==old.swap)syncAssets();
   pending=pending.filter(p=>p.packet.seq>b.ack);
@@ -1421,10 +1865,10 @@ function receiveState(b,no){
   }
   if(active()&&frozenOffset==null)frozenOffset=link.offset;
   if(peerBusy){releaseAll();guestGrip='';fitHeld[1]=null}
-  if(!pending.length&&!g.held[1]){fitHeld[1]=null;guestGrip=''}
+  if(!pending.length&&!g.held[1]){fitHeld[1]=null;guestGrip='';releasePreview=null}
   if(g.phase==='end'||g.phase==='replay'){
-    frozenOffset=null;
-    if(g.phase!==old.phase){releaseAll();guestGrip='';fitHeld[1]=null}
+    if(frozenOffset==null||(g.phase==='replay'&&old.phase!=='replay'))frozenOffset=link.offset;
+    if(g.phase!==old.phase){releaseAll();guestGrip='';fitHeld[1]=null;releasePreview=null}
   }
   if(!peerSeen){publish();return}
   if(active()&&startedKey!==g.key+':'+g.lock){
@@ -1454,6 +1898,7 @@ function onPairPacket(type,b,no){
     const changed=!!b.busy!==peerBusy||otherAssets!==b.asset;
     otherAssets=typeof b.asset==='string'?b.asset:'';
     peerBusy=!!b.busy;
+    syncAlignment(b);
     if(link.echo!==b.resume){
       // Receive the guest's nonce, echo it, then require a receipt for this game.
       const wasPlaying=inRound();
@@ -1473,6 +1918,13 @@ function onPairPacket(type,b,no){
   if(type==='abort'&&(game.key===b.key||b.grip&&b.grip===hostGrip)){
     interrupt('触摸中断，本局作废');return;
   }
+  if(type==='align'){
+    if(typeof b.request==='string'&&b.request.length<=64&&b.request!==link.lastAdjustment&&!dialog&&!paused&&!calOpen&&!locked()){
+      link.lastAdjustment=b.request;beginAlignment();
+    }
+    return;
+  }
+  if(type==='modeRequest'){if(!locked()&&!dialog&&!paused&&!calOpen&&[0,1].includes(b.mode))setMode(b.mode);return}
   if(type==='replay'&&game.key===b.key){replay();return}
   if(type==='confirm'){acceptReceipt(b);return}
   if(type==='input'&&Number.isSafeInteger(b.seq)){
@@ -1501,17 +1953,17 @@ function onPairPacket(type,b,no){
 }
 
 function tick(t){
-  if(paused)return;
+  if(paused||calOpen)return;
   if(guest()&&link&&link.locked&&peerSeen){
     if(pending.length&&t-pending[0].packet.time>INPUT_LIMIT+ACK_LIMIT){
       interrupt('输入未确认，本局作废');return;
     }
     for(const x of pending){
-      if(now()-x.at>135){x.at=now();link.tx('input',x.packet)}
+      if(now()-x.at>Math.max(180,(link.med||0)*1.27)){x.at=now();link.tx('input',x.packet)}
     }
   }
   if(game.phase==='replay'){
-    if(!guest()&&t-game.replayAt>replayInfo(game,t).length){game.phase='end';publish()}
+    if(t-game.replayAt>replayInfo(game,t).length){game.phase='end';if(!guest())publish()}
     return;
   }
   if(game.phase==='end'){
@@ -1576,16 +2028,23 @@ function tick(t){
 function initLink(){
   if(link){link.stop();link=null}
   clearStream();peerBusy=false;lastPulse=-1;seenHost=-1;
-  if(online())link=new DuelLink(layout,room);
+  if(online()){
+    link=new DuelLink(layout,room);link.dim=ownView();
+  }
 }
 window.duelDisplay=()=>clone(getPerformance());
 window.duelState=()=>clone({game,layout,linked:readyLink(),transport:link?link.transport:'',now:clock(),shown,peerBusy,room,showSkew});
+window.duelPair=()=>clone({version:4,config:modeNames[routing],channel:link?.transport||'',roundtrip:link?.med??null,
+  offset:guest()&&link?frozenOffset??link.offset:0,gap:link?.lastGap??null,peer:link?.remoteView||'',
+  calOpen,cal,revision,confirmed,mirrored,status:connectionLabel(),effectiveMotion:reduced?'reduced':'full',
+  frames:players.map(s=>({width:s.w,height:s.h,visibleW:s.pw,visibleH:s.vh,origin:[s.vx,s.vy],primary:s.primary,bezel:s.gap,
+    shot:[0,1].map(i=>{const l=revolverLine(s,i);return [l.x,l.y,l.tx,l.ty].map(x=>x/s.h)})}))});
 
 // A spark launched from the projected brass muzzle. Both screens use the
 // same world positions, seed and clock, including the part behind the bezel.
 function poseProjection(s,side,clip,f,focus,raw){
   const {w,h}=s,sig=side?-1:1;
-  const split=s.seat>=0,portion=split?(side?w-s.primary:s.primary):w/2;
+  const split=s.seat>=0,portion=split?(side?s.rightWidth:s.leftWidth):w/2;
   const ratio=2*portion/h,narrow=ratio<1.29,wide=clamp((ratio-1.95)/1.44);
   const sidePos=split?(portion/h<1.38?.24:.225+.042*wide):narrow?.245:.218+.049*wide;
   let scale=narrow?Math.min(2*portion*(ratio<.72?.587:.501),h*.611):Math.min(2*portion*.44,h*(.794+wide*.052));
@@ -2268,6 +2727,7 @@ function drawPath(side,t){
     if(dt>53&&dt<455)return ['flinch',(dt-53)/402];
     return wait;
   }
+  if(g.phase==='run'&&guest()&&side===1&&shown&&releasePreview>=shown)return ['draw',initialPull(t-releasePreview)];
   if(g.phase==='run'&&number(g.taps[side]))return ['draw',initialPull(t-g.releases[side])];
   const tail=settling[side];
   let poseTime=300,begin=held;
@@ -2333,7 +2793,7 @@ function windball(c,w,h,t){
   // A tumbleweed crossing the distant end of the street, rolling at ground speed.
   const phase=((t+3100)%15230)/4220;
   if(phase>1)return;
-  const u=phase*(w+100)-50,r=h*.029;
+  const u=phase*(w+h*.1389)-h*.06945,r=h*.029;
   const bounce=Math.pow(Math.abs(Math.sin(u/r*.49)),1.34);
   const g=h*(.709+.018*Math.sin(u/w*4));
   shadow(c,u,g,1.35*r,.23*r,.35);
@@ -2369,7 +2829,7 @@ function sparkles(c,x,y,s,dt,sign){
 
 function drawFigure(s,side,t,focus,path){
   const {ctx:c,w,h}=s,g=game,ratio=w/h;
-  if(s.seat>=0&&s.seat!==side)return;
+  if((joinOnEntry&&side===0)||(s.seat>=0&&s.seat!==side))return;
   const who=whoAt(side),[clip,f,action]=path,frm=selectFrame(who,clip,f);
   if(!frm)return;
   const {box,ground,shoes,center,tip,head}=frm.raw,sz=box[4];
@@ -2444,8 +2904,7 @@ function renderField(s,t,paths){
   }
   const zoom=(1+.044*strength).toFixed(4);
   if(s.zoom!==zoom){s.sky.style.transform='scale('+zoom+')';s.zoom=zoom}
-  c.save();c.translate(-s.vx,0);
-  c.clearRect(0,0,w,h);
+  c.save();c.clearRect(0,0,s.pw,s.vh);c.translate(-s.vx,-s.vy);
   // Use the existing dimmer together with the static radial shade. A second
   // viewport-sized compositing layer would blend 10.6 million pixels again.
   const pulse=reduced||g.phase!=='end'||g.winner<0?0:
@@ -2524,7 +2983,7 @@ function stage(seat){
     ${button('wave0','和左边牛仔打招呼','','greet left')}${button('wave1','和右边牛仔打招呼','','greet right')}
     <div class="bottom">${pad(0,seat)}${pad(1,seat)}</div>
     <div class="foot"></div>
-    <small class="parking">仅限驻车体验</small>`;
+    <small class="parking">仅限驻车体验　·　V4</small>`;
   board.appendChild(node);
   const el=name=>node.querySelector('.'+name);
   const img=el('sky');img.src=sky.src;
@@ -2555,11 +3014,9 @@ function signal(s,t){
   }else if(!readyLink()){
     kind='connect';
     top=introLogo();
-    msg=peerBusy?'对方暂离':(guest()?'正在寻找中控':'等待副驾加入');
-    detail=peerBusy?'关掉菜单后继续':'房间 '+room;
-    if(!peerBusy&&link&&!link.locked&&(!link.available||link.timedOut)){
-      msg='房间 '+room;detail=link.available?'未收到对屏回执，查看配对详情':'未开放窗口通信，请选同屏双人';
-    }
+    msg=peerBusy?'对方暂离':(link?.locked?'正在同步画面':guest()?'正在连接中控':'等待副驾加入');
+    detail=peerBusy?'关闭菜单后继续':'房间 '+room;
+    if(link&&!link.locked&&routing!==1&&link.socket.issue)msg=connectionLabel();
   }else if(g.phase==='idle'&&!g.held.some(Boolean)&&!fitHeld.some(x=>x!=null)){
     kind='hello';top=introLogo(s.seat);
     msg=s.seat<0?(g.mode?'只听「开枪」':'钟响就松手'):(g.mode?(s.seat===0?'听准口令':'只认“开枪”'):(s.seat===0?'按稳枪套':'钟响松手'));
@@ -2611,7 +3068,7 @@ function signal(s,t){
   return kind;
 }
 function padText(side,s,t,other){
-  const g=game,held=g.held[side]||(guest()&&side===1&&fitHeld[1]!=null);
+  const g=game,held=handHeld(side);
   if(!localAssets())return bankStatus==='blocked'?'等待重试':'载入 '+bank.progress()+'%';
   if(online()&&transportUp()&&!peerAssets())return '请稍候';
   if(!readyLink())return peerBusy?'稍等片刻':'等待连接';
@@ -2624,24 +3081,29 @@ function padText(side,s,t,other){
     if(!resultAt(t)||other)return g.finishKind==='early'&&g.taps[side]==null?'守住了':humanTime(g.taps[side]);
     return g.champion?'按住再战':'按住继续';
   }
-  if(!held&&g.taps[side]!=null)return '已松手';
+  if(!held&&(g.taps[side]!=null||(guest()&&side===1&&releasePreview!=null)))return '已松手';
   if(held)return shown!=null?'松手！':(g.phase==='idle'?'已就位':'保持按住');
   if(other)return layout==='solo'?levels[grade]+'陪练':'等待对手';
   return '按住枪套';
 }
 function footer(s,t,kind){
   const g=game,done=resultAt(t);
-  let code='',k=[kind,done,g.mode,layout,g.key].join('_');
+  let code='',k=[kind,done,g.mode,layout,g.key,link?.transport||'',link?.socket?.state||''].join('_');
   if(s.cache.foot===k)return;
   if(kind==='result'&&done){
     if(canReplay(g))code+=button('replay','慢动作回放',icon('repeat')+'回放','soft');
     code+=button('scores','查看战绩',icon('medal')+'战绩','soft');
   }else if(online()&&!readyLink()){
-    code=button('seats','查看房间',icon('link')+'配对详情','soft');
+    code=button('seats','查看房间',icon('link')+(link?.socket?.state==='ready'?'云端已就绪':'配对详情'),'soft');
   }else if(kind==='hello'){
-    if(online())code=`<span class="connected">●  ${link.transport}已连接</span>`;
-    else if(layout==='pair')code=`<span class="connected">${roleTitles[s.seat]} · 按住屏幕枪套</span>`;
-    else code=button(layout==='solo'?'match':'solo','切换人数',icon(layout==='solo'?'group':'solo')+(layout==='solo'?'同屏双人':'单人练习'),'soft');
+    if(bridge()){
+      if(s.seat===0)code=button('adjust','双屏画面校准',icon('pair')+'画面校准','soft');
+      else if(online())code=button('seats','查看连接','<i class="connDot"></i>'+link.transport,'soft');
+      else code='<span class="connected">副驾 · 双屏预览</span>';
+    }else{
+      code=button(layout==='solo'?'match':'solo','切换人数',icon(layout==='solo'?'group':'solo')+(layout==='solo'?'同屏双人':'单人练习'),'soft');
+      if(layout==='match')code+=button('seats','双屏联机',icon('pair')+'双屏联机','soft pairNow');
+    }
   }else if(kind==='slow')code=button('skip','结束回放',icon('next')+'结束回放','soft');
   else if(kind==='result')code='';
   else code=`<span class="bestOf">先赢两局获胜</span>`;
@@ -2653,17 +3115,20 @@ function paintUI(s,t){
   if(s.cache.blocked!==blocked){s.cache.blocked=blocked;for(const {p} of s.pads)p.disabled=!!blocked||p.classList.contains('other')}
   if(s.cache.audio!==soundOn){s.mute.innerHTML=icon(soundOn?'sound':'mute');s.mute.setAttribute('aria-label',soundOn?'静音':'开启音效');s.cache.audio=soundOn}
   if(s.cache.mode!==g.mode){s.modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===g.mode)));s.cache.mode=g.mode}
-  if(s.cache.lock!==locked()){
+  if(s.cache.lock!==locked()||s.cache.hasLink!==readyLink()){
+    s.cache.hasLink=readyLink();
     s.cache.lock=locked();
-    for(const b of s.modes)b.disabled=!!s.cache.lock||guest();
+    for(const b of s.modes)b.disabled=!!s.cache.lock||(guest()&&!readyLink());
   }
   s.pads.forEach(({p,name,title,marks},i)=>{
-    const held=g.held[i]||(guest()&&i===1&&fitHeld[1]!=null),other=p.classList.contains('other');
-    const tags=[!localAssets()?bank.progress():'ok',seatName(i),g.winner===i,g.points[i],held,kind,layout,resultAt(t),g.taps[i],g.phase].join('-');
+    const held=handHeld(i),other=p.classList.contains('other');
+    const hide=g.phase==='end'&&g.winner===i&&actionClock(g,t)<HIT_TIME;
+    const count=g.points[i]-(hide?1:0),won=g.winner===i&&!hide;
+    const tags=[!localAssets()?bank.progress():'ok',seatName(i),won,count,held,kind,layout,resultAt(t),g.taps[i],g.phase].join('-');
     if(tags!==s.cache['p'+i]){
-      p.classList.toggle('held',!!held);p.classList.toggle('winner',g.winner===i);
+      p.classList.toggle('held',!!held);p.classList.toggle('winner',won);
       p.classList.toggle('hot',!!held&&kind==='fire');
-      marks.forEach((m,j)=>m.classList.toggle('lit',g.points[i]>j));
+      marks.forEach((m,j)=>m.classList.toggle('lit',count>j));
       let nm=seatName(i);
       if((kind==='result'||kind==='slow')&&resultAt(t)&&!other)nm+='  '+(g.finishKind==='early'&&g.taps[i]==null?'守住了':humanTime(g.taps[i]));
       name.textContent=nm;
@@ -2685,23 +3150,8 @@ const grid=rows=>'<dl class="stats">'+rows.map(([name,val])=>'<div><dt>'+name+'<
 const formButton=(id,name,ic,cls='')=>button(id,name,(ic?icon(ic):'')+name,'form '+cls);
 function panelBody(id){
   switch(id){
-  case 'seats':return ['选择玩法',`
-    <div class="options">
-      ${item('solo','solo','单人练习','和电脑比反应',null,layout==='solo')}
-      ${item('match','group','同屏双人','两人共用一块屏幕',null,layout==='match')}
-    </div>
-    ${cap('中控与副驾','两块独立屏幕')}
-    <div class="options">
-      ${item('host','pair','中控建房','生成四位房间号',null,layout==='host')}
-      ${item('join','link','副驾加入','输入中控房间号',null,layout==='guest')}
-    </div>
-    ${online()?`<div class="roomInfo"><div><small>${guest()?'副驾':'中控'} · 房间号</small><b>${room}</b></div><div><strong id="roomState"></strong><small>关闭菜单后开始</small></div></div>`:''}
-    <div class="options">
-      ${item('pair','pair','双屏预览','同一窗口看两块屏幕',null,layout==='pair')}
-      ${item('check','wave','车机检测','触控、帧率和双屏通信')}
-    </div>
-    <p class="note">两屏都打开本页并保持前台。中控建房，副驾选择同号房间加入。如果两屏互相看不到，请用同屏双人。</p>`];
-  case 'join':return ['副驾加入',`<div class="lookFor"><div id="foundRooms"></div><p id="nearHint" class="note center" role="status">正在查找中控，也可输入四位房间号</p></div><div id="roomDigits" aria-live="polite"></div><div class="dial">
+  case 'seats':return seatPicker();
+  case 'join':return ['副驾加入',`<div class="lookFor"><div id="foundRooms"></div><p id="nearHint" class="note center" role="status">正在查找中控，也可输入六位房间号</p></div><div id="roomDigits" aria-live="polite"></div><div class="dial">
     ${'123456789'.split('').map(n=>button('num'+n,n,n)).join('')}
     ${button('del','删除','删除','edit')+button('num0','0','0')+button('enter','加入房间','加入','edit primary')}</div>`];
   case 'guide':return ['怎么玩',`<div class="guide"><div class="how">
@@ -2712,16 +3162,15 @@ function panelBody(id){
     ${formButton('close','知道了','check','primary wide')}`];
   case 'settings':return ['对决设置',`
     <div class="options">
-      ${toggle('mute','sound','游戏声音',soundOn)}
-      ${toggle('music','voice','小镇配乐',musicOn)}
-      ${toggle('reduce','wave','减弱动效',reduced)}
+      ${settingsAudio()}
+      ${toggle('reduce','wave','减弱动效',localReduced)}
       ${item('fullscreen','full',isFull()?'退出全屏':'进入全屏')}
     </div>
     ${cap('画面清晰度',fidelity===0?'跟随性能，局间调整':'固定渲染档位')}
     <div class="level tier">${fidelityNames.map((v,i)=>button('tier'+i,v,v,'form'+(fidelity===i?' primary':''))).join('')}</div>
     <div class="options dataChoice">${toggle('lite','wave','节省流量',bank.lite,bank.lite?'仅使用已载入的动作，关闭后继续下载高清帧':'开启后暂停下载高清动作')}</div>
-    ${cap('练习对手',layout==='solo'?'本局生效':'单人练习时生效')}
-    <div class="level">${levels.map((v,i)=>button('grade'+i,v,v,'form'+(i===grade?' primary':''))).join('')}</div>
+    ${bridge()?cap('双屏画面',guest()?'中控负责校准':'调整拼接效果'):cap('练习对手',layout==='solo'?'本局生效':'单人练习时生效')}
+    ${bridge()?formButton('adjust','双屏画面校准','pair','wide'):'<div class="level">'+levels.map((v,i)=>button('grade'+i,v,v,'form'+(i===grade?' primary':''))).join('')+'</div>'}
     <div class="options secondary">
       ${guest()?'':item('swap','swap','交换角色','换位并重新计分')}
       ${item('scores','medal','本场战绩')}
@@ -2790,20 +3239,22 @@ function showPanel(id,replace=false){
   updatePanel();
 }
 function drawDigits(){
-  $('roomDigits').innerHTML=[0,1,2,3].map(i=>'<span>'+(typingCode[i]||'·')+'</span>').join('');
-  popup.querySelector('[data-cmd="enter"]').disabled=typingCode.length!==4;
+  $('roomDigits').innerHTML=[0,1,2,3,4,5].map(i=>'<span>'+(typingCode[i]||'·')+'</span>').join('');
+  popup.querySelector('[data-cmd="enter"]').disabled=typingCode.length!==6;
 }
 function updatePanel(){
   if(now()-statsUpdate<315&&statsUpdate)return;
   statsUpdate=now();
-  if(dialog==='seats'&&online()&&$('roomState'))$('roomState').textContent=link&&link.locked?link.transport+'已连接':link&&!link.available?'通信不可用':link&&link.timedOut?'未收到回执':offlineNote||'等待配对';
+  if(dialog==='seats'&&online()&&$('roomState')){
+    $('roomState').textContent=connectionLabel();$('peerStatus').textContent=pairingDescription();
+  }
   if(dialog==='check'){
     const rows=measurements(),brief=[4,6,7,3,8,5,9,10,11];
     if(cadence.action)brief.splice(2,1,rows.findIndex(r=>r[0]==='拔枪与命中'));
     if(online()&&link)brief.push(14,16,18);
     $('readings').innerHTML=grid(brief.map(i=>rows[i]));
     $('moreReadings').innerHTML=grid(rows.filter((row,i)=>!brief.includes(i)));
-    $('checkNote').textContent=(cadence.round?(cadence.action?'整局从准备统计到结算，动作单独统计判定后的 1.8 秒。':'帧率取上局从准备到结算的画面刷新。'):'先完成一局，可回看对局帧率。')+(online()?(link&&link.locked?'往返与信号时间差均为浏览器估计。':'两屏都要保持前台。网页彼此隔离时请改用同屏双人。'):'同屏对决需要同时识别两指。');
+    $('checkNote').textContent=(cadence.round?(cadence.action?'整局从准备统计到结算，动作单独统计判定后的 1.8 秒。':'帧率取上局从准备到结算的画面刷新。'):'先完成一局，可回看对局帧率。')+(online()?(link&&link.locked?'往返与信号时间差均为浏览器估计。':'保持两屏同时在前台。可在连接方式中选择云端联机。'):'同屏对决需要同时识别两指。');
   }
 }
 function measurements(){
@@ -2824,8 +3275,9 @@ function measurements(){
   if(report.action)out.push(['拔枪与命中',report.action.fps+' fps'],['动作帧间隔 P95',report.action.p95+' ms'],['动作超过 50 毫秒',report.action.stalls+' 帧']);
   out.push(['角色原画',MEDIA.people.boy.frames.idle00.box[4]+' px'],['缓存图像',report.cache+' 张'],['解码像素估算',report.decodedMiB+' MiB']);
   const x=bank.state();
-  out.push(['画质设置',report.quality+' · '+(report.backing?Math.round(100*report.backing[0]/report.max[0]):100)+'%'],['当前窗口上限',report.max.join(' × ')],['自动调整',report.steps+' 次'],
+  out.push(['画质设置',report.quality+' · '+(report.backing?Math.round(100*report.backing[0]/report.max[0]):100)+'%'],['当前窗口上限',report.max.join(' × ')],['自动调整',report.steps+' 次'],['屏幕识别',displayAdvice()],['版本','落日对决 V4'],
     ['开局就绪',x.ready?x.at+' ms':'准备中'],['高清动作',x.lite?'省流量模式':x.failed?'部分未载入':x.percent+'%'],['轻量姿势绘制',report.compact+' 次']);
+  if(bridge())out.push(['中缝 / 高低 / 缩放',[cal.gap,cal.dy,cal.zoom].map(k=>(k/10).toFixed(1)+'%').join(' / ')],['画面校准',online()?(alignmentReady()?'已同步':'待确认'):'预览']);
   return out;
 }
 function initTouchArea(){
@@ -2891,18 +3343,22 @@ async function copyReport(){
 
 function command(cmd){
   if(['guide','settings','seats','join','scores','check','swap','reset'].includes(cmd)){showPanel(cmd);return}
-  if(cmd.startsWith('num')){if(typingCode.length<4)typingCode+=cmd.slice(-1);drawDigits();return}
+  if(/^route[012]$/.test(cmd)){changeRoute(Number(cmd.slice(-1)));return}
+  if(cmd.startsWith('num')){if(typingCode.length<6)typingCode+=cmd.slice(-1);drawDigits();return}
   if(cmd.startsWith('tier')){selectQuality(Number(cmd.slice(-1)));showPanel('settings',true);return}
   if(cmd.startsWith('grade')){grade=Number(cmd.slice(-1));keep('level',grade);showPanel('settings',true);return}
   switch(cmd){
   case 'lite':bank.toggle();showPanel('settings',true);tip(bank.lite?'已暂停后续高清下载':'继续载入高清动作');break;
   case 'del':typingCode=typingCode.slice(0,-1);drawDigits();break;
-  case 'enter':if(typingCode.length===4)useLayout('guest',typingCode);break;
+  case 'enter':if(typingCode.startsWith('0')){tip('请核对房间号，首位不能是 0');return}if(typingCode.length===6)useLayout('guest',typingCode);break;
   case 'close':closePanel();break;
   case 'back':{const p=panelPrev||'settings';panelPrev='';showPanel(p,true);break}
+  case 'adjust':beginAlignment();break;
+  case 'retryRoom':retryRoom();break;
+  case 'newRoom':useLayout('host');break;
   case 'host':if(layout==='host')closePanel();else useLayout('host');break;
   case 'solo':case 'pair':case 'match':if(layout===cmd)closePanel();else useLayout(cmd);break;
-  case 'mode0':case 'mode1':setMode(+cmd.slice(-1));break;
+  case 'mode0':case 'mode1':if(guest()){if(readyLink())peerSend('modeRequest',{host:link.echo,resume:link.resume,mode:+cmd.slice(-1)})}else setMode(+cmd.slice(-1));break;
   case 'playback':closePanel();replay();break;
   case 'replay':replay();break;
   case 'skip':if(!guest()){game.phase='end';publish()}else tip('由中控结束回放');break;
@@ -2910,7 +3366,7 @@ function command(cmd){
     soundOn=!soundOn;keep('sound',soundOn);audio.set();
     if(dialog)showPanel('settings',true);else {if(soundOn)audio.fx('click');tip(soundOn?'声音已开启':'已静音',850)}break;
   case 'music':musicOn=!musicOn;keep('music',musicOn);if(musicOn){soundOn=true;keep('sound',true)}audio.set();showPanel('settings',true);break;
-  case 'reduce':reduced=!reduced;keep('lessMotion',reduced);fit();showPanel('settings',true);break;
+  case 'reduce':changeMotion();showPanel('settings',true);break;
   case 'fullscreen':if(locked())tip('回合结束后可切换全屏');else fullscreen();break;
   case 'doswap':closePanel();swapSides();break;
   case 'doreset':closePanel();restart();break;
@@ -2930,13 +3386,14 @@ window.addEventListener('keydown',e=>{
 let endSearch=null;
 function stopSearch(){if(endSearch)endSearch();endSearch=null}
 function findHosts(){
+  if(routing===2){$('nearHint').textContent='云端联机 · 输入中控屏上的六位房间号';return}
   const token=stamp(),birth=now(),offers=new Map(),container=$('foundRooms'),hint=$('nearHint');
   let sig='';
   function refresh(){
     if(dialog!=='join'||!container.isConnected)return;
     const t=now();
     for(const [room,when] of offers)if(t-when>3200)offers.delete(room);
-    const found=[...offers.keys()].sort().slice(0,3),line=found.length?'或手动输入中控房间号':!finder.available?'未开放窗口通信，请用同屏双人':t-birth>7400?'未找到中控，请检查房间号和两屏网址':'正在查找中控，也可输入四位房间号';
+    const found=[...offers.keys()].sort().slice(0,3),line=found.length?'或手动输入中控房间号':!finder.available||t-birth>3000?(routing===0?'未发现本机中控，输入房号试用云端联机':'可输入六位房间号，或切换为自动选择'):'正在查找中控，也可输入六位房间号';
     const key=found.join()+'-'+line;
     if(key===sig)return;sig=key;
     container.textContent='';hint.textContent=line;
@@ -2949,13 +3406,74 @@ function findHosts(){
   }
   const finder=new LocalPipe(discoveryKey,msg=>{
     if(dialog!=='join'||!msg||msg.type!=='offer'||msg.to!==token||link&&msg.from===link.id||
-      typeof msg.code!=='string'||!/^\d{4}$/.test(msg.code))return;
+      typeof msg.code!=='string'||!/^[1-9]\d{5}$/.test(msg.code))return;
     offers.set(msg.code,now());refresh()
   });
   const ask=()=>{if(!document.hidden)finder.send({type:'discover',id:token});refresh()};
   const handle=setInterval(ask,925);
   endSearch=()=>{clearInterval(handle);finder.stop()};ask();
 }
+
+function displayAdvice(){
+ const r=innerWidth/innerHeight;
+ if(online())return guest()?'副驾屏　·　右半幅':'中控屏　·　左半幅';
+ if(layout==='pair')return '预览模式　·　单窗口';
+ if(r>=2.3)return '超宽屏　·　推荐同屏双人';
+ if(r<1.08)return '竖屏　·　推荐单人练习';
+ return '横屏　·　可选双屏联机';
+}
+function seatPicker(){
+ const joined=online()&&link?.locked;
+ const modeButton=(v,i)=>button('route'+i,v,v,'form route'+(routing===i?' primary':''));
+ const extra=bridge()?item('adjust','pair','双屏画面校准',guest()?'在中控上调整':'对齐地平线和弹道'):'';
+ const onlineCard=online()?`<div class="roomInfo"><div><small>${guest()?'副驾':'中控'} · 房间号</small><b>${room}</b></div>
+ <div><strong id="roomState" role="status"></strong><small id="peerStatus">保持两屏在前台</small></div></div>`:'';
+ const init=online()&&!guest()?'newRoom':'host';
+ const choice=online()&&!guest()?'重新建房':'中控建房';
+ return ['选择玩法',`
+ <div class="screenRead">${icon('wave')}<strong>${displayAdvice()}</strong><small>V4</small></div>
+ <div class="options">
+ ${item('solo','solo','单人练习','和电脑比反应',null,layout==='solo')}
+ ${item('match','group','同屏双人','共用一块屏幕',null,layout==='match')}
+ </div>
+ ${cap('中控与副驾','两块屏幕共用一个小镇')}
+ ${onlineCard}
+ <div class="options">
+ ${item(init,'pair',choice,init==='newRoom'?'更换房号和比分':'生成六位房间号')}
+ ${item('join','link',guest()?'更换房间':'副驾加入','输入中控房间号')}
+ ${extra}
+ ${item('check','wave','车机检测','帧率、触控与通信')}
+ ${!bridge()?item('pair','full','双屏预览','单窗口模拟拼接'):''}
+ </div>
+ ${cap('连接方式',joined?'切换会重新配对':'优先本机，隔离时转到云端')}
+ <div class="level routeChoice">${modeNames.map(modeButton).join('')}</div>
+ ${online()&&!joined?formButton('retryRoom','重新检测','repeat','wide'):''}
+ <p class="note">${routing===1?'仅对可共享消息或存储的两个窗口有效。':routing===2?'两屏都需要联网。请在副驾屏输入中控房间号。':'两屏各自打开本页。中控建房，副驾点选同号房间或输入六位房间号。'} ${online()?'由中控播放声音。':''}</p>`];
+}
+function changeRoute(index){
+ if(![0,1,2].includes(index)||index===routing)return;
+ routing=index;keep('route4',routing);
+ if(online()){
+   closePanel();releaseAll();interrupt('重新选择连接');
+   resetAlignment();initLink();fit();
+   tip('已切换至'+modeNames[index]);
+ }else if(dialog)showPanel(dialog,true);
+}
+function settingsAudio(){
+ if(guest())return item('adjust','pair','画面校准','由中控调整')+item('seats','link','连接详情','声音由中控播放');
+ return toggle('mute','sound','游戏声音',soundOn)+toggle('music','voice','小镇配乐',musicOn);
+}
+function pairingDescription(){
+ if(!link)return '';
+ if(link.locked){
+  if(peerBusy)return '请关闭对屏菜单';
+  if(!alignmentReady())return '正在同步画面';
+  return link.med==null?'已配对':'往返 '+Math.round(link.med)+' ms';
+ }
+ if(link.socket.issue==='full'||link.socket.issue==='missing')return '点此核对房号';
+ return guest()?'请让中控保持前台':'请在副驾屏输入房号';
+}
+
 
 const sources=new Map(),activeTouches=new Set();
 let pendingView=false,peak=0,batchAt=0,lastStage='',lastWarm=0,lastPaint=0;
@@ -3052,7 +3570,7 @@ function fit(){
   board.classList.toggle('solo',layout==='solo');
   board.classList.toggle('touch',!!onDash());
   board.classList.toggle('joined',bridge());
-  const seam=paired?Math.max(6,Math.round((stacked?innerHeight:innerWidth)*.00775)):0;
+  const seam=paired?(stacked?8:Math.max(2,Math.round(innerHeight*cal.gap/1000))):0;
   board.style.setProperty('--seam',seam+'px');
   for(const s of players){
     const {width:w,height:h}=s.node.getBoundingClientRect(),r=w/h;
@@ -3076,8 +3594,7 @@ function fit(){
     // an expensive resampling filter to both full sprites at every paint.
     s.ctx.imageSmoothingEnabled=true;s.ctx.imageSmoothingQuality='low';
     const neighbour=online()&&link&&link.remoteAspect?link.remoteAspect*h:w;
-    s.pw=w;s.h=h;s.primary=s.seat===1?neighbour:w;
-    s.w=bridge()?w+neighbour:w;s.vx=s.seat===1?s.primary:0;
+    s.pw=w;s.vh=h;s.h=h;s.w=w;s.vx=0;s.vy=0;s.primary=w;s.gap=0;s.leftWidth=w*.5;s.rightWidth=w*.5;
     s.node.classList.toggle('tight',tight);s.node.classList.toggle('tall',tall);s.node.classList.toggle('square',r>=.72&&r<1.29);
     const set=(k,v)=>s.node.style.setProperty('--'+k,v);
     set('side',(r<1.29?24.5:21.8+4.9*clamp((r-1.95)/1.44))+'%');
@@ -3086,11 +3603,11 @@ function fit(){
     set('tw',Math.max(w,h*(tall?1.67:2.13))+'px');
     set('th',Math.max(h,w/3.14)+'px');
     if(bridge()){
-      set('tw',Math.max(2*Math.max(w,neighbour),h*2.13)+'px');
-      set('th',Math.max(h*1.133,Math.max(w,neighbour)*2/3.14)+'px');
+      panorama(s,w,h,neighbour);
+      const narrowest=Math.min(s.leftWidth,s.rightWidth)/s.h;
       set('side',(r<1.38?48:Math.min(53.4,45+8.4*clamp((w*2/h-1.95)/1.44)))+'%');
       set('padw',Math.min(w*.69,m*29)+'px');
-      set('titleScale',String(r<1.38?.81:clamp(r/1.52,.934,1.28)));
+      set('titleScale',String(narrowest<1.38?.81:clamp(narrowest/1.52,.934,1.28)));
     }
     s.cache={};
   }
@@ -3100,19 +3617,19 @@ function fit(){
 function useLayout(id,code='',update=true){
   if(!Object.prototype.hasOwnProperty.call(label,id))id='match';
   if(id==='guest'||id==='host'){
-    if(!/^\d{4}$/.test(code)){if(id==='guest'){showPanel('join');return}code=String(rnd(1000,9999))}
+    if(!/^[1-9]\d{5}$/.test(code)){if(id==='guest'){showPanel('join');return}code=randomPin()}
   }else code='';
   if(dialog){joinOnEntry=false;closePanel()}
   releaseAll();
   if(link){link.stop();link=null}
-  layout=id;room=code;offlineNote='';
-  otherAssets='';roll(game.mode,true);initLink();buildScene();syncAssets();
+  layout=id;room=code;offlineNote='';resetAlignment();audio.apply();
+  otherAssets='';roll(game.mode,true);resumeScore();initLink();buildScene();syncAssets();
   const hash=layout+(room?'-'+room:'');
   if(update)try{history.replaceState(null,'','#'+hash)}catch(e){}
   if(preview)parent.postMessage({type:'sunset-view',layout},'*');
 }
 function route(){
-  const match=/^#(solo|match|pair|guest|host)(?:-(\d{4}))?$/.exec(location.hash);
+  const match=/^#(solo|match|pair|guest|host)(?:-([1-9]\d{5}))?$/.exec(location.hash);
   if(match&&match[1]==='guest'&&!match[2]){
     if(!players.length){
       joinOnEntry=true;buildScene();
@@ -3128,7 +3645,7 @@ function releaseAll(){
 }
 function press(key,side,t){
   salute=[-1e4,-1e4];
-  if(dialog||document.hidden||sources.has(key)||Array.from(sources.values()).includes(side))return;
+  if(dialog||calOpen||document.hidden||sources.has(key)||Array.from(sources.values()).includes(side))return;
   audio.unlock();
   if(finger(side,true,t))sources.set(key,side);
 }
@@ -3182,6 +3699,7 @@ if(window.PointerEvent){
 }
 window.addEventListener('contextmenu',e=>{if(e.target.closest('#board'))e.preventDefault()});
 window.addEventListener('keydown',e=>{
+  if(calOpen){if(e.key==='Escape')closeAlignment(false);return}
   if(e.key==='Escape'&&dialog){closePanel();return}
   if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey||dialog)return;
   if(['KeyA','KeyL','Space'].includes(e.code)){
@@ -3195,17 +3713,18 @@ document.addEventListener('visibilitychange',()=>{
   setPaused(!!dialog||document.hidden);lastPaint=0;
 });
 window.addEventListener('pagehide',()=>{if(link)link.stop();audio.cancel();releaseAll()});
-window.addEventListener('pageshow',e=>{if(e.persisted){roll();initLink();fit()}});
+window.addEventListener('pageshow',e=>{if(e.persisted){roll();resetAlignment();initLink();fit()}});
 window.addEventListener('hashchange',route);
-window.addEventListener('resize',fit);
-if(window.visualViewport)window.visualViewport.addEventListener('resize',fit);
+window.addEventListener('resize',onResize);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',onResize);
 document.addEventListener('click',e=>{
+  if(calOpen)return;
   const b=e.target.closest('button[data-cmd]');
   if(e.target===$('veil')){closePanel();return}
   if(!b||b.disabled)return;
   if(b.dataset.cmd==='wave0'||b.dataset.cmd==='wave1'){
     const i=+b.dataset.cmd.slice(-1);
-    if(!readyLink()||locked()||game.phase!=='idle'||now()-salute[i]<1350)return;
+    if(!readyLink()||calOpen||locked()||game.phase!=='idle'||now()-salute[i]<1350)return;
     audio.unlock();audio.fx('click',i?.56:-.56);salute[i]=now();return;
   }
   audio.unlock();if(b.dataset.cmd!=='mute')audio.fx('click');command(b.dataset.cmd,b);
@@ -3230,11 +3749,11 @@ function frame(){
   updateTier(t);
   const phase=game.phase;
   if(board.dataset.phase!==phase)board.dataset.phase=phase;
-  const stage=paused?'paused':phase;
+  const stage=paused||calOpen?'paused':phase;
   audio.mix(stage);
   if(dialog)updatePanel();
   if(t-lastWarm>100||lastStage!==stage){preheat(stage,tm-(stage==='end'?game.finish:game.lock));lastWarm=t;lastStage=stage}
-  if(paused&&t-batchAt<220)return;
+  if(paused&&!calOpen&&t-batchAt<220)return;
   batchAt=t;
   const paths=[drawPath(0,tm),drawPath(1,tm)];
   motionEvents(tm,paths);
