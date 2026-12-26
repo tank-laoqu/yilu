@@ -762,7 +762,7 @@ body[data-theme=c] #panel #colors{display:grid;grid-template-columns:repeat(2,1f
 }
 #luluEntry::before{
   content:"";position:absolute;z-index:-1;inset:0 0 0 32%;
-  background:url("./media/spring-card.jpg") 50% 51%/cover no-repeat;
+  background:url("./media/spring-card.jpg?v=17-6f0320c4") 50% 51%/cover no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);
   mask-image:linear-gradient(90deg,transparent,#000 18%);
 }
@@ -10228,9 +10228,9 @@ W.Secrets={packet,valid,play,act,draw};
       ++epoch;v.pause();file=next;failed=false;blocked=false;position=clamped(t);
       notify('');clock(position);
       const path='./media/spring-'+file;
-      v.poster=path+'.jpg';
-      el('Haze').style.setProperty('--night','url("'+path+'.jpg")');
-      v.muted=!audible||background;v.preload='auto';v.src=path+'.mp4';v.load();
+      v.poster=path+'.jpg?v=17-6f0320c4';
+      el('Haze').style.setProperty('--night','url("'+path+'.jpg?v=17-6f0320c4")');
+      v.muted=!audible||background;v.preload='auto';v.src=path+'.mp4?v=17-6f0320c4';v.load();
       if(isHalf(mode))duet.attach(mode,background);
       buttons();wake();attempt();
     }
