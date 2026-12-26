@@ -10230,7 +10230,7 @@ W.Secrets={packet,valid,play,act,draw};
       const path='./media/spring-'+file;
       v.poster=path+'.jpg?v=17-6f0320c4';
       el('Haze').style.setProperty('--night','url("'+path+'.jpg?v=17-6f0320c4")');
-      v.muted=!audible||background;v.preload='auto';v.src=path+'.mp4?v=17-6f0320c4';v.load();
+      v.muted=!audible||background;v.preload='auto';v.src=path+'.mp4'+(file==='w'?'?v=17w-da81581ee4':'?v=17-6f0320c4');v.load();
       if(isHalf(mode))duet.attach(mode,background);
       buttons();wake();attempt();
     }
