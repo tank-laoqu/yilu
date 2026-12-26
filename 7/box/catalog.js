@@ -84,6 +84,6 @@ window.BOX_CATALOG = [
     "entry": "index.html",
     "cover": "games/supercharger-tycoon/cover.webp",
     "coverWide": "games/supercharger-tycoon/cover-wide.webp",
-    "coverRev": "1fe7e233ffd9d345"
+    "coverRev": "878472fd78d01978"
   }
 ];
