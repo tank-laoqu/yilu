@@ -1,0 +1,14 @@
+{
+  "id": "carrot-guard",
+  "title": "保卫小萝卜",
+  "subtitle": "建塔清障，挑战三大首领",
+  "category": "策略塔防",
+  "players": "1–2 人",
+  "tags": [
+    "亲子同屏",
+    "10 关",
+    "无尽挑战"
+  ],
+  "accentColor": "#FFBE52",
+  "entry": "index.html"
+}

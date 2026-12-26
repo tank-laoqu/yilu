@@ -85,5 +85,22 @@ window.BOX_CATALOG = [
     "cover": "games/supercharger-tycoon/cover.webp",
     "coverWide": "games/supercharger-tycoon/cover-wide.webp",
     "coverRev": "878472fd78d01978"
+  },
+  {
+    "id": "carrot-guard",
+    "title": "保卫小萝卜",
+    "subtitle": "建塔清障，挑战三大首领",
+    "category": "策略塔防",
+    "players": "1–2 人",
+    "tags": [
+      "亲子同屏",
+      "10 关",
+      "无尽挑战"
+    ],
+    "accentColor": "#FFBE52",
+    "entry": "index.html",
+    "cover": "games/carrot-guard/cover.webp",
+    "coverWide": "games/carrot-guard/cover-wide.webp",
+    "coverRev": "8c08d990e21fe931"
   }
 ];
