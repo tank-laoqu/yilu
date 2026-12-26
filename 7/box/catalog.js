@@ -53,8 +53,8 @@ window.BOX_CATALOG = [
   },
   {
     "id": "merge-flagship",
-    "title": "合成大旗舰",
-    "subtitle": "从螺丝钉合成旗舰 MPV",
+    "title": "合成大 MEGA",
+    "subtitle": "从一枚螺丝钉合成旗舰 MEGA",
     "category": "物理合成",
     "players": "1–2 人",
     "tags": [
@@ -63,11 +63,11 @@ window.BOX_CATALOG = [
       "双主题",
       "触控"
     ],
-    "accentColor": "#55E9FA",
+    "accentColor": "#FFDC76",
     "entry": "index.html",
     "cover": "games/merge-flagship/cover.webp",
     "coverWide": "games/merge-flagship/cover-wide.webp",
-    "coverRev": "533b617a0732e554"
+    "coverRev": "dfbd10f32745e3df"
   },
   {
     "id": "supercharger-tycoon",

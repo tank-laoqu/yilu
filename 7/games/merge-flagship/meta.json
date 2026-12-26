@@ -1,7 +1,7 @@
 {
   "id": "merge-flagship",
-  "title": "合成大旗舰",
-  "subtitle": "从螺丝钉合成旗舰 MPV",
+  "title": "合成大 MEGA",
+  "subtitle": "从一枚螺丝钉合成旗舰 MEGA",
   "category": "物理合成",
   "players": "1–2 人",
   "tags": [
@@ -10,6 +10,6 @@
     "双主题",
     "触控"
   ],
-  "accentColor": "#55E9FA",
+  "accentColor": "#FFDC76",
   "entry": "index.html"
 }

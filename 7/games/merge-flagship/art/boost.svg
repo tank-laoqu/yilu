@@ -1,13 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-linejoin="round" stroke-linecap="round">
-<defs>
- <linearGradient id="b" x1=".45" y1="0" x2=".55" y2="1"><stop stop-color="#ffffdb"/><stop offset=".32" stop-color="#fff087"/><stop offset=".62" stop-color="#ffb923"/><stop offset="1" stop-color="#f78016"/></linearGradient>
-</defs>
-<path d="M16 44V20M85 43V26M25 84V77M76 89V80" stroke="#f5ad38" opacity=".77" stroke-width="2.5"/>
-<path d="M28 4L30 12L37 14L30 16L28 24L26 16L18 14L26 12Z M85 48L87 56L95 58L87 60L85 68L83 60L75 58L83 56Z M10 57L11 62L16 63L11 65L10 70L8 65L3 63L8 62Z" fill="#fff6af"/>
-<g stroke="#6f350f" stroke-width="3">
- <path d="M19 51V33L50 11L81 33V51L50 34Z M19 81V63L50 42L81 63V81L50 65Z" fill="#b64e10"/>
- <path d="M19 47V31L50 9L81 31V47L50 29Z M19 77V61L50 39L81 61V77L50 60Z" fill="url(#b)" stroke="#ffe595" stroke-width="2"/>
-</g>
-<path d="M21 32L50 11L79 32 M21 62L50 41L79 62" stroke="#fffcca" stroke-width="3"/>
-<path d="M40 77L50 71L60 77L50 90Z" fill="url(#b)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 96" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="sun" x2=".2" y2="1"><stop stop-color="#fff8c1"/><stop offset=".32" stop-color="#ffda54"/><stop offset="1" stop-color="#ffad46"/></linearGradient>
+    <g id="arrow">
+      <path d="M13 63L22 29L9 30Q3 29 6 24L31 3Q34 0 36 5L49 29Q52 36 46 36L37 34L31 67Q30 70 27 70L16 69Q11 69 13 63Z" fill="url(#sun)" stroke="#191949" stroke-width="6.3"/>
+      <path d="M13 63L22 29L9 30Q3 29 6 24L31 3Q34 0 36 5L49 29Q52 36 46 36L37 34L31 67Q30 70 27 70L16 69Q11 69 13 63Z" fill="url(#sun)" stroke="#ff9860" stroke-width="2"/>
+      <path d="M7 26L33 4L43 24M16 63L23 34" fill="none" stroke="#fff5c4" stroke-width="3"/>
+    </g>
+  </defs>
+  <g fill="#ffcf56" stroke="#ffdf74" stroke-width="1.5">
+    <path d="M20 45L7 41Q2 41 4 46L19 48ZM23 36L15 29Q15 24 20 27L25 34ZM119 48L127 46Q131 45 130 49L120 50ZM117 57L125 60Q127 64 123 63L116 59Z"/>
+  </g>
+  <use href="#arrow" transform="translate(33 19) rotate(7 20 40) scale(.78)"/>
+  <use href="#arrow" transform="translate(70 9) rotate(7 22 39) scale(.98)"/>
 </svg>
