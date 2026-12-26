@@ -1,0 +1,14 @@
+{
+  "id": "supercharger-tycoon",
+  "title": "超充站站长",
+  "subtitle": "调度车辆，扩建超充站",
+  "category": "模拟经营",
+  "players": "1 人",
+  "tags": [
+    "触控派位",
+    "3 分钟一局",
+    "无尽经营"
+  ],
+  "accentColor": "#63EDCB",
+  "entry": "index.html"
+}

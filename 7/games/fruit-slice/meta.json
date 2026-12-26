@@ -1,0 +1,15 @@
+{
+  "id": "fruit-slice",
+  "title": "切水果",
+  "subtitle": "一刀连切，最后五秒斩瓜王",
+  "category": "指尖街机",
+  "players": "1–2 人",
+  "tags": [
+    "同屏四手",
+    "限时狂切",
+    "经典生存",
+    "双屏同题"
+  ],
+  "accentColor": "#FFE199",
+  "entry": "index.html"
+}

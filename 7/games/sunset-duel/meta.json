@@ -1,0 +1,14 @@
+{
+  "id": "sunset-duel",
+  "title": "落日对决",
+  "subtitle": "按住枪套，听准信号再松手",
+  "category": "反应对战",
+  "players": "1–2 人",
+  "tags": [
+    "经典决斗",
+    "真假口令",
+    "双屏联机"
+  ],
+  "accentColor": "#FFD395",
+  "entry": "index.html"
+}

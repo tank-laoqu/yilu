@@ -1,0 +1,13 @@
+{
+  "id": "five-lights",
+  "title": "五灯起跑",
+  "subtitle": "五灯全灭，看谁先起跑",
+  "category": "赛道竞速",
+  "players": "1–2 人",
+  "tags": [
+    "反应训练",
+    "同屏双人"
+  ],
+  "accentColor": "#BBDEFF",
+  "entry": "index.html"
+}
