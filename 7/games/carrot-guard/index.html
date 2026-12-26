@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#111f3c">
-<title>保卫小萝卜 V2.1 · 星光童话大冒险</title>
+<title>保卫小萝卜 V2.2 体验版 · 月湾与极光</title>
 <style>
 * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
 :root { background:#11203d; color:#fff6d9; font:700 20px/1.3 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; color-scheme:dark }
@@ -222,7 +222,9 @@ body.low #bar { top:4px; gap:12px; left:22px; right:22px; height:80px }
 body.low #bar .round { height:var(--prime); width:var(--prime) }
 body.low #bar .nav { padding-inline:18px }
 body.low #bar #funds { padding-inline:15px; min-width:226px }
-body.low #tip { font-size:19px; left:290px; right:290px }
+body.low #tip { font-size:19px }
+body:not(.wide) #tip { left:323px; right:323px }
+body:not(.wide) #upcoming { gap:4px }
 body.low #bottom { padding-inline:26px }
 body.low #early { font-size:21px; min-width:244px }
 body.low footer { font-size:15px; bottom:4px }
@@ -250,7 +252,7 @@ body.low #panel.result .buttons { margin-top:15px }
 .folded.family #assist button canvas { width:48px!important; height:42px!important }
 .folded.family #assist button span { white-space:nowrap }
 .folded.family #upcoming { display:none }
-.folded.family #tip { right:448px; left:235px }
+body.folded.family #tip { right:448px; left:235px }
 .folded.family #early { position:absolute; left:44%; transform:translateX(-50%); bottom:3px }
 .folded.family #bottom:has(#early:not([hidden])) #tip { display:none }
 .folded #play:not([hidden])~#notice { top:630px; max-width:550px }
@@ -385,7 +387,7 @@ body.low #panel.result .buttons { margin-top:15px }
 .wide #early { font-size:22px; top:596px; height:70px; min-height:max(70px,var(--touch)) }
 .wide #upcoming { font-size:19px; color:#d4edf4; text-shadow:none }
 .wide #upcoming canvas { flex-shrink:0 }
-.wide #bottom #tip { top:660px; bottom:auto; left:0; right:0; height:33px; font-size:20px }
+.wide #bottom #tip { top:660px; bottom:auto; left:245px; right:245px; height:33px; font-size:20px }
 .wide #play:not([hidden])~#notice { top:652px; line-height:22px; padding:9px 25px; height:44px }
 .wide #play:not([hidden])~footer { bottom:4px }
 .wide.slim #bar #exit { width:calc(var(--rail) - 164px); font-size:20px; gap:0 }
@@ -416,6 +418,24 @@ body.low #panel.result .buttons { margin-top:15px }
 .wide.slim #early { font-size:20px; gap:4px; right:calc(var(--dock) + 22px); width:calc(var(--rail) - 44px) }
 .wide.slim #upcoming { gap:3px; font-size:16px; white-space:nowrap }
 .wide.slim #upcoming canvas { width:34px!important; height:auto!important }
+
+
+/* Keep the phase and its meter together on both cockpit layouts. */
+#stageInfo { pointer-events:none; font-variant-numeric:tabular-nums }
+#stageInfo b { font-weight:850; line-height:1.24 }
+#stageInfo[data-kind="shell"] i { background:linear-gradient(90deg,#49deff,#afffff) }
+#stageInfo[data-kind="shell"] span { color:#a2f6ff }
+#stageInfo[data-kind="charge"] span,#stageInfo[data-kind="soon"] span { color:#ffbf67 }
+#stageInfo[data-kind="stun"] span { color:#92ffc9 }
+#stageInfo[data-kind="charge"] .hpbar i { background:#ff9952 }
+.wide #stageInfo.meter { display:grid; grid-template-columns:max-content auto; grid-template-rows:20px 8px;
+  gap:2px 8px; align-content:center; justify-content:stretch; justify-items:start }
+.wide #stageInfo .hpbar { grid-column:1/-1; width:100%; height:7px; box-shadow:inset 0 0 0 1px #bceaff42 }
+.wide #stageInfo b { font-size:16px; color:#fff2ce }
+.wide.slim #stageInfo b,.wide.slim #stageInfo span { font-size:15px }
+.wave-grid .scout { background:linear-gradient(110deg,#25677d93,#203f61be) }
+#panel .result-stat b { color:#8ce5de }
+.wave-grid .leader { background:linear-gradient(110deg,#653b56bc,#2a254dd6); color:#fff0ab }
 
 
 </style>
@@ -509,7 +529,7 @@ const designs = [
   ['珊瑚浅滩','02 32 34 04 06 76 71 a1 a5 b5','T10 M13 L21 C44 R50 M52 C63 L55 R83 M95 Ma0 Tb2 M96','nffasfafsab',335],
   ['潮汐渡口','06 03 23 20 60 64 34 36 a6 a2 b2','L10 M14 C12 M31 R42 L55 C73 M75 T81 R94 La0 Mb5 M51','nfsaasffasab',345],
   ['鲸歌灯塔','01 51 54 14 16 86 80 b0 b4','M03 C12 T20 M25 R33 M45 L42 C63 M71 R75 Ta2 M95 Lb6','nafssafafsaab',350],
-  ['冰糖峡谷','04 24 21 91 94 54 56 b6','L00 C12 M15 R13 T36 M32 C43 R52 L65 M73 C85 Ta3 Mb0 Lb5 I33 I42 I82 I63 I35 I83','nfasfafsaasab',350],
+  ['冰糖峡谷','04 24 21 91 94 54 56 b6','L20 C12 M15 R13 T36 M32 C43 R52 L65 M73 C85 Ta3 Mb0 Lb5 I33 I42 I82 I63 I35 I83','nfasfafsaasab',350],
   ['雪松哨站','00 02 42 40 60 63 93 91 b1 b5','M11 C23 T25 M30 L43 R36 C51 M80 R75 L81 M84 Ta0 M15 L95 C55','nsafsfaaffsasb',430],
   ['极光之巅','03 13 10 50 54 24 26 a6 a1 71 74 84','M01 L02 C22 M35 R41 L43 M61 C63 T65 R80 M83 C95 Tb2 Mb0 Rb6','nfasaffsasaafsb',370]
 ]
@@ -528,7 +548,19 @@ function route(str) {
   }
   return path
 }
+// In the last two chapters the boss leads a distinct escort. Space the
+// front line out so a player can lock on without losing the whole rear lane.
+const escorts=[
+  ['anfbsnafsannf',.88],['anbsfnanfs',.96],['nabnsfnanfan',.96],
+  ['ansfbnafsnna',.88],['nfbsnfnna',1.14],['anfsnbfsanfa',.77]
+]
+const scouts={crab:'泡泡兵',snow:'雪原先锋'}
+const rules={tide:1.35,eddy:1.35,wetTime:3,thaw:2.3,warning:1.65,bounce:.045,charge:3.6,lock:1.15}
 function wave(code,w,i) {
+  if(i>=4&&code==='b'){
+    const [line,interval]=escorts[i-4],units=[...line]
+    return {units,interval,kinds:[...new Set(units)]}
+  }
   const recipe={n:'nnnn',f:'nffnf',a:'anna',s:'snfn',b:'anfs'}[code]
   const count=5+Math.floor(w*.65)+Math.floor(i/3)
   let units=Array.from({length:count},(_,j)=>recipe[j%recipe.length])
@@ -540,18 +572,18 @@ const tips=[
   '木桩挡着弯道，打掉宝箱来腾位置',
   '把风扇放在直道尽头，一击穿过整排',
   '快腿成群冲刺，用冰星减速，留意松果援兵',
-  '潮汐淹没蓝色浅滩，趁退潮抢占塔位',
-  '两对旋涡能抄近路，守住同色出口',
-  '点破困塔的泡泡，用毒伤穿透蟹壳',
-  '太阳花对糖冰造成双倍伤害，先融冰再建塔',
-  '两座传送门交替出怪，在汇合处拦截',
-  '雪团王会破甲、召唤和狂奔，终点留好冰星'
+  '退潮时在蓝色浅滩建塔，涨潮后攻速提高 35%',
+  '守住同号旋涡出口，刚穿过的怪物多受 35% 伤害',
+  '点破困塔的泡泡，反弹伤害并打断硬壳',
+  '太阳花融冰双倍伤害，打碎糖冰还能震裂附近的冰',
+  '两路交替出怪，金色箭头指示下一路，守住汇合点',
+  '雪团王破甲会召唤雪团，蓄力时集火打断冲刺'
 ]
 const bosses={
   stag:['巨角王','角越大，走得越稳。用毒菇削弱它，再集中火力。'],
   pine:['贪吃松果王','每走一段就呼叫松果援军，半血后跑得更快。'],
-  crab:['泡泡寄居蟹','爱躲进硬壳。毒伤能穿壳，点破泡泡救出炮塔。'],
-  snow:['极光雪团王','冰甲破碎后召唤雪团，最后三成生命时加速。']
+  crab:['泡泡寄居蟹','用毒伤穿透硬壳。点破困塔的泡泡可以反击。'],
+  snow:['极光雪团王','破甲后召唤雪团。剩三成生命时，持续集火打断冲刺。']
 }
 const perks=[
   ['连珠果','瓶子炮攻速提升 20%'],['冰河','减速延长 1 秒'],
@@ -568,6 +600,10 @@ const levels=designs.map(([name,bends,items,pattern,cash],i)=>{
     props:items.split(' ').map(s=>({kind:s[0],...parse(s.slice(1))})),
     waves:[...pattern].map((c,w)=>{
       const data=wave(c,w,i)
+      if((i===6||i===9)&&(w===4||w===8)){
+        data.scout=i===6?'crab':'snow'
+        data.scoutAt=data.units.indexOf('n')
+      }
       if(i===3&&c==='f')data.interval=.39
       if(i===2&&c!=='b')data.interval*=.8
       return data
@@ -599,7 +635,7 @@ function panorama(base,endless){
   const travel=(path,jumps)=>path.length-1-jumps.reduce((s,[a,b])=>s+b-a,0)
   const length=travel(path,jumps)/travel(base.path,base.jumps)
   return {...base,path,alt,jumps,tides,cash,props,road,cols:18,reach:1.08,
-    pace:1+(length-1)*.39,tip:n===5?'三对旋涡会抄近路，守住同色出口':base.tip}
+    pace:1+(length-1)*.39}
 }
 const horizons=levels.map(l=>panorama(l,false))
 function chooseMap(i,mode,wide){
@@ -634,6 +670,7 @@ class Battle {
     this.mode=mode;this.map=chooseMap(i,mode,wide)
     this.family=mode==='family';this.endless=mode==='endless'
     this.perks=[0,0,0,0,0,0];this.picks=null;this.cleared=0
+    this.highlights={boost:0,exit:0,returns:0,thaw:0,lanes:[0,0],stops:0,finalStop:false}
     this.iceUntil=0;this.readyAt=[0,0,0];this.nextLane=0;this.kills=0
     this.combo=0;this.bestCombo=0;this.lastKill=-10;this.highTide=false
     this.emit=emit; this.random=random
@@ -646,7 +683,17 @@ class Battle {
     this.focus=null; this.status='play'; this.paused=false; this.wait=0; this.spawned=0
   }
   at(x,y){return this.towers.find(t=>t.x===x&&t.y===y)||this.items.find(t=>t.x===x&&t.y===y)}
-  wet(x,y){return this.highTide&&this.map.tides.some(p=>p.x===x&&p.y===y)}
+  shoal(x,y){return this.map.tides.some(p=>p.x===x&&p.y===y)}
+  wet(x,y){return this.highTide&&this.shoal(x,y)}
+  linked(o){return this.items.filter(p=>p!==o&&p.kind==='I'&&p.hp>0&&dist(p,o)<=rules.thaw)}
+  // The fork alternates even across wave boundaries. After the last spawn
+  // never advertise the NEXT wave as if it were still part of the current one.
+  incoming(){
+    const index=this.prep>0?this.wave:this.wave-1
+    const w=this.map.waves[index],n=this.prep>0?0:this.spawned
+    if(!w||n>=w.units.length)return null
+    return {kind:w.units[n],alt:!!(this.nextLane%2),pair:!!(this.map.alt&&index>=3&&n%2===0&&n+1<w.units.length)}
+  }
   canBuild(x,y){return !this.wet(x,y)&&valid(x,y,this.map.cols)&&!this.map.road.has(key(x,y))&&!this.at(x,y)}
   build(x,y,type){
     if(this.status!=='play'||!this.canBuild(x,y)||!Number.isInteger(type)||!towers[type])return
@@ -657,6 +704,7 @@ class Battle {
   }
   place(x,y,type,level,paid){
     const t={x,y,type,level,paid,reach:this.map.reach,cd:0,angle:-Math.PI/2,id:++this.serial}
+    if(this.shoal(x,y))t.tidal=true
     t.built=this.time;this.towers.push(t);this.emit('build',t);return t
   }
   upgrade(t){
@@ -687,7 +735,7 @@ class Battle {
     m.x=p.x+(q.x-p.x)*(m.d-j);m.y=p.y+(q.y-p.y)*(m.d-j)
     m.dir=q.x-p.x||m.dir||1
   }
-  spawn(kind,d=0,alt=false,summoned=false){
+  spawn(kind,d=0,alt=false,summoned=false,scout=null){
     const [,hp,speed,gold,bite]=foes[kind],i=this.map.i,w=Math.max(1,this.wave)
     const growth=kind==='b'?Math.max(1.5,2.65-Math.max(0,i-4)*.23):2.65
     const tuning=this.endless?(.78+.026*w):this.mode==='blitz'?1.15:i===8?.88:1
@@ -695,6 +743,12 @@ class Battle {
     const m={kind,d,alt:!!alt,id:++this.serial,hp:max,max,speed:speed*this.map.pace*(.78+.023*i+.017*Math.min(20,w)),gold,bite}
     if(this.mode==='blitz')m.speed*=1.21
     if(summoned)m.gold=1
+    // The two scouts replace one normal unit. Players meet the action cue
+    // twice before the final wave, without another unit in the monster book.
+    if(scout){
+      m.scout=scout;m.max=m.hp=Math.round(max*1.62);m.gold+=10
+      m.phase=1;m.nextCall=this.time+1.95
+    }
     if(kind==='b'){
       m.boss=this.map.waves[w-1]?.boss||this.map.boss
       m.phase=1;m.nextCall=m.boss==='crab'?this.time+1.8:3.5
@@ -702,19 +756,20 @@ class Battle {
     }
     this.position(m);this.mobs.push(m);this.emit('seen',m);return m
   }
-  hurt(o,n,dot=false){
+  hurt(o,n,dot=false,fromIce=false){
     if(o.hp<=0)return
     const poison=o.poisonEnd>this.time
     const armor=o.kind==='a' ? (poison?.91:.63) : 1
-    if(o.boss==='crab'&&o.guard>this.time&&!poison)n*=.4
+    if(o.exposed>this.time)n*=rules.eddy
+    if(o.guard>this.time&&!poison)n*=.4
     if(o.shell>0){
       const absorb=Math.min(o.shell,n)
       o.shell-=absorb;n-=absorb
       if(!o.shell){o.phase=2;this.summon(o,4);this.emit('shatter',o)}
     }
     o.hp-=n*armor*(poison?1+o.weak:1)
-    if(o.hp>0&&o.boss==='snow'&&o.phase===2&&o.hp<o.max*.30){
-      o.phase=3;o.speed*=1.6;this.emit('rush',o)
+    if(o.hp>0&&o.boss==='snow'&&o.phase===2&&!o.charge&&o.hp<=o.max*.30){
+      o.charge=rules.charge;o.aimed=0;this.emit('brace',o)
     }
     if(o.hp>0&&o.boss==='pine'&&o.phase===1&&o.hp<o.max*.5){
       o.phase=2;o.speed*=1.32;this.emit('rush',o)
@@ -728,12 +783,22 @@ class Battle {
       this.bestCombo=Math.max(this.bestCombo,this.combo)
       if(this.kills%10===0&&this.perks[3])o.gold+=55*this.perks[3]
       if(this.combo>=3)this.emit('combo',o,this.combo)
-      if(o.boss==='crab')for(const t of this.towers)t.bubble=0
+      if(this.map.alt)this.highlights.lanes[+o.alt]++
+      if(o.exposed>this.time)this.highlights.exit++
+      if(o.boss==='crab'||o.scout==='crab')this.clearBubbles(o)
     }
     this.cash+=o.gold
     this.emit(o.prop?'coin':'pop',o,o.gold)
     if(o.prop){
       this.items.splice(this.items.indexOf(o),1)
+      // One hop only. Work on a snapshot because splash and simultaneous
+      // shatters can remove neighbours from the item list in this same tick.
+      if(o.kind==='I'&&!fromIce){
+        const ice=this.linked(o)
+        this.highlights.thaw+=ice.length
+        if(ice.length)this.emit('thaw',o,ice.map(q=>({x:q.x,y:q.y})))
+        for(const p of ice)this.hurt(p,Math.ceil(p.max/2),false,true)
+      }
       if(o.kind==='C' && this.random()<.56){
         const t=this.place(o.x,o.y,Math.floor(this.random()*6),2,0)
         this.emit('gift',t)
@@ -762,6 +827,7 @@ class Battle {
     const k=t.type,l=t.level-1,def=towers[k],atk=def.atk[l]*(1+.12*this.perks[5])
     const aura=this.towers.some(v=>v!==t&&v.type===0&&v.level===3&&dist(v,t)<=2.25)
     t.cd=def.cd[l]/(aura?1.14:1)/(k===0?1+.2*this.perks[0]:1);t.angle=Math.atan2(o.y-t.y,o.x-t.x);t.fired=this.time
+    if(t.tidal&&this.highTide){t.cd/=rules.tide;this.highlights.boost++}
     this.emit('fire',t,o)
     if(k===3){
       this.around(t,range(t),v=>this.hurt(v,v.kind==='I'?atk*2:atk))
@@ -814,17 +880,45 @@ class Battle {
     }
     this.emit('summon',m,n)
   }
+  clearBubbles(m){
+    for(const t of this.towers)if(t.captor===m.id){t.bubble=0;t.captor=0}
+  }
   bossTick(m){
     if(m.boss==='pine'&&m.d>=m.nextCall){this.summon(m,2);m.nextCall+=this.map.cols===18?8.5:6}
-    if(m.boss==='crab'&&this.time>=m.nextCall){
-      m.guard=this.time+2.5;m.nextCall=this.time+6
-      const t=this.towers.filter(t=>!(t.bubble>this.time)).sort((a,b)=>dist(m,a)-dist(m,b))[0]
-      if(t){t.bubble=this.time+4.5;this.emit('bubble',t)}
+    if(m.boss==='crab'||m.scout==='crab'){
+      if(!m.marked&&m.nextCall-this.time<=rules.warning){
+        m.marked=this.towers.filter(t=>!(t.bubble>this.time)).sort((a,b)=>dist(m,a)-dist(m,b))[0]
+        if(m.marked)this.emit('warn',m.marked)
+      }
+      if(this.time>=m.nextCall){
+        m.guard=this.time+2.5;m.nextCall=m.scout?Infinity:this.time+6
+        const t=m.marked
+        if(t&&this.towers.includes(t)){t.bubble=this.time+4.5;t.captor=m.id;this.emit('bubble',t)}
+        m.marked=null
+      }
+    }
+    if(m.scout==='snow'&&m.phase===1&&m.d>=2.2){
+      m.phase=2;m.charge=rules.charge;m.aimed=0;this.emit('brace',m)
+    }
+    if(m.charge>0){
+      m.aimed=this.focus===m?m.aimed+step:0
+      m.charge=Math.max(0,m.charge-step)
+      if(m.aimed>=rules.lock){
+        this.highlights.stops++;if(m.boss)this.highlights.finalStop=true
+        m.charge=0;m.phase=4;m.stunned=this.time+1.45;this.emit('stagger',m)
+      }else if(!m.charge){
+        m.phase=3;m.speed*=1.6;this.emit('rush',m)
+      }
     }
   }
   rescue(t){
     if(this.status!=='play'||!this.towers.includes(t)||!(t.bubble>this.time))return false
-    t.bubble=0;this.emit('free',t);return true
+    t.bubble=0;this.emit('free',t)
+    const m=this.mobs.find(m=>m.id===t.captor&&m.hp>0&&(m.boss==='crab'||m.scout==='crab'))
+    t.captor=0
+    // Rescue is legal while paused. Counter damage waits for simulation time.
+    if(m)m.returnShot={x:t.x,y:t.y}
+    return true
   }
   skill(i){
     if(!this.family||this.paused||this.status!=='play'||!(this.readyAt[i]<=this.time)||!this.mobs.length)return false
@@ -862,21 +956,37 @@ class Battle {
     }
     const w=this.map.waves[this.wave-1]
     if(this.spawned<w.units.length && (this.wait-=step)<=0){
-      this.spawn(w.units[this.spawned++],0,!!this.map.alt&&this.nextLane++%2===1); this.wait+=w.interval
+      const n=this.spawned++
+      this.spawn(w.units[n],0,!!this.map.alt&&this.nextLane++%2===1,false,n===w.scoutAt?w.scout:null)
+      // After three teaching waves, groups of two arrive close together
+      // with a matching rest. Total spawn cadence stays unchanged.
+      this.wait+=w.interval*(this.map.alt&&this.wave>=4?(this.spawned%2 ? .50 : 1.50):1)
     }
     for(const o of this.items.slice())if(o.poisonEnd>this.time)this.hurt(o,o.dot*step,true)
     for(const m of this.mobs.slice()){
       if(m.poisonEnd>this.time)this.hurt(m,m.dot*step,true)
       if(m.hp<=0)continue
-      if(this.iceUntil>this.time)continue
+      if(m.returnShot){
+        this.highlights.returns++
+        m.guard=0;this.emit('reflect',m,m.returnShot);m.returnShot=null
+        this.hurt(m,Math.round(m.max*(m.scout ? .45 : rules.bounce)))
+        if(m.hp<=0)continue
+      }
+      if(this.iceUntil>this.time){
+        if(m.boss==='crab'||m.scout==='crab')m.nextCall+=step
+        continue
+      }
       this.bossTick(m)
+      if(m.stunned>this.time)continue
       const before=m.d
-      m.d+=step*m.speed*(m.slowEnd>this.time?1-m.slow:1)
+      m.d+=step*m.speed*(m.charge>0 ? .56 : 1)*(m.slowEnd>this.time?1-m.slow:1)
       for(const [a,b] of this.map.jumps)if(before<a&&m.d>=a){
+        m.exposed=this.time+rules.wetTime
         this.emit('jump',this.map.path[a]);m.d+=b-a;this.emit('jump',this.map.path[b])
       }
       if(m.d>=this.map.path.length-1){
         m.hp=0
+        if(m.boss==='crab'||m.scout==='crab')this.clearBubbles(m)
         if(this.perks[4]){this.perks[4]--;if(m===this.focus)this.focus=null;this.emit('block',this.map.path[this.map.path.length-1]);continue}
         this.hp=Math.max(0,this.hp-m.bite)
         if(m===this.focus)this.focus=null
@@ -908,7 +1018,7 @@ class Battle {
     }
   }
 }
-const api={bosses,perks,levels,horizons,worlds,towers,foes,props,Battle,step,key,dist,range,price,refund}
+const api={rules,scouts,bosses,perks,levels,horizons,worlds,towers,foes,props,Battle,step,key,dist,range,price,refund}
 if(typeof module!=='undefined'&&module.exports)module.exports=api
 else root.Orchard=api
 })(globalThis)
@@ -1299,6 +1409,32 @@ function ice(x,y,s){
   for(let i=0;i<6;i++){go(-3,2,1,i*pi/3);L(0,0,0,-13,white,2);L(0,-8,-4,-11,white,2);end()}
   sparkle(15,-23,7);end()
 }
+// A seashell helmet and knitted earmuffs distinguish the two visiting scouts.
+function scout(k,x,y,s,t=0,state=1){
+  const frost=k==='snow',accent=frost?'#94e7ff':'#ff9982',step=Math.sin(t*7)
+  go(x,y,s)
+  for(const d of [-1,1]){
+    E(d*12,20+step*d*2,9,5,accent,ink,2,d*.2)
+    if(!frost){
+      go(24*d,4+d*step*3,d,.15*d,1)
+      P('M-6 6 Q-14 -6 -4 -13 L0 -4 6 -14 Q16 -1 5 8Z','#ee6967',ink,2.5);end()
+    }
+  }
+  E(0,3,23,20,G(-19,21,frost?'#fbffff':'#ffda92',accent,frost?'#5e9ee1':'#ea5062'),ink,2.5)
+  if(frost){
+    P('M-21 -4 Q-18 -33 0 -26 Q20 -28 22 -4Z',G(-25,-3,'#7297f2','#564caa'),ink,2)
+    B(-24,-12,48,9,4,'#fafbff',ink,2)
+    O(-7,-26,7,white,ink,2)
+    for(const d of [-1,1])E(d*22,0,6,10,'#f4827c',ink,2)
+    sparkle(5,-18,5,'#fff7a2')
+  }else{
+    P('M-24 -6 C-21 -31 17 -37 25 -6 Q11 -12 0 -7 Q-11 -12 -24 -6Z',G(-29,-7,'#b9ffff','#7088e6','#775dc6'),ink,2.5)
+    P('M-6 -12 C-19 -23 7 -28 7 -19 Q7 -12 -1 -17',null,'#a3feff',2.5)
+    O(18,-20,5,'#98e8ff95','#edffff',2)
+  }
+  eyes(0,6,.89,state===3?'angry':state===4?'ow':'ha')
+  end()
+}
 function crown(x,y,s){
   go(x,y,s)
   P('M-14 0 L-20 -17 -8 -12 0 -23 8 -12 20 -17 14 0Z',G(-22,2,'#ffffad','#ffac35'),ink,2)
@@ -1414,6 +1550,69 @@ function fort(x,y,s){
   for(let j=-2;j<=2;j++)B(j*15-5,-49,10,11,2,white,ink,1)
   star(0,-39,8);end()
 }
+// Chapter landmarks are cached with the terrain. No extra per-frame canvas work.
+function landmark(i,x,y,s,lower){
+  go(x,y,s)
+  if(i===4){
+    E(0,-1,34,11,'#51dbec45','#63ece6a1',1.6)
+    for(const d of [-1,1]){
+      go(d*20,-8,d,.11*d,1)
+      for(const [f,n] of [[ink,11],[d>0?'#ff827c':'#ffab82',7]]){
+        P('M0 0 Q-2 -15 5 -28 L7 -45 M3 -26 Q-8 -28 -8 -39 M1 -19 Q16 -18 16 -33',null,f,n)
+      }
+      end()
+    }
+    go(0,-13,1,lower?-.18:.16)
+    P('M-20 1 Q-31 -15 -18 -15 Q-16 -27 -7 -23 Q0 -33 9 -23 Q21 -24 20 -14 Q32 -10 18 2Z',G(-29,3,'#ffcfcb','#f47b89','#a54271'),ink,2.5)
+    for(const a of [-15,-6,5,14])L(0,0,a,-18+Math.abs(a)/4,'#ffd5b9',2.6)
+    E(0,2,22,7,'#feaf84',ink,2)
+    if(lower)star(0,-6,12,'#ffd167','#9d5951',1.7)
+    else{O(0,-6,9,G(-13,4,'#fff9ff','#c0efff','#a577db'),ink,1.6);sparkle(-4,-10,5)}
+    end()
+    for(const [x,y,r] of [[-6,-55,4],[5,-62,6],[0,-77,3]])O(x,y,r,'#b6f9ff47','#91efff',1.5)
+  }else if(i===5){
+    E(0,0,37,7,'#64faff4d')
+    L(0,-6,0,-77,'#2d3054',5);L(0,-9,0,-76,'#f5cf86',2)
+    const tint=lower?'#f687ad':'#7df1de'
+    P('M0 -79 L23 -71 0 -64Z',tint,ink,2)
+    P('M-3 -62 Q-16 -35 -31 -25 Q-16 -29 -3 -21Z','#fff0ce',ink,2.2)
+    P('M3 -58 Q29 -42 26 -24 Q20 -19 3 -21Z',G(-58,-23,'#fff4cf',tint),ink,2)
+    P('M-32 -20 L31 -18 19 -3 Q-3 2 -22 -4Z',G(-20,0,'#ffbc64','#b34d51'),ink,2.4)
+    for(const x of [-14,0,14])O(x,-11,2.8,white,ink,1.3)
+    P('M-30 -3 Q-22 4 -15 -2 T0 -2 T15 -2 T30 -3',null,'#a6fff4',2.6)
+  }else if(i===6){
+    Scenery.beacon(0,0,1.09)
+  }else if(i===7){
+    E(0,0,28,6,'#182b585e')
+    for(const d of [-1,1]){
+      go(d*10,0,d===1?.84:1,d*.32)
+      L(0,0,0,-56,ink,8);L(0,-1,0,-51,white,4)
+      go(0,-50)
+      const f=(d===1)!==lower?'#f0799b':'#8995ff'
+      O(0,0,18,'#fff2db',ink,2.5)
+      for(let j=0;j<5;j++){
+        go(0,0,1,j*tau/5);P('M0 0 Q-14 -6 -5 -16 L4 -16 Q-5 -10 0 0',f);end()
+      }
+      O(0,0,3,'#fff7d9');sparkle(9,-10,4)
+      end();end()
+    }
+    E(0,-3,22,6,'#d7faff')
+  }else if(i===8){
+    B(-21,-46,42,46,6,G(-46,0,'#b28e7c','#69556d'),ink,2.4)
+    for(let j=0;j<3;j++)B(-23,-27+11*j,46,8,4,'#866477',ink,1.4)
+    B(-18,-60,36,33,4,'#373466',ink,2)
+    B(-12,-52,24,19,3,G(-51,-32,'#fff8ad','#f69d57'),'#ffeeb7',1.8)
+    L(0,-51,0,-34,'#694464',2.2);L(-11,-43,11,-43,'#694464',2.2)
+    glow(0,-44,32,'#ffcc5e77')
+    P('M-29 -55 L0 -85 28 -55Z','#587ac4',ink,2.7)
+    P('M-29 -55 L0 -85 28 -55 9 -60 4 -56 -8 -64Z','#edffff','#7493c2',1.3)
+    B(-27,-32,54,6,3,'#d6fcff',ink,1.5)
+    P('M-26 -4 Q-20 -12 -6 -6 Q4 -16 27 -3 L26 1 -25 2Z','#e3faff')
+    L(0,-80,0,-102,ink,3)
+    P('M1 -102 L22 -95 1 -90Z',lower?'#9cf5f5':'#f8978c',ink,1.8)
+  }else if(i===9)fort(0,0,.53)
+  end()
+}
 function island(x,y,s){
   const {bush,flower,rand}=Scenery,r=rand(127)
   go(x,y,s)
@@ -1505,7 +1704,7 @@ function floating(w,t,ext){
     O(x,y,1+i%3*.6,'#edfaff94')
   }
 }
-return {boss,hero,bubble,ice,house,fort,island,bay,snow,floating,crown}
+return {landmark,boss,scout,hero,bubble,ice,house,fort,island,bay,snow,floating,crown}
 })()
 
 </script>
@@ -1876,6 +2075,204 @@ return {themes,first,positions,logo,neighbours,actors,landscape,sky,pine,bush,fl
 
 </script>
 <script>
+/* Read-only battlefield cues. The model clock drives timers and animation,
+   so a paused game and a low-motion game show the same tactical information. */
+const Signals=(()=>{
+'use strict'
+const {go,end,alpha,E,O,B,P,L,G,glow,sparkle,star,ink,white,pi,tau}=Art
+const {label}=Scenery
+const {rules}=Orchard
+const seas=['#64f9ec','#ff9deb','#ffd462']
+function gauge(x,y,r,f,color,thick=4){
+  const c=Art.c
+  c.beginPath();c.arc(x,y,r,-pi/2,-pi/2+tau*Math.max(.002,Math.min(1,f)))
+  c.lineWidth=thick+3;c.strokeStyle='#132740dc';c.stroke()
+  c.lineWidth=thick;c.strokeStyle=color;c.stroke()
+}
+function arrows(x,y,angle,s,color){
+  go(x,y,s,angle)
+  P('M-12 -9 L-2 0 -12 9 M0 -9 L10 0 0 9',null,ink,8)
+  P('M-12 -9 L-2 0 -12 9 M0 -9 L10 0 0 9',null,color,4.5)
+  end()
+}
+function shoal(g,t,soft,X,Y){
+  const high=g.highTide,remaining=(high?16:10)-t%16
+  const urgent=remaining<=2.5
+  for(const q of g.map.tides){
+    const tower=g.at(q.x,q.y)
+    go(X(q),Y(q))
+    const water=high?'#197dc3f2':'#228faf8a',edge=urgent?'#ffdc7f':high?'#8ce9ff':'#73e2ed'
+    if(urgent&&!soft)glow(0,1,44,'#f6c65c4a')
+    E(0,3,33,25,water,edge,urgent?3.5:2)
+    for(const i of [-1,0,1]){
+      go(soft?0:4*Math.sin(t+i),10*i+2)
+      P('M-21 0 Q-15 -7 -8 0 T6 0 T20 0',null,'#baf5ffbd',2.4);end()
+    }
+    if(!tower){
+      if(!high){L(-7,1,7,1,white,4);L(0,-6,0,8,white,4)}
+      else{
+        B(-8,-4,16,14,4,ink,'#bdefff',2)
+        P('M-5 -4 L-5 -8 A5 5 0 0 1 5 -8 L5 -4',null,'#edffff',3)
+        L(0,1,0,5,'#ffe48c',3)
+      }
+    }
+    end()
+  }
+}
+function surge(x,y,t,soft){
+  go(x,y)
+  E(0,25,33,8,null,'#8dfff7',2.6)
+  for(const d of [-1,1]){
+    const rise=soft?6:(t*25+(d+1)*4)%21
+    O(d*30,17-rise,3.5,'#79f4ff95','#dbffff',1.3)
+  }
+  arrows(23,-18+(soft?0:2*Math.sin(t*5)),-pi/2,.82,'#ffe06f')
+  end()
+}
+function gates(g,t,soft,X,Y){
+  const route=g.map.path
+  g.map.jumps.forEach(([a,b],i)=>{
+    const tint=seas[i],near=g.mobs.some(m=>m.d<a&&m.d>=a-1.7)
+    // Follow the actual unused stones rather than drawing over buildable cells.
+    for(let j=a;j<b;j++){
+      const u=route[j],v=route[j+1]
+      const dx=v.x-u.x,dy=v.y-u.y
+      for(let n=0;n<4;n++){
+        const d=(n+(soft?.5:t*2.5%1))/4
+        go(X(u)+dx*d*78,Y(u)+dy*d*78)
+        O(0,0,n===2?4.5:3.1,tint,'#142f50bc',1.7)
+        end()
+      }
+    }
+    for(const [j,out] of [[a,false],[b,true]]){
+      const p=route[j]
+      go(X(p),Y(p))
+      if(near&&out){
+        O(0,0,35+(soft?0:2*Math.sin(7*t)),null,'#fff5bc',3)
+        if(!soft)glow(0,0,49,tint+'a0')
+      }
+      O(0,0,30,'#152442',tint,3)
+      go(0,0,1,soft?0:t*(out?1.8:-1.8))
+      P('M-25 2 C-25 -27 8 -30 19 -14 Q33 9 8 19 C-10 25 -22 9 -12 -1',null,tint+'a6',5)
+      end()
+      label((i+1)+(out?'出':'入'),0,1,18,white,ink,4)
+      end()
+    }
+  })
+}
+function fork(g,t,soft,X,Y){
+  const next=g.incoming()
+  if(!next)return
+  const path=next.alt?g.map.alt:g.map.path
+  const p=path[0],q=path[1],dir=q.y-p.y
+  const x=X(p),y=Y(p)
+  O(x,y,36,null,'#ffdb74',3)
+  const angle=dir*pi/2
+  for(let i=0;i<3;i++){
+    const d=i*.50+(soft?0:(t*1.2)%1*.46)
+    go(x,y+dir*(52+d*53))
+    alpha(1-.36*d)
+    arrows(0,0,angle,1-.22*d,'#ffe17a');end()
+  }
+}
+function crystal(g,t,soft,X,Y){
+  const ice=g.focus?.kind==='I'?[g.focus]:g.prep>0?g.items.filter(p=>p.kind==='I'):[]
+  for(const p of ice){
+    for(const q of g.linked(p)){
+      if(!g.focus&&p.id>q.id)continue
+      const x=X(p),y=Y(p),dx=X(q)-x,dy=Y(q)-y,len=Math.hypot(dx,dy)
+      go(x,y,1,Math.atan2(dy,dx))
+      if(!g.focus)alpha(.64)
+      const n=Math.round(len/17)
+      for(let i=2;i<=n-2;i++){
+        const z=len*i/n
+        P('M'+(z-5)+' 0l5 -4 5 4 -5 4Z','#bcffff','#486baf',1.6)
+      }
+      if(g.focus&&!soft)sparkle(32+(len-64)*(t*1.42%1),0,7,'#fff')
+      end()
+      if(g.focus)O(X(q),Y(q),34,null,'#93fff5',2.7)
+    }
+  }
+}
+function cracks(p,x,y){
+  if(p.hp>=p.max)return
+  go(x,y)
+  const d='M-17 -25 L-7 -11 -12 -4 -1 3 -6 17 5 25 M-1 3 L11 -2 13 -8 26 -6'
+  P(d,null,'#4671b4',4);P(d,null,'#ebffff',1.8)
+  if(p.hp<p.max*.33)P('M11 -2 L10 8 20 18 M-12 -4 L-27 3',null,'#e4ffff',2.5)
+  end()
+}
+function crab(g,m,t,soft,X,Y){
+  const target=m.marked
+  if(!target||!g.towers.includes(target)||g.iceUntil>t)return
+  const x=X(target),y=Y(target)
+  if(!soft)for(let j=0;j<4;j++){
+    const f=(j/4+t*.72)%1
+    O(X(m)+(x-X(m))*f,Y(m)+(y-Y(m))*f-24*Math.sin(pi*f),3+j,'#95efff9a','#ecffff',1.3)
+  }
+  go(x,y)
+  gauge(0,0,35,(m.nextCall-t)/rules.warning,'#ffbf5c',4.4)
+  for(const d of [-1,1]){
+    go(d*(30+(soft?0:3*Math.cos(8*t))),-19,-d,0,1)
+    P('M-5 8 Q-18 -3 -8 -13 L-3 -4 4 -13 Q13 1 2 8Z','#fc6c68',ink,2.4)
+    L(-9,-3,-7,0,'#ffe6b9',2.2);end()
+  }
+  end()
+}
+function bubble(o,x,y,t,soft){
+  Story.bubble(x,y,1.09,t)
+  gauge(x,y,36,(o.bubble-t)/4.5,'#8dfffc',3.8)
+  go(x+19,y+15+(soft?0:3*Math.sin(t*6)),.89,.28)
+  P('M-8 11 L-15 2 Q-18 -4 -12 -5 L-6 0 -6 -14 Q-3 -21 1 -15 L1 -7 Q5 -9 7 -5 Q11 -6 12 -2 Q19 -2 15 10 L12 15 -3 15Z',white,ink,2.8)
+  L(-3,-21,-3,-25,'#ffde65',3.7);L(-11,-18,-15,-21,'#ffde65',3.7)
+  end()
+}
+function snow(m,x,y,t,soft){
+  if(m.charge>0){
+    const lock=m.aimed/rules.lock
+    gauge(x,y,48,m.charge/rules.charge,'#ffb147',6)
+    if(lock)gauge(x,y,42,lock,'#90ffcf',5)
+    for(const d of [-1,1]){
+      arrows(x+d*(55+(soft?0:4*Math.sin(t*6))),y,d>0?pi:0,.85,lock?'#89ffcd':'#ffe071')
+    }
+  }else if(m.stunned>t){
+    for(let j=0;j<3;j++)star(x+(j-1)*25,y-38+(soft?0:5*Math.cos(t*7+j)),9)
+  }
+}
+function effect(e,t,soft,X,Y){
+  const {x,y,data}=e,f=(t-e.start)/e.life
+  if(f<0||f>=1)return
+  go();alpha(Math.min(1,(1-f)*3))
+  if(e.type==='thaw'){
+    for(const p of data){
+      const u=Math.min(1,1.7*f),dx=(X(p)-x)*u,dy=(Y(p)-y)*u
+      const r=Math.hypot(dx,dy)
+      go(x,y,1,Math.atan2(dy,dx))
+      if(!soft){
+        L(0,0,r,0,'#c2fafc96',3)
+        for(let j=1;j<4;j++)sparkle(r*j/4,0,5,'#e4ffff')
+      }
+      O(r,0,f*27,null,'#cfffff',3)
+      sparkle(r,0,9,'#fff')
+      end()
+    }
+  }else if(e.type==='reflect'){
+    const u=Math.min(1,f*2.1)
+    const vx=X(data)+(x-X(data))*u,vy=Y(data)+(y-Y(data))*u-46*Math.sin(u*pi)
+    if(!soft&&u<1)Story.bubble(vx,vy,.57,t)
+    else O(x,y,26+f*24,null,'#9efeff',2.8)
+    if(u>.6)label('破壳反击',x,y<167?y+48:y-51,19,'#a6fffb',ink,4)
+  }else if(e.type==='stagger'){
+    label('冲刺打断！',x,y<166?y+54:y-62,21,'#a4ffd7',ink,5)
+    for(let j=0;j<6;j++)star(x+Math.sin(j*pi/3)*(40+f*30),y+Math.cos(j*pi/3)*(35+f*26),8)
+  }
+  end()
+}
+return {shoal,surge,gates,fork,crystal,cracks,crab,bubble,snow,effect}
+})()
+
+</script>
+<script>
 const Board=(()=>{
 'use strict'
 const {go,end,alpha,E,O,B,P,L,G,glow,star,sparkle,shadow,carrot,monster,prop,tower,coin,portal,ink,white,pi,tau}=Art
@@ -1931,8 +2328,11 @@ function floor(map,ext){
     for(let i=0;i<9;i++){
       const y=133+i*62
       if(i===2||i===6){
-        if(w!==1)pine(left-57,y,1.32,w)
-        else {bush(left-71,y,1.58,w);Scenery.beacon(left-63,y,1.14)}
+        if(!w)pine(left-57,y,1.32,w)
+        else{
+          bush(left-72,y,1.22,w)
+          Story.landmark(map.i,left-(view.wings?59:78),y+2,view.wings ? .86 : 1.1,i===6)
+        }
       }else bush(left-51,y,.9+r()*.41,w)
       for(let j=0;j<4;j++)flower(left-60+r()*46,y-r()*24,.38+r()*.37,j%2?'#ffc899':'#a3dfde')
     }
@@ -2014,7 +2414,7 @@ function floor(map,ext){
       go(r()<.5?-29:29,r()<.5?-29:27)
       E(0,0,8,4,'#16372b43');sprig(1,2,.47,w);sprig(6,1,.37,w);end()
     }
-    if(j%3===1&&j<path.length-1){
+    if(j%3===1&&j<path.length-1&&!map.jumps.some(([a,b])=>j>=a&&j<=b)){
       const q=path[j+1]
       go(0,-1,1,Math.atan2(q.y-p.y,q.x-p.x))
       P('M-6 -10 L5 0 -6 10',null,'#915b3b84',7)
@@ -2036,22 +2436,9 @@ function habitat(g,t,ext,soft){
       end()
     }
   }
-  for(const q of g.map.tides){
-    const f=g.highTide
-    go(X(q),Y(q))
-    E(0,3,33,25,f?'#2188ccec':'#3babe967',f?'#8ce9ff':'#55cce4',2)
-    for(let i=-1;i<=1;i++){
-      go(4*Math.sin(t+i),10*i)
-      P('M-19 0 Q-12 -7 -4 0 T14 0',null,'#cdfaffb0',2.4);end()
-    }
-    end()
-  }
-  g.map.jumps.forEach((pair,i)=>pair.forEach((j,k)=>{
-    const p=g.map.path[j],f=['#55f4e3','#f982ec','#ffcb51'][i]
-    go(X(p),Y(p));O(0,0,30,'#1d344ace',f,3)
-    go(0,0,1,t*(k?2:-2));P('M-21 4 Q-20 -21 2 -21 C25 -21 25 19 0 16 Q-16 16 -9 3',null,f,5);end()
-    label(k?'出':'入',0,1,17,white,ink,3);end()
-  }))
+  if(g.map.tides.length)Signals.shoal(g,t,soft,X,Y)
+  if(g.map.jumps.length)Signals.gates(g,t,soft,X,Y)
+  if(g.map.i===7)Signals.crystal(g,t,soft,X,Y)
   if(g.map.alt)portal(X(g.map.alt[0]),Y(g.map.alt[0]),1,t)
 }
 function burst(v,t,soft){
@@ -2146,6 +2533,18 @@ function health(p,w,y,color){
 }
 function crosshair(p,t){
   go(X(p),Y(p),1)
+  if(p.boss||p.scout){
+    // Four open brackets leave the crown, face and charge timer readable.
+    const size=p.boss?1.16:.95
+    for(let k=0;k<4;k++){
+      go(0,0,size,pi/4+k*pi/2+Math.sin(t*4)*.07)
+      P('M40 -11 L45 0 40 11 M40 0 L49 0',null,'#891f3b',7)
+      P('M40 -11 L45 0 40 11 M40 0 L49 0',null,'#ff536f',4.6)
+      P('M41 -9 L45 0 41 9',null,'#ffdfb3',1.9)
+      end()
+    }
+    end();return
+  }
   const r=35+Math.sin(t*6)*2
   O(0,0,r,null,'#7a162f',5);O(0,0,r,null,'#ff6472',3)
   for(let i=0;i<4;i++){
@@ -2182,6 +2581,7 @@ function draw(g,events,choice,ext,uiTime,settings,armed=-1){
   const t=g.time,p=g.map.path
   habitat(g,t,ext,soft)
   portal(X(p[0]),Y(p[0]),1.03,t)
+  if(g.map.alt)Signals.fork(g,t,soft,X,Y)
   const home=p[p.length-1],bit=t-g.bitten<.63
   Story.hero(g,X(home),Y(home),t,settings.skin)
   if(!g.towers.length&&g.map.i===0&&!g.endless&&!choice){
@@ -2202,7 +2602,7 @@ function draw(g,events,choice,ext,uiTime,settings,armed=-1){
   for(const o of g.items){
     const x=X(o),y=Y(o)
     shadow(x,y+22,33)
-    if(o.kind==='I')Story.ice(x,y,1)
+    if(o.kind==='I'){Story.ice(x,y,1);Signals.cracks(o,x,y)}
     else prop(o.kind,x+(o.flash>t?2:0),y,o.kind==='M'&&!soft?.98+Math.sin(t*2+o.id)*.025:.98)
     if(o.kind==='T'&&!soft)glow(x-6,y+12,16+Math.sin(t*4)*3,'#ffb84fbb')
     if(o.kind==='C'&&!soft)sparkle(x+18,y-18,5+Math.sin(t*4+o.id)*4,'#fff9d9')
@@ -2219,24 +2619,40 @@ function draw(g,events,choice,ext,uiTime,settings,armed=-1){
     if(o.level===3&&!soft)glow(x,y,44,towers[o.type].color+'72')
     tower(o.type,o.level,x-kick*Math.cos(o.angle),y-kick*Math.sin(o.angle),
       1.02+spring+(o.type===3?.13:-.065)*recoil-pulse,o.angle,t+recoil*.48)
-    if(o.bubble>t)Story.bubble(x,y,1.09,t)
+    if(o.tidal&&g.highTide)Signals.surge(x,y,t,soft)
+    if(o.bubble>t)Signals.bubble(o,x,y,t,soft)
+  }
+  // Put wide blast effects behind the boss so a parked player can read its
+  // face and the countdown even when pausing exactly on a rocket impact.
+  const leader=g.mobs.some(m=>m.boss||m.scout)
+  const behind=v=>leader&&(v.type==='boom'||v.type==='ring'||v.type==='meteor'||v.type==='freeze'||v.type==='shatter'||v.type==='ice')
+  if(leader)for(const v of events)if(behind(v)){
+    go();if(soft)alpha(.75);fx(v,t);burst(v,t,soft);end()
   }
   // Keep the large boss and the selected enemy visible in a frozen crowd.
-  const depth=m=>m===g.focus?2:m.kind==='b'?1:0
+  const depth=m=>m===g.focus?2:m.boss||m.scout?1:0
   for(const m of g.mobs.slice().sort((a,b)=>depth(a)-depth(b))){
     const x=X(m),y=Y(m),boss=m.kind==='b',s=boss?1.43:m.kind==='m'?.62:.95
     const u=t*m.speed+m.id*3
     shadow(x,y+22*s,25*s)
     if(m.slowEnd>t||g.iceUntil>t)E(x,y+17*s,28*s,11*s,'#79f3ffa0','#9af8ff',2)
+    if(m.exposed>t){
+      E(x,y+19*s,27*s,10*s,'#ffcd5d83','#ffe784',2)
+      sparkle(x+21*s,y+12*s,soft?5:6+Math.sin(u*6)*2,'#fff9c1')
+    }
     const bob=y-2*s+Math.sin(u*8)*3
     if(boss)Story.boss(m.boss,x,bob,s*(m.flash>t?.96:1),u,m.phase,m.guard>t)
-    else{
+    else if(m.scout){
+      Story.scout(m.scout,x,bob,m.flash>t?.96:1.04,u,m.phase)
+      if(m.guard>t)Story.bubble(x,bob,1,t)
+    }else{
       monster(m.kind,x,bob,s*(m.flash>t?.92:1),u,m.dir)
       if(m.minion==='snow')Story.ice(x,bob-13,.24)
       if(m.minion==='pine')Art.leaf(x,bob-12,.35,.4)
     }
     if(m.slowEnd>t||g.iceUntil>t){
-      go(x,y);P('M-25 14 L-20 -3 -11 10 -6 2 3 12 14 5 21 -8 25 11 9 23 -15 21Z','#88efff9a','#dbffff',1.5)
+      go(x,y+(boss?17:m.scout?8:0),boss ? .90 : 1)
+      P('M-25 14 L-20 -3 -11 10 -6 2 3 12 14 5 21 -8 25 11 9 23 -15 21Z','#88efff9a','#dbffff',1.5)
       sparkle(17,-10,5);end()
     }
     if(m.poisonEnd>t)for(let i=0;i<3;i++)O(x+21-i*7,y-8-((u*22+i*14)%24),3.2,'#cb8bff',white,1)
@@ -2248,9 +2664,17 @@ function draw(g,events,choice,ext,uiTime,settings,armed=-1){
   }
   for(const b of g.bullets)bullet(b)
   for(const v of events){
+    if(behind(v))continue
+    if(v.type==='reflect'||v.type==='stagger'||v.type==='thaw'){
+      Signals.effect(v,t,soft,X,Y);continue
+    }
     go();if(soft)alpha(.75)
     if(!soft||v.type!=='slice')fx(v,t)
     burst(v,t,soft);end()
+  }
+  if(leader)for(const m of g.mobs){
+    if(m.marked)Signals.crab(g,m,t,soft,X,Y)
+    if(m.boss==='snow'||m.scout==='snow')Signals.snow(m,X(m),Y(m),t,soft)
   }
   if(g.focus)crosshair(g.focus,g.paused?uiTime:t)
   if(choice){
@@ -2317,6 +2741,11 @@ const Sounds=(()=>{
     if(t-(last[k]??-1)<.085)return
     last[k]=t
     switch(k){
+      case 'warn':voice(260,620,.28,.047);break
+      case 'brace':voice(186,420,.57,.072,'triangle');voice(660,300,.41,.063,'wind');break
+      case 'thaw':voice(2290,1320,.23,.045);voice(1660,420,.28,.054,'wind');break
+      case 'reflect':voice(530,1280,.23,.052);voice(810,237,.16,.06,'triangle',.15);break
+      case 'stagger':voice(970,135,.28,.095,'triangle');voice(1660,240,.26,.12,'wind');break
       case 'slice':voice(1400,420,.105,.084,'wind');break
       case 'free':case 'bubble':voice(640,1480,.126,.058);voice(370,716,.162,.053,'sine',.05);break
       case 'heal':case 'pet':voice(490,980,.164,.07);voice(711,1102,.133,.06,'sine',.08);break
@@ -2435,7 +2864,7 @@ const Journal=(()=>{
       $('towerBook').onclick=guide
     }
     function preferences(){
-      modal('settings','座舱设置 · V2.1','<div id="prefList"></div><div id="autoView"></div><p>独立打开时尝试保持常亮，在大厅内由大厅管理。</p>')
+      modal('settings','座舱设置 · V2.2 体验版','<div id="prefList"></div><div id="autoView"></div><p>独立打开时尝试保持常亮，在大厅内由大厅管理。</p>')
       $('autoView').textContent=profile()
       const rows=[
         ['画面亮度','night',[false,true],['标准','柔光']],
@@ -2557,7 +2986,7 @@ function init({$,pic,arm,order}){
   function targets(){
     const g=game
     const front=g.mobs.reduce((a,b)=>!a||b.d>a.d?b:a,null)
-    const boss=g.mobs.find(m=>m.boss)
+    const boss=g.mobs.find(m=>m.boss||m.scout)
     const loot=g.items.filter(o=>o.kind==='C')
     let best=-1,prop=null
     for(const o of (loot.length?loot:g.items)){
@@ -2570,11 +2999,12 @@ function init({$,pic,arm,order}){
     const picks=targets()
     for(const [i,b] of calls.entries()){
       const m=picks[i]
-      const key=i===0?m?.boss||m?.kind||'n':i===1?m?.kind||'C':m?.boss||g.map.waves.slice(Math.max(g.wave-1,0)).find(w=>w.boss)?.boss||g.map.boss
+      const key=m?.scout?'scout-'+m.scout:i===0?m?.boss||m?.kind||'n':i===1?m?.kind||'C':m?.boss||g.map.waves.slice(Math.max(g.wave-1,0)).find(w=>w.boss)?.boss||g.map.boss
       if(faces[i]!==key){
         if(faces[i])b.firstChild.remove()
         b.prepend(pic(81,74,(x,y)=>{
-          if(Orchard.bosses[key])Story.boss(key,x,y+6,.87)
+          if(m?.scout)Story.scout(m.scout,x,y+5,.99)
+          else if(Orchard.bosses[key])Story.boss(key,x,y+6,.87)
           else if(!i)Art.monster(key,x,y+4,.99)
           else if(key==='I')Story.ice(x,y,.88)
           else Art.prop(key,x,y,.96)
@@ -2582,8 +3012,9 @@ function init({$,pic,arm,order}){
         faces[i]=key
       }
       const on=!!m&&g.focus===m
-      const sub=m?(on?'再点取消':i===1?props[m.kind][0]+'  +'+m.gold+' 金币':(Orchard.bosses[m.boss]||Orchard.foes[m.kind])[0]):
+      const sub=m?(on?'再点取消':i===1?props[m.kind][0]+'  +'+m.gold+' 金币':Orchard.scouts[m.scout]||(Orchard.bosses[m.boss]||Orchard.foes[m.kind])[0]):
         ['等待出怪','已全清',g.endless?'每五波出现':g.wave===g.map.waves.length&&g.spawned===g.map.waves.at(-1).units.length?'已击退':'终波登场'][i]
+      if(i===2)put(b.querySelector('b'),m?.scout?'锁定先锋':'锁定首领')
       if(i===1)put(b.querySelector('b'),m?.kind==='C'?'瞄准宝箱':'清理障碍')
       put(b.querySelector('small'),sub)
       b.disabled=!m||g.status!=='play'
@@ -2906,10 +3337,10 @@ function event(type,p,data){
     notify(Orchard.bosses[id][0]+'来了！'+({pine:'留意松果援军',crab:'点破泡泡救出塔',snow:'破甲后会召唤雪团',stag:'点它集中火力'})[id])
   }
   if(type==='build'&&dist(p,g.map.path.at(-1))<2.6)g.cheer=g.time
-  if(type==='bubble')notify('炮塔被困了，点泡泡解救！',1.5)
+  if(type==='bubble'||type==='brace'||type==='warn')display('notice',false)
   if(type==='income'||type==='bonus')Sounds.play('coin')
   if(p){
-    const life={freeze:.58,combo:.75,slice:.21,jump:.39,free:.44,block:.55,shatter:.58,meteor:.52,rush:.82,summon:.77,heal:.65,hit:.24,ring:.41,ice:.33,boom:.36,coin:.81,gift:1.1,pop:.62,bite:.72,build:.5}[type]
+    const life={reflect:.85,thaw:.55,stagger:.95,freeze:.58,combo:.75,slice:.21,jump:.39,free:.44,block:.55,shatter:.58,meteor:.52,rush:.82,summon:.77,heal:.65,hit:.24,ring:.41,ice:.33,boom:.36,coin:.81,gift:1.1,pop:.62,bite:.72,build:.5}[type]
     if(life){events.push({type,x:Board.X(p),y:Board.Y(p),data,life,start:g.time,wallet});if(events.length>160)events.splice(0,32)}
     if(type!=='hit'&&type!=='gift')Sounds.play(type)
   }
@@ -2926,7 +3357,8 @@ function hud(){
   if(g.paused||choice)lastDraw=0
   if(armed>=0&&g.cash<towers[armed].cost[0])armed=-1
   if(g.family)skills()
-  stageInfo()
+  const boss=g.mobs.find(m=>m.boss||m.scout)
+  stageInfo(boss)
   if(view.wings)cockpit.refresh(g,choice,armed)
   if(lastCash!==g.cash){
     $('coins').textContent=g.cash;$('coins').prepend(pic(30,30,(x,y)=>Art.coin(x,y,14)))
@@ -2944,21 +3376,40 @@ function hud(){
       $('early').innerHTML=(g.family?'准备好了 · 开战 +':'<small>'+Math.ceil(g.prep)+'s</small> 立即出怪 +')+g.bonus()
       $('early').append(goldPic())
     }else{
-      $('upcoming').textContent=ready?'待战':w===g.map.waves.length?'终波来袭':'下一波'
       const preview=g.map.waves[Math.min(ready?w-1:w,g.map.waves.length-1)]
-      for(const k of preview.kinds)$('upcoming').append(k==='b'?pic(42,44,(x,y)=>Story.boss(preview.boss||g.map.boss,x,y+4,.51)):avatar(k,39))
+      const upcoming=$('upcoming')
+      if(!ready&&w===g.map.waves.length){
+        upcoming.textContent=g.endless?'首领波':'最终波'
+        upcoming.append(pic(45,46,(x,y)=>Story.boss(preview.boss||g.map.boss,x,y+4,.52)),document.createElement('span'))
+      }else{
+        upcoming.textContent=ready?'待战':'下一波'
+        for(const k of preview.kinds){
+          const size=preview.kinds.length>=5?34:39
+          upcoming.append(preview.scout&&k==='n'?pic(41,41,(x,y)=>Story.scout(preview.scout,x,y+3,.60)):k==='b'?pic(size,size+2,(x,y)=>Story.boss(preview.boss||g.map.boss,x,y+3,size/79)):avatar(k,size))
+        }
+      }
     }
   }
-  const target=g.focus,t=choice?.tower
+  if(!ready&&w===g.map.waves.length){
+    const counter=$('upcoming').lastElementChild,text='场上 '+g.mobs.length+' 只'
+    if(counter&&counter.textContent!==text)counter.textContent=text
+  }
+  const target=g.focus,t=choice?.tower,alert=battleHint(boss)
   let text
   if(choice){
     text=t?towers[t.type].name+' Lv.'+t.level+(t.level<3?'　实线为当前射程，虚线为升级后射程':'　已满级'):'点选建造 · '+towers[choice.preview].name+'　'+towers[choice.preview].desc
+    if(g.shoal(choice.x,choice.y))text='<b>浅滩塔位</b>　涨潮时攻速提高 35%'
   }else if(armed>=0)text='<b>'+towers[armed].name+'</b> '+towers[armed].desc
+  else if(alert)text=alert
   else if(g.paused)text='<b>已暂停</b>  可建塔、升级或点选集火'
-  else if(target)text='<b>集火'+(Orchard.bosses[target.boss]||props[target.kind]||foes[target.kind])[0]+'</b> '+(g.towers.some(v=>dist(v,target)<=range(v))?'再点一次取消':'暂时没有炮塔能打到')
+  else if(target?.kind==='I'&&g.linked(target).length)text='<b>集火糖冰</b>　碎裂时，附近糖冰会失去一半耐久'
+  else if(target)text='<b>集火'+(Orchard.scouts[target.scout]||(Orchard.bosses[target.boss]||props[target.kind]||foes[target.kind])[0])+'</b> '+(g.towers.some(v=>dist(v,target)<=range(v))?'再点一次取消':'暂时没有炮塔能打到')
   else if(g.family&&ready)text='一人负责建塔，一人施放魔法。准备好再开战'
-  else if(g.towers.some(t=>t.bubble>g.time))text='点破困住炮塔的蓝色泡泡'
-  else if(!g.towers.length||g.wave===0||g.map.i===5)text=g.map.tip
+  else if(boss?.scout)text=boss.scout==='snow'?'戴毛线帽的先锋会冲刺，出现橙圈时点它':'泡泡兵来了，点破困塔的泡泡就能反击'
+  else if(boss&&g.map.i>=4)text='<b>首领出现</b>　点它集火，也要留意前方的小怪'
+  else if(g.map.tides.length&&g.highTide)text='<b>涨潮中</b>　浅滩无法建塔，浅滩塔攻速提高 35%'
+  else if(g.map.alt&&g.wave>=4&&!ready)text=g.incoming()?'双路夹击，金色箭头指示下一个入口':'本波已出齐，留意冲到前方的小怪'
+  else if(!g.towers.length||g.wave===0||g.map.i===5||g.map.i>=4&&g.wave<3)text=g.map.tip
   else if(ready)text=g.map.tip
   else text='点怪物或障碍物集火，再点一次取消'
   if(lastTip!==text){$('tip').innerHTML=text;lastTip=text}
@@ -3021,9 +3472,9 @@ function tap(x,y){
   const mobPoint={x:u-.5,y:v-.5}
   let hit=null,best=Infinity
   if(g.map.road.has(Orchard.key(p.x,p.y)))for(const m of g.mobs){
-    const d=dist(m,mobPoint),radius=m.kind==='b' ? .57 : .47
+    const d=dist(m,mobPoint),radius=m.boss||m.scout ? .59 : .47
     if(d>radius)continue
-    const score=d/radius-(m===g.focus ? .45 : m.kind==='b' ? .28 : 0)
+    const score=d/radius-(m.charge>0 ? .55 : m===g.focus ? .45 : m.boss||m.scout ? .28 : 0)
     if(score<best){hit=m;best=score}
   }
   if(armed>=0){
@@ -3103,19 +3554,64 @@ function skills(){
     b.disabled=!!cd||g.paused||g.prep>0||g.status!=='play'||!g.mobs.length||(i===2&&g.hp>=10)
   })
 }
-function stageInfo(){
-  const info=$('stageInfo'),b=g.mobs.find(m=>m.boss)
-  $('tally').hidden=!!(b||g.map.tides.length||g.endless||g.map.alt)
-  if((choice&&!view.wings)||(!b&&!g.map.tides.length&&!g.endless&&!g.map.alt)){info.hidden=true;return}
-  info.hidden=false
-  let html
+function stageInfo(b){
+  const info=$('stageInfo'),time=g.time
+  let html='',kind=''
   if(b){
-    const tag=b.shell>0?'冰甲':b.guard>g.time?'硬壳':b.phase>1?(b.boss==='snow'&&b.phase===2?'已破甲':'加速中'):'首领'
-    html='<span>'+tag+'</span>'+Orchard.bosses[b.boss][0]+'<div class="hpbar"><i style="width:'+Math.ceil(100*b.hp/b.max)+'%"></i></div>'
-  }else if(g.map.tides.length)html=(g.highTide?'涨潮':'退潮')+'<span>'+Math.ceil((g.highTide?16:10)-g.time%16)+' 秒后'+(g.highTide?'退潮':'涨潮')+'</span>'
-  else if(g.map.alt)html='下一只<span>'+(g.nextLane%2?'下方入口':'上方入口')+'</span>'
-  else html='最高 '+book.record+' 波<span>'+g.perks.reduce((a,b)=>a+b,0)+' 份祝福</span>'
+    const shell=b.shell>0,charge=b.charge>0
+    let tag=b.scout?'先锋':'首领',fraction=b.hp/b.max,label='生命'
+    kind='boss'
+    if(shell){
+      kind='shell';label=tag='冰甲'
+      fraction=b.shell/Math.round(b.max*.16)
+    }else if(charge){
+      kind='charge';tag='蓄力 '+(Math.ceil(10*b.charge)/10).toFixed(1)+' 秒'
+    }else if(b.stunned>time){kind='stun';tag='已打断'}
+    else if(b.boss==='snow'&&b.phase===4)tag='已破招'
+    else if(b.boss==='snow'&&b.phase===2)tag='已破甲'
+    else if(b.marked&&g.towers.includes(b.marked))tag='瞄准中'
+    else if(b.guard>time)tag='硬壳'
+    else if(b.phase===3||b.phase===2&&b.boss==='pine')tag='加速中'
+    const value=Math.min(100,Math.ceil(100*fraction))
+    const name=Orchard.scouts[b.scout]||Orchard.bosses[b.boss][0]
+    const short=view.wings&&view.rail<385?({snow:'雪团王',crab:'寄居蟹',pine:'松果王'})[b.boss]||name:name
+    html='<span>'+tag+'</span><b>'+short+'</b><div class="hpbar" role="meter" aria-label="'+name+label+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+value+'"><i style="width:'+value+'%"></i></div>'
+  }else if(g.map.tides.length){
+    const left=Math.ceil((g.highTide?16:10)-time%16)
+    html=(g.highTide?'涨潮':'退潮')+'<span>'+left+' 秒后'+(g.highTide?'退潮':'涨潮')+'</span>'
+    kind=left<=3?'soon':'tide'
+  }else if(g.map.jumps.length){
+    html=g.map.jumps.length+' 对旋涡<span>出口增伤 3 秒</span>'
+  }else if(g.map.i===7){
+    const n=g.items.filter(p=>p.kind==='I').length
+    const linked=g.focus?.kind==='I'?g.linked(g.focus).length:0
+    html=n?'糖冰 × '+n+'<span>'+(linked?'能震裂 '+linked+' 块':'太阳花双倍')+'</span>':'糖冰已清<span>塔位已腾出</span>'
+  }else if(g.map.alt){
+    const next=g.incoming()
+    html=next?(next.alt?'下路':'上路')+'<span>'+(next.kind==='b'?'首领':foes[next.kind][0])+(next.pair?' · 成对':'')+'</span>':'本波已出齐<span>守住汇合点</span>'
+  }else if(g.endless)html='最高 '+book.record+' 波<span>'+g.perks.reduce((a,b)=>a+b,0)+' 份祝福</span>'
+  $('tally').hidden=!!html
+  info.hidden=!html||!!(choice&&!view.wings)
+  info.classList.toggle('meter',!!b)
+  if(info.dataset.kind!==kind)info.dataset.kind=kind
   if(info.dataset.value!==html){info.innerHTML=html;info.dataset.value=html}
+}
+function battleHint(b){
+  if(!b)return ''
+  if(b.boss==='snow'||b.scout==='snow'){
+    const enemy=b.scout?'雪原先锋':'雪团王'
+    if(b.charge>0)return g.focus===b?'<b>保持集火</b>　就要打断冲刺了！':'<b>点'+enemy+'</b>　持续集火打断冲刺'
+    if(b.stunned>g.time)return '<b>打断成功</b>　趁它晕眩集中火力'
+    if(b.shell>0)return '<b>击碎冰甲</b>　留意跟在身后的四只小雪团'
+    if(b.phase===2)return '生命剩三成时，点雪团王集火打断冲刺'
+    if(b.phase===3)return '<b>'+enemy+'在冲刺</b>　用冰星塔减速'
+  }
+  if(b.boss==='crab'||b.scout==='crab'){
+    if(b.returnShot&&g.paused)return '已救出炮塔，点「继续」反击'
+    if(g.towers.some(t=>t.bubble>g.time))return '<b>点破泡泡</b>　救出炮塔，反击'+(b.scout?'泡泡兵':'寄居蟹')
+    if(b.marked&&g.towers.includes(b.marked)&&g.iceUntil<=g.time)return '<b>泡泡要来了</b>　留意蟹钳标出的炮塔'
+  }
+  return ''
 }
 function draft(picks){
   modal('draft','守住第 '+g.wave+' 波','<p>挑一份祝福，效果持续到本局结束</p><div id="blessings" class="cards triple"></div>')
@@ -3177,23 +3673,41 @@ function preview(){
   const leader=g.map.waves.slice(w-1).find(v=>v.kinds.includes('b'))?.boss||g.map.boss
   const [name,desc]=Orchard.bosses[leader]
   modal('waves','波次预览','<div class="wave-grid"></div><p>'+g.map.tip+'<br><b>'+name+'</b> · '+desc+' 漏过损失 4 点。</p>')
-  g.map.waves.forEach(({kinds,units,boss},i)=>{
+  g.map.waves.forEach(({kinds,units,boss,scout},i)=>{
     if(g.endless&&i<g.map.waves.length-10)return
     const v=document.createElement('div');v.className=i+1===w?'current':i+1<w?'past':''
+    if(kinds.includes('b'))v.classList.add('leader')
     v.innerHTML='<b>'+num(i)+'</b>';v.title=kinds.map(k=>foes[k][0]+' × '+units.filter(u=>u===k).length).join('　')
+    if(scout){
+      v.classList.add('scout')
+      v.title+='　含'+Orchard.scouts[scout]
+      v.append(pic(33,34,(x,y)=>Story.scout(scout,x,y+2,.48)))
+    }
     for(const k of kinds)v.append(k==='b'?pic(31,34,(x,y)=>Story.boss(boss||g.map.boss,x,y+3,.4)):avatar(k,30))
     const count=document.createElement('small');count.textContent=units.length+' 只';v.append(count)
     $('panel').querySelector('.wave-grid').append(v)
   })
 }
+function highlight(){
+  const h=g.highlights
+  switch(g.map.i){
+    case 4:return h.boost?'浅滩加速开火 '+h.boost+' 次':'退潮时在浅滩建塔可加速'
+    case 5:return '旋涡出口击退 '+h.exit+' 只'
+    case 6:return h.returns?'泡泡反击 '+h.returns+' 次':'点破困塔的泡泡可反击'
+    case 7:return '连带震裂糖冰 '+h.thaw+' 次'
+    case 8:return '上路 '+h.lanes[0]+' 只　下路 '+h.lanes[1]+' 只'
+    case 9:return h.finalStop?'成功打断雪团王冲刺':h.stops?'打断先锋冲刺 '+h.stops+' 次':'橙圈亮起时集火可打断冲刺'
+    default:return ''
+  }
+}
 function result(won){
   const r=g.result,advance=won&&g.mode==='classic'&&selected<9
-  const extra=g.mode!=='classic'
+  const extra=g.mode!=='classic',detail=highlight()
   if(g.endless)book.best(g.cleared)
   modal('result',g.endless?'永夜花园 · 守住 '+g.cleared+' 波':won?selected===9?'极光下的胜利！':'守卫成功！':'萝卜需要支援',
     '<div id="laurel"></div><p>'+(g.endless?'':'第 '+num(selected)+' 关　')+g.map.name+'　·　剩余生命 '+g.hp+' / 10</p>'+
-    '<p class="result-stat">击退 '+g.kills+' 只　·　最高 '+g.bestCombo+' 连击'+(g.endless?'　·　最佳 '+book.record+' 波':'')+'</p>'+
-    (extra?'<p>'+book.name+' · '+(g.endless?'每十波可以再选一份祝福。':'经典关卡的星级和勋章保持不变。')+'</p>':won?'<div class="row"><div class="badge '+(r.gold?'':'off')+'">金萝卜'+(r.gold?' ✓':' · 满血')+'</div><div class="badge '+(r.clear?'':'off')+'">全清道具'+(r.clear?' ✓':' · 剩 '+g.items.length)+'</div></div>':'<p>在弯道放冰星塔和太阳花，试试让怪物多吃几轮伤害。</p>')+
+    '<p class="result-stat">击退 '+g.kills+' 只　·　最高 '+g.bestCombo+' 连击'+(g.endless?'　·　最佳 '+book.record+' 波':detail?'　·　<b>'+detail+'</b>':'')+'</p>'+
+    (extra?'<p>'+book.name+' · '+(g.endless?'每十波可以再选一份祝福。':'经典关卡的星级和勋章保持不变。')+'</p>':won?'<div class="row"><div class="badge '+(r.gold?'':'off')+'">金萝卜'+(r.gold?' ✓':' · 满血')+'</div><div class="badge '+(r.clear?'':'off')+'">全清道具'+(r.clear?' ✓':' · 剩 '+g.items.length)+'</div></div>':'<p>'+(selected>=4?g.map.tip:'在弯道放冰星塔和太阳花，试试让怪物多吃几轮伤害。')+'</p>')+
     (discovery?'<p class="award">'+discovery.trim()+'</p>':'')+
     (unavailable?'<p>本次进度仅保留在当前页面</p>':'')+
     '<div class="row buttons"><button class="nav" id="home">选关</button><button class="'+(advance?'nav':'honey')+'" id="again">再来一次</button>'+(advance?'<button id="advance" class="honey">下一关 '+icon('right')+'</button>':'')+'</div>')
