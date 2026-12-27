@@ -19,14 +19,16 @@ const YiluBank=(()=>{
   received[id]=Math.max(n,received[id]||0);
   for(const f of listeners)f();
  }
- async function progressBytes(res,id){
-  if(!res.body?.getReader||!bootPacks.includes(id))return res.arrayBuffer();
+ async function progressBytes(res,id,progress){
+  if(!res.body?.getReader||(!progress&&!bootPacks.includes(id)))return res.arrayBuffer();
   const reader=res.body.getReader(),bytes=new Uint8Array(descriptor[id][2]);let at=0;
   try{
    while(true){
     const part=await reader.read();if(part.done)break;
     if(at+part.value.length>bytes.length)throw Error('Unexpected pack size');
-    bytes.set(part.value,at);at+=part.value.length;report(id,at);
+    bytes.set(part.value,at);at+=part.value.length;
+    if(part.value.length)progress?.();
+    if(bootPacks.includes(id))report(id,at);
    }
    if(at!==bytes.length)throw Error('Incomplete scenery');
    return bytes.buffer;
@@ -51,9 +53,9 @@ const YiluBank=(()=>{
   const timer=setTimeout(()=>resolve(null),ms);
   p.then(r=>{clearTimeout(timer);resolve(r)},()=>{clearTimeout(timer);resolve(null)});
  });}
- async function unpack(res,id){
+ async function unpack(res,id,progress){
   if(!res.ok||res.redirected)throw Error('Missing '+id);
-  const b=await progressBytes(res,id);
+  const b=await progressBytes(res,id,progress);
   if(b.byteLength!==descriptor[id][2])throw Error('Media length '+id);
   if(window.crypto?.subtle){
    const raw=new Uint8Array(await crypto.subtle.digest('SHA-256',b));
@@ -81,10 +83,23 @@ const YiluBank=(()=>{
   const old=attempts[id]===1?await timeout((async()=>{const c=await cache();if(!c)return;return c.match(key)})(),55):null;
   if(old)try{await unpack(old,id);return 'local-cache';}catch{}
   const controller=typeof AbortController==='function'?new AbortController():null;
-  const timer=controller?setTimeout(()=>controller.abort(),21000):null;
+  // Abort an idle connection only. Healthy streams on slow cellular links can take
+  // longer than 21 seconds. Use one timer per request, not a timer for every chunk.
+  const limit=21000;
+  let last=performance.now(),timer=null;
+  const progress=()=>{last=performance.now()};
+  const check=()=>{
+   const remaining=limit-(performance.now()-last);
+   if(remaining<=0)controller.abort();else timer=setTimeout(check,Math.ceil(remaining));
+  };
+  if(controller)timer=setTimeout(check,limit);
   try{
    const res=await fetch(key,{mode:'same-origin',redirect:'error',credentials:'omit',cache:attempts[id]>1?'reload':'force-cache',priority,signal:controller?.signal});
-   const data=await unpack(res,id);
+   progress();
+   if(controller&&!res.body?.getReader){
+    clearTimeout(timer);timer=setTimeout(()=>controller.abort(),120000);
+   }
+   const data=await unpack(res,id,progress);
    // No awaited writes in the render path. Storage denial, quota and private mode are all optional.
    cache().then(c=>c?.put(key,new Response(data,{headers:{'Content-Type':'application/javascript'}}))).catch(()=>{});
    return 'fetch';
