@@ -155,6 +155,6 @@ window.BOX_CATALOG = [
     "entry": "index.html",
     "cover": "games/i6-escape/cover.webp",
     "coverWide": "games/i6-escape/cover-wide.webp",
-    "coverRev": "959b876645bafe1d"
+    "coverRev": "9623f8994d8b43a4"
   }
 ];
