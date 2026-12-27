@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#111f3c">
-<title>保卫小萝卜 V2.2 · 月湾与极光</title>
+<title>保卫小萝卜 V2.3 · 首领大作战</title>
 <style>
 * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
 :root { background:#11203d; color:#fff6d9; font:700 20px/1.3 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; color-scheme:dark }
@@ -98,7 +98,7 @@ footer { text-align:center; position:absolute; width:100%; bottom:8px; color:#d5
 #panel .buttons .honey { margin-bottom:6px }
 @media (prefers-reduced-motion:no-preference){
   #panel { animation:appear .17s ease-out }
-  @keyframes appear { from { opacity:.15; transform:translate(-50%,-46%) scale(.96) } }
+  @keyframes appear { from { opacity:.15; transform:translate(-50%,calc(-50% + 7px)) } }
 }
 .wave-grid small { white-space:nowrap; margin-left:5px; color:#cee3e8; font-size:14px }
 
@@ -439,6 +439,138 @@ body.folded.family #tip { right:448px; left:235px }
 
 
 </style>
+<style>
+/* The game scales from a 720-unit scene. All added actions respect the
+   measured CSS-pixel hit minimum, including the compact dashboard. */
+#map .ticket {
+  position:absolute; top:104px; min-height:max(78px,var(--touch)); gap:3px;
+  padding:0 14px 0 2px; border:2px solid #ffc990ba; border-radius:31px;
+  color:#fff1bb; background:linear-gradient(123deg,#75465c,#482f55 70%);
+  box-shadow:inset 0 2px #fff6c323,0 5px #0c172eba,0 10px 17px #06132844;
+  line-height:1.38; font-size:21px; letter-spacing:1px
+}
+.ticket span { text-align:left }
+.ticket small { color:#ffdfb2; display:block; font-size:16px; font-weight:650; letter-spacing:0 }
+.ticket svg { width:21px; margin-left:5px; color:#ffe495 }
+#map #quests { left:19px }
+#map #travel { right:19px; background:linear-gradient(124deg,#1e737a,#143556); border-color:#87e3ce }
+#travel small,#travel svg { color:#affce9 }
+#map .ticket:hover { border-color:#fff9ae }
+.panoramic #map .ticket { top:20px }
+.panoramic #map #quests { left:calc(var(--bleed) + 495px) }
+.panoramic #map:has(#leave[hidden]) #quests { left:calc(var(--bleed) + 315px) }
+.panoramic #map #travel { right:calc(var(--bleed) + 391px) }
+body.low #chapter { top:165px }
+/* A single, stable one-tap boss action by the left edge, off the path. */
+#aimKey,#challenge {
+  position:absolute; left:22px; top:368px; width:128px; min-height:max(116px,var(--touch));
+  border:2px solid #e5c99f; box-shadow:0 4px #0b142f, inset 0 3px #ffe9c424;
+  background:linear-gradient(152deg,#924e65,#412b4b); border-radius:32px;
+  font-size:19px; color:#ffeac3; flex-direction:column; gap:2px; padding:4px 0 9px
+}
+#aimKey.active { border-color:#ff9c98; color:#fff4db; background:linear-gradient(150deg,#b7434d,#683144) }
+#aimKey.rescue,.wide #orders button.rescue { border-color:#a7fffc; background:linear-gradient(150deg,#23749c,#303b7b); color:#fff }
+#challenge { right:22px; left:auto; top:278px; min-height:141px; gap:0;
+  background:linear-gradient(150deg,#285877eb,#10233ff5); border-color:#8ad9d6a8; padding-block:4px 10px }
+#challenge b { font-size:18px; line-height:1.4 }
+#challenge span { color:#c6fafa; line-height:1.4; font-size:17px; font-variant-numeric:tabular-nums }
+#challenge[data-state=met] { border-color:#ffda76; background:linear-gradient(150deg,#207466ee,#173a50) }
+#challenge[data-state=met] span { color:#ffde80 }
+#challenge[data-state=missed] { border-color:#829db7 }
+#challenge[data-state=missed] span { color:#bfd9e5 }
+body:not(.wide):not(.folded) #stageInfo.meter { top:251px; width:128px; left:22px; padding:14px 6px; gap:7px }
+body:not(.wide) #stageInfo.meter b { font-size:18px }
+body:not(.wide) #stageInfo.meter span { font-size:17px }
+#vignette { position:absolute; z-index:5; width:880px; height:600px; top:60px;
+  left:calc(320px + var(--bleed)*.5); transform:translateX(-50%); pointer-events:none }
+.panoramic #panel { left:calc(960px - var(--bleed)*.5) }
+.panoramic #veil { background:linear-gradient(105deg,#050f29dd,#09182bd9 44%,#020b1fbb) }
+.panoramic #panel.collection { width:962px }
+#panel.quests,#panel.trips { width:888px; padding:23px 27px 21px }
+#panel.travel { width:728px; padding:30px 30px 42px }
+#panel.quests h2,#panel.trips h2 { margin-bottom:20px }
+#panel.quests #regions { gap:16px; margin:0 0 15px }
+#panel #regions button { width:226px; min-height:max(60px,var(--touch)); font-size:21px }
+#goals,#runs { display:grid; gap:9px; margin:10px 0 14px }
+#runs { margin:21px 0 }
+#panel .goal {
+  display:flex; width:100%; min-height:max(83px,var(--touch)); gap:14px;
+  padding:0 15px 0 20px; border-radius:26px; border:2px solid #70acc37a;
+  background:linear-gradient(123deg,#244e66,#132740 85%); text-align:left;
+  font-size:22px; color:#ffe8ae; box-shadow:0 3px #0a1a30, inset 0 2px #d2f9ff0e
+}
+#panel .goal:disabled { filter:saturate(.45) brightness(.84) }
+#panel .goal:hover:not(:disabled) { border-color:#ffdd94 }
+#panel .goal>b { font-variant-numeric:tabular-nums; color:#95dadb }
+#panel .goal>span { display:flex; align-items:center; gap:5px; font-size:18px }
+#panel .goal .mission { flex:1; flex-direction:column; align-items:flex-start; line-height:1.36; gap:3px }
+#panel .goal .mission b { font-size:22px }
+#panel .goal .mission b small { font-size:16px; color:#9fcbde; margin-left:17px }
+#panel .mission>small { font-size:17px; font-weight:600; color:#def3ff }
+#panel .goal strong { display:flex; align-items:center; gap:4px; font-size:18px; color:#ffe6a3; min-width:88px; justify-content:center }
+#panel .goal strong svg { width:19px }
+#panel .goal.met { background:linear-gradient(130deg,#2c7067,#14384d) }
+#panel .goal.met strong { color:#9dffdf }
+#panel .trophy.pending { opacity:.57; filter:grayscale(.95) }
+#panel .trophy { font-size:17px; gap:2px; color:#ffdf87 }
+#panel.quests p,#panel.trips p { margin:0; font-size:18px; line-height:1.58 }
+#panel #pager { gap:54px; margin-bottom:13px }
+#panel #pager button { font-size:18px }
+#runCard { display:flex; align-items:center; gap:18px; justify-content:center; margin:26px auto 20px;
+  padding:12px; background:linear-gradient(140deg,#18445aa1,#0e223f); border-radius:32px; border:2px solid #55879c88 }
+#runCard div { text-align:left }
+#runCard h3 { margin:7px 0; color:#ffe693; font-size:31px }
+#runCard span { display:flex; align-items:center; gap:7px; color:#bde2ef; font-size:19px; margin:3px 0 }
+#panel.travel .buttons { margin-top:28px }
+#panel.dress { width:870px; padding:24px 30px }
+#outfits { gap:11px; margin:18px 0 12px }
+#outfits .costume { min-height:143px; padding:2px 3px 8px; line-height:1.13 }
+#outfits .costume b { font-size:20px }
+#outfits canvas { width:91px!important; height:89px!important }
+#outfits .costume small { font-size:16px; line-height:1.5 }
+#panel.dress p { margin:5px 0 }
+#panel.waves { width:884px; padding:25px 26px }
+.wave-grid .lesson { background:linear-gradient(110deg,#2c777b,#214363); color:#fff4c9 }
+#panel.waves .wave-grid { margin:15px 0 }
+#panel.waves p { margin:7px 0 0 }
+#panel .goalLine { display:flex; justify-content:center; align-items:center; gap:18px; padding:11px 16px;
+  border-radius:19px; background:#122440d4; color:#d9f0fa; margin:10px 0 3px; font-size:18px }
+#panel .goalLine b { font-weight:850; color:#ffdd8e; letter-spacing:.6px }
+#panel .goalLine.success { background:#204d51; color:#adffe3 }
+#panel.result { width:703px; padding:24px 28px 28px }
+#panel.result .seals { margin:12px 0 11px; gap:11px }
+#panel.result .badge { flex:1; border:1px solid #698c9766; background:linear-gradient(150deg,#18435d,#102642); padding:6px 10px; gap:8px }
+#panel.result .badge.off { opacity:.76 }
+#panel.result .badge small { display:block; font-size:15px; line-height:1.33; color:#daf3ee; margin-top:2px }
+#panel.result #laurel { height:153px }
+#panel.result #laurel canvas { width:351px!important; height:153px!important }
+#panel.result p { line-height:1.4; margin:6px 0; font-size:18px }
+#panel.result .advice { font-size:18px; color:#ffdda6; padding-top:3px }
+#panel.result .award { font-size:17px }
+#panel.result .buttons { margin-top:19px }
+#panel.result .buttons button { min-width:138px; font-size:22px; min-height:max(69px,var(--touch)) }
+body.low #panel.quests h2,body.low #panel.trips h2 { margin-bottom:29px }
+.blueprint.recommended::after,#wheel .recommended::after {
+  position:absolute; top:6px; right:7px; content:"★"; display:grid; place-items:center; font-size:21px;
+  color:#ffe477; line-height:1; text-shadow:0 1px 2px #8c4820,0 0 12px #ffcd63ad
+}
+#wheel button.recommended,.wide #shelf button.recommended { border-color:#ffe17c; box-shadow:0 0 0 2px #ffdc8350,0 4px #0e1f3c,inset 0 0 20px #fff48426 }
+#shelf .blueprint { position:relative }
+#panel.settings .pref { padding-block:13px }
+body.low #panel.settings .pref { padding-block:10px }
+#panel.settings { padding-block:24px }
+#panel.settings p { line-height:1.46 }
+
+#runCard span svg { width:27px; height:27px; flex:none }
+#runCard span { white-space:nowrap }
+
+#panel .wave-grid .lesson em { font-size:15px; color:#aeffdf; font-style:normal; margin-left:7px; font-weight:850; white-space:nowrap }
+#panel .wave-grid .lesson canvas { width:25px!important; height:28px!important }
+#panel .wave-grid .lesson { padding-inline:5px }
+#panel .wave-grid .lesson b { margin-right:4px }
+
+
+</style>
 </head>
 <body>
 <canvas id="base" aria-hidden="true"></canvas>
@@ -456,6 +588,8 @@ body.folded.family #tip { right:448px; left:235px }
       <button class="round" id="full" aria-label="切换全屏"></button>
     </div>
     <div id="chapter"></div>
+    <button id="quests" class="ticket" aria-label="挑战手册"></button>
+    <button id="travel" class="ticket" hidden></button>
     <button id="prev" class="round arrow" aria-label="上一章"></button>
     <button id="next" class="round arrow" aria-label="下一章"></button>
     <div id="levels"></div>
@@ -486,6 +620,8 @@ body.folded.family #tip { right:448px; left:235px }
     </aside>
     <div id="assist" hidden></div>
     <div id="stageInfo" hidden></div>
+    <button id="aimKey" hidden></button>
+    <button id="challenge" hidden></button>
     <div id="wheel" hidden></div>
     <div id="bottom">
       <div id="levelName"></div>
@@ -496,6 +632,7 @@ body.folded.family #tip { right:448px; left:235px }
   </section>
   <div id="notice" role="status" hidden></div>
   <div id="veil" hidden></div>
+  <div id="vignette" hidden aria-hidden="true"></div>
   <section id="panel" hidden role="dialog" aria-modal="true"></section>
   <footer>仅限驻车或副驾/后排体验</footer>
 </main>
@@ -505,12 +642,12 @@ body.folded.family #tip { right:448px; left:235px }
 (function (root) {
 'use strict'
 const towers = [
-  {name:'瓶子炮',desc:'快速点射，满级给邻塔加速',color:'#75e8ad',cost:[65,80,120],atk:[13,24,40],cd:[.37,.32,.26],range:[2.35,2.65,2.95]},
-  {name:'冰星塔',desc:'冰晶群冻，减速 40% 到 55%',color:'#8ae7ff',cost:[95,115,155],atk:[10,19,33],cd:[1.12,1,.88],range:[2.25,2.55,2.85],slow:[.4,.48,.55]},
-  {name:'风扇塔',desc:'直线穿透，适合长直道',color:'#96eedd',cost:[110,130,165],atk:[24,43,70],cd:[.9,.8,.7],range:[3,3.35,3.7]},
-  {name:'太阳花',desc:'全圈灼烧，擅长清障',color:'#ffc760',cost:[125,150,200],atk:[22,40,66],cd:[.97,.89,.8],range:[1.7,1.98,2.26]},
-  {name:'毒菇塔',desc:'持续毒伤，削甲并提高受伤',color:'#dfadff',cost:[100,125,160],atk:[15,27,45],cd:[.82,.72,.62],range:[2.6,2.9,3.2]},
-  {name:'火箭塔',desc:'远程爆破，溅射一群目标',color:'#ff9778',cost:[160,190,245],atk:[53,96,159],cd:[1.55,1.4,1.25],range:[3.9,4.35,4.8]}
+  {name:'瓶子炮',desc:'满级为异种邻塔加速 16%',color:'#75e8ad',cost:[65,80,120],atk:[13,23,35],cd:[.37,.335,.29],range:[2.35,2.65,2.95]},
+  {name:'冰星塔',desc:'群体减速，可配合火箭冰爆',color:'#8ae7ff',cost:[95,115,155],atk:[11,20,34],cd:[1.12,1,.88],range:[2.25,2.55,2.85],slow:[.4,.48,.55]},
+  {name:'风扇塔',desc:'沿直线贯穿怪物和障碍物',color:'#96eedd',cost:[110,130,165],atk:[25,45,72],cd:[.9,.8,.7],range:[3,3.35,3.7]},
+  {name:'太阳花',desc:'周围清障更快，糖冰双倍伤害',color:'#ffc760',cost:[125,150,200],atk:[22,40,66],cd:[.97,.89,.8],range:[1.7,1.98,2.26]},
+  {name:'毒菇塔',desc:'持续削甲，毒伤能穿透硬壳',color:'#dfadff',cost:[100,125,160],atk:[15,27,45],cd:[.82,.72,.62],range:[2.6,2.9,3.2]},
+  {name:'火箭塔',desc:'引爆减速目标，冰爆增伤 35%',color:'#ff9778',cost:[160,190,245],atk:[53,96,159],cd:[1.55,1.4,1.25],range:[3.9,4.35,4.8]}
 ]
 const foes = {
   n:['团团怪',1,1,7,1], f:['飞毛腿',.73,1.62,7,1], a:['铁甲怪',1.65,.78,12,2],
@@ -555,7 +692,36 @@ const escorts=[
   ['ansfbnafsnna',.88],['nfbsnfnna',1.14],['anfsnbfsanfa',.77]
 ]
 const scouts={crab:'泡泡兵',snow:'雪原先锋'}
-const rules={tide:1.35,eddy:1.35,wetTime:3,thaw:2.3,warning:1.65,bounce:.045,charge:3.6,lock:1.15}
+const rules={tide:1.35,eddy:1.35,wetTime:3,thaw:2.3,warning:1.65,bounce:.062,charge:3.6,lock:1.15}
+// A challenge is earned with a classic victory. The counters use gameplay
+// events, not the installed towers at the end, so selling cannot erase a cost.
+const missions=[
+  ['宝箱开路','第 3 波结束前，打开 1 个宝箱','先在宝箱旁造太阳花，再点箱子集火。',1,3],
+  ['精打细算','前 4 波花钱建塔不超过 4 座','升级不占名额。宝箱赠塔也不计入。',4,4],
+  ['顺风一排','一道风刃击中 4 个目标','沿直道发射。怪物和障碍都算。',4],
+  ['冰星追风','用冰星减速 8 只飞毛腿','在长弯前放冰星塔，让后排火箭接力。',8],
+  ['借潮生辉','浅滩上的炮塔趁涨潮开火 18 次','退潮时选蓝色浅滩，瓶子炮能快速积累次数。',18],
+  ['旋涡伏击','击退 4 只刚穿过旋涡的怪物','出口有 3 秒易伤。用冰星留住它们，再用火箭引爆。',4],
+  ['破壳回击','点破泡泡，反击寄居蟹 2 次','只计算终波首领。暂停时也能解救。',2],
+  ['冰糖连响','引发 3 次糖冰连锁震裂','集火相连的糖冰，用太阳花同时融冰。',3],
+  ['一炮双路','一枚火箭同时击中两路怪物','汇合口放冰星塔，等两路靠拢再用火箭。',1],
+  ['极光破招','在终波打断雪团王的冲刺','看见橙圈后点雪团王，持续集火 1.15 秒。',1]
+]
+function objective(g){
+  const i=g.map.i, [name,goal,hint,target,limit]=missions[i]
+  const h=g.highlights,stats=g.stats
+  const value=[stats.chests,stats.opening,stats.pierce,stats.sprinters,h.boost,h.exit,stats.counters,h.thaw,stats.cross,+h.finalStop][i]
+  const met=i===1?g.cleared>=4&&value<=target:value>=target
+  const missed=i===1?value>target:!!limit&&g.cleared>=limit&&!met
+  return {name,goal,hint,target,limit,met,missed,value}
+}
+// Extra formations keep the same wave counts. A visual cue in the preview
+// marks a good place to try the lesson, even if the player skips the bonus.
+const lessons=[
+  [2,'nnnfn','宝箱开路'],[3,'annan','铁甲成对'],[4,'nnnnnnnf','一字长队'],[5,'fnffnffn','快腿接力'],
+  [4,'nnaafnn','潮汐护卫'],[6,'afnnfaan','出口伏击'],[5,null,'泡泡演练'],[4,'snnssfn','分裂成群'],
+  [4,'nnffnnaann','两路汇合'],[5,null,'冲刺演练']
+]
 function wave(code,w,i) {
   if(i>=4&&code==='b'){
     const [line,interval]=escorts[i-4],units=[...line]
@@ -567,11 +733,38 @@ function wave(code,w,i) {
   if(code==='b') units.splice(Math.floor(count*.58),0,'b')
   return {units,interval:Math.max(.46,.93-w*.025-i*.024), kinds:[...new Set(units)]}
 }
+// Opening book. Each line is an optional order of three legal purchases.
+// The mark disappears as soon as the player chooses a different strategy.
+const plans=[
+  [[4,2,3],[2,2,0],[8,4,0]], [[1,4,3],[4,2,0],[7,3,4]],
+  [[2,2,2],[7,2,1],[10,4,0]], [[3,2,1],[3,3,5],[8,4,0]],
+  [[2,3,0],[2,5,3],[9,4,5]], [[1,1,1],[4,5,5],[3,2,2]],
+  [[3,5,3],[3,2,4],[9,3,2]], [[3,4,3],[4,4,2],[6,2,4]],
+  [[8,2,5],[7,4,1],[5,3,2]], [[3,2,4],[8,2,1],[9,3,5]]
+]
+const longPlans=[
+  [[4,2,3],[2,2,0],[14,4,0]], [[1,4,3],[4,2,0],[14,2,4]],
+  [[2,2,2],[7,2,1],[13,4,0]], [[3,2,1],[3,3,5],[10,2,0]],
+  [[2,3,0],[2,5,3],[13,4,5]], [[1,1,1],[4,5,5],[15,3,2]],
+  [[3,5,3],[3,2,4],[10,4,2]], [[3,4,3],[9,5,1],[11,4,5]],
+  [[9,2,5],[8,2,1],[12,3,2]], [[3,2,4],[6,4,1],[9,2,5]]
+]
+function suggest(g){
+  if(g.endless||g.cleared>=3||g.stats.opening>=3||g.status!=='play')return null
+  const plan=(g.map.cols===18?longPlans:plans)[g.map.i]
+  const step=g.stats.opening
+  for(let i=0;i<step;i++){
+    const [x,y,type]=plan[i]
+    if(g.at(x,y)?.type!==type)return null
+  }
+  const [x,y,type]=plan[step]
+  return g.cash>=towers[type].cost[0]&&g.canBuild(x,y)?{x,y,type,step}:null
+}
 const tips=[
-  '点发光草坪建太阳花，点宝箱让炮塔集火',
+  '点空地建塔，点宝箱集火，打开后有机会获得二级塔',
   '木桩挡着弯道，打掉宝箱来腾位置',
-  '把风扇放在直道尽头，一击穿过整排',
-  '快腿成群冲刺，用冰星减速，留意松果援兵',
+  '风扇对准长直道，一刀打中四个目标',
+  '快腿成群，先冰后炸，集火可打断松果召唤',
   '退潮时在蓝色浅滩建塔，涨潮后攻速提高 35%',
   '守住同号旋涡出口，刚穿过的怪物多受 35% 伤害',
   '点破困塔的泡泡，反弹伤害并打断硬壳',
@@ -581,7 +774,7 @@ const tips=[
 ]
 const bosses={
   stag:['巨角王','角越大，走得越稳。用毒菇削弱它，再集中火力。'],
-  pine:['贪吃松果王','每走一段就呼叫松果援军，半血后跑得更快。'],
+  pine:['贪吃松果王','吹哨时集火 1 秒可阻止援军。半血后它会加速。'],
   crab:['泡泡寄居蟹','用毒伤穿透硬壳。点破困塔的泡泡可以反击。'],
   snow:['极光雪团王','破甲后召唤雪团。剩三成生命时，持续集火打断冲刺。']
 }
@@ -600,6 +793,14 @@ const levels=designs.map(([name,bends,items,pattern,cash],i)=>{
     props:items.split(' ').map(s=>({kind:s[0],...parse(s.slice(1))})),
     waves:[...pattern].map((c,w)=>{
       const data=wave(c,w,i)
+      const [at,line,lesson]=lessons[i]
+      if(w+1===at){
+        data.lesson=lesson
+        if(line){
+          data.units=[...line];data.kinds=[...new Set(data.units)]
+          if(i===2)data.interval=.56
+        }
+      }
       if((i===6||i===9)&&(w===4||w===8)){
         data.scout=i===6?'crab':'snow'
         data.scoutAt=data.units.indexOf('n')
@@ -671,6 +872,8 @@ class Battle {
     this.family=mode==='family';this.endless=mode==='endless'
     this.perks=[0,0,0,0,0,0];this.picks=null;this.cleared=0
     this.highlights={boost:0,exit:0,returns:0,thaw:0,lanes:[0,0],stops:0,finalStop:false}
+    this.stats={chests:0,opening:0,pierce:0,sprinters:0,counters:0,cross:0,frost:0,interrupts:0,
+      bossKills:0,shields:0,escaped:false,leaks:[0,0],causes:{n:0,f:0,a:0,s:0,m:0,b:0},lastBite:'',broken:0}
     this.iceUntil=0;this.readyAt=[0,0,0];this.nextLane=0;this.kills=0
     this.combo=0;this.bestCombo=0;this.lastKill=-10;this.highTide=false
     this.emit=emit; this.random=random
@@ -700,6 +903,7 @@ class Battle {
     const paid=towers[type].cost[0]
     if(this.cash<paid)return
     this.cash-=paid
+    if(this.cleared<4)this.stats.opening++
     return this.place(x,y,type,1,paid)
   }
   place(x,y,type,level,paid){
@@ -714,6 +918,7 @@ class Battle {
   }
   sell(t){
     if(this.status!=='play'||!this.towers.includes(t))return false
+    for(const m of this.mobs)if(m.marked===t){m.marked=null;m.cancelMark=true}
     this.cash+=refund(t);this.towers.splice(this.towers.indexOf(t),1)
     this.emit('coin',t,refund(t));return true
   }
@@ -751,6 +956,12 @@ class Battle {
     }
     if(kind==='b'){
       m.boss=this.map.waves[w-1]?.boss||this.map.boss
+      if(!this.endless&&this.mode!=='blitz'){
+        // A longer path on the panorama gives more time under fire.
+        const factor=([1,1,1,1.06,1.05,.98,1.10,1.12,1.06,1.26])[i]
+        const wide=([1,1,1,.98,1,.94,1.16,1.07,1.05,.946])[i]
+        m.max=m.hp=Math.round(max*factor*(this.map.cols===18?wide:1))
+      }
       m.phase=1;m.nextCall=m.boss==='crab'?this.time+1.8:3.5
       if(m.boss==='snow')m.shell=Math.round(m.max*.16)
     }
@@ -761,7 +972,8 @@ class Battle {
     const poison=o.poisonEnd>this.time
     const armor=o.kind==='a' ? (poison?.91:.63) : 1
     if(o.exposed>this.time)n*=rules.eddy
-    if(o.guard>this.time&&!poison)n*=.4
+    if(o.guard>this.time)n*=poison?(dot?1:.75):.4
+    if(o.charge>0&&o.boss==='snow')n*=.35
     if(o.shell>0){
       const absorb=Math.min(o.shell,n)
       o.shell-=absorb;n-=absorb
@@ -779,6 +991,7 @@ class Battle {
     o.hp=0
     if(o===this.focus)this.focus=null
     if(!o.prop){
+      if(o.boss){this.stats.bossKills++;this.emit('crown',o,o.boss)}
       this.kills++;this.combo=this.time-this.lastKill<1.6?this.combo+1:1;this.lastKill=this.time
       this.bestCombo=Math.max(this.bestCombo,this.combo)
       if(this.kills%10===0&&this.perks[3])o.gold+=55*this.perks[3]
@@ -790,6 +1003,8 @@ class Battle {
     this.cash+=o.gold
     this.emit(o.prop?'coin':'pop',o,o.gold)
     if(o.prop){
+      this.stats.broken++
+      if(o.kind==='C'&&this.cleared<3)this.stats.chests++
       this.items.splice(this.items.indexOf(o),1)
       // One hop only. Work on a snapshot because splash and simultaneous
       // shatters can remove neighbours from the item list in this same tick.
@@ -826,11 +1041,11 @@ class Battle {
   fire(t,o){
     const k=t.type,l=t.level-1,def=towers[k],atk=def.atk[l]*(1+.12*this.perks[5])
     const aura=this.towers.some(v=>v!==t&&v.type===0&&v.level===3&&dist(v,t)<=2.25)
-    t.cd=def.cd[l]/(aura?1.14:1)/(k===0?1+.2*this.perks[0]:1);t.angle=Math.atan2(o.y-t.y,o.x-t.x);t.fired=this.time
+    t.cd=def.cd[l]/(aura?(k===0?1.06:1.16):1)/(k===0?1+.2*this.perks[0]:1);t.angle=Math.atan2(o.y-t.y,o.x-t.x);t.fired=this.time
     if(t.tidal&&this.highTide){t.cd/=rules.tide;this.highlights.boost++}
     this.emit('fire',t,o)
     if(k===3){
-      this.around(t,range(t),v=>this.hurt(v,v.kind==='I'?atk*2:atk))
+      this.around(t,range(t),v=>this.hurt(v,v.kind==='I'?atk*2:v.prop?atk*1.4:atk))
       this.emit('ring',t,range(t));return
     }
     this.bullets.push({x:t.x,y:t.y,o,k,l,atk,angle:t.angle,
@@ -845,7 +1060,7 @@ class Battle {
     if(b.k===2){
       b.x+=stride*Math.cos(b.angle);b.y+=stride*Math.sin(b.angle);b.left-=stride
       this.around(b,.48,o=>{
-        if(!b.hit.has(o.id)){b.hit.add(o.id);this.hurt(o,b.atk);this.emit('slice',o)}
+        if(!b.hit.has(o.id)){b.hit.add(o.id);this.stats.pierce=Math.max(this.stats.pierce,b.hit.size);this.hurt(o,b.atk);this.emit('slice',o)}
       })
       return b.left>0&&b.x>=-.6&&b.x<=this.map.cols-.4&&b.y>=-.6&&b.y<=6.6
     }
@@ -855,14 +1070,21 @@ class Battle {
     if(d>stride+.08){b.x+=stride*dx/d;b.y+=stride*dy/d;return true}
     const o=b.o,p={x:b.tx,y:b.ty},r=(b.k===1?1.05:.98)+.13*b.l
     if(b.k===1||b.k===5){
-      this.around(p,r,v=>{
+      const frost=b.k===5&&!o.prop&&(o.slowEnd>this.time||this.iceUntil>this.time)
+      const radius=frost?r+.25:r
+      let lanes=0
+      this.around(p,radius,v=>{
+        if(!v.prop)lanes|=v.alt?2:1
         if(b.k===1&&!v.prop){
+          if(v.kind==='f'&&!v.chilled){v.chilled=true;this.stats.sprinters++}
           const slow=towers[1].slow[b.l]
           if(!(v.slowEnd>this.time)||v.slow<=slow){v.slow=slow;v.slowEnd=this.time+1.55+this.perks[1]}
         }
-        this.hurt(v,b.atk*(v!==o&&b.k===5?.72:1))
+        this.hurt(v,b.atk*(v!==o&&b.k===5?.72:1)*(frost?1.35:1))
       })
-      this.emit(b.k===1?'ice':'boom',p,r)
+      if(b.k===5&&lanes===3)this.stats.cross++
+      if(frost){this.stats.frost++;this.emit('frost',p,radius)}
+      else this.emit(b.k===1?'ice':'boom',p,r)
     }else if(o.hp>0){
       if(b.k===4){
         if(!(o.poisonEnd>this.time)||o.dot<=b.atk*.76){
@@ -884,17 +1106,33 @@ class Battle {
     for(const t of this.towers)if(t.captor===m.id){t.bubble=0;t.captor=0}
   }
   bossTick(m){
-    if(m.boss==='pine'&&m.d>=m.nextCall){this.summon(m,2);m.nextCall+=this.map.cols===18?8.5:6}
+    if(m.boss==='pine'){
+      const left=m.nextCall-m.d
+      if(!m.calling&&left<=2.1){m.calling=true;m.aimed=0;this.emit('whistle',m)}
+      if(m.calling){
+        m.aimed=this.focus===m?m.aimed+step:0
+        const stopped=m.aimed>=1
+        if(stopped||left<=0){
+          if(stopped){this.stats.interrupts++;m.stunned=this.time+.62;this.emit('cancelCall',m)}
+          else {this.summon(m,2);m.guard=this.time+2.35}
+          m.calling=false;m.nextCall+=this.map.cols===18?8.5:6
+        }
+      }
+    }
     if(m.boss==='crab'||m.scout==='crab'){
-      if(!m.marked&&m.nextCall-this.time<=rules.warning){
-        m.marked=this.towers.filter(t=>!(t.bubble>this.time)).sort((a,b)=>dist(m,a)-dist(m,b))[0]
+      if(m.marked&&!this.towers.includes(m.marked))m.marked=null
+      if(!m.cancelMark&&!m.marked&&m.nextCall-this.time<=rules.warning){
+        const front=this.map.path[Math.min(this.map.path.length-1,Math.floor(m.d+1.65*m.speed))]
+        const threat=t=>dist(front,t)-.36*t.level-([4,1].includes(t.type) ? .32 : 0)
+        m.marked=this.towers.filter(t=>!(t.bubble>this.time)).sort((a,b)=>threat(a)-threat(b))[0]
         if(m.marked)this.emit('warn',m.marked)
       }
       if(this.time>=m.nextCall){
-        m.guard=this.time+2.5;m.nextCall=m.scout?Infinity:this.time+6
+        const panorama=!m.scout&&this.map.cols===18
+        m.guard=this.time+(panorama?3.55:2.5);m.nextCall=m.scout?Infinity:this.time+(panorama?5.4:6)
         const t=m.marked
         if(t&&this.towers.includes(t)){t.bubble=this.time+4.5;t.captor=m.id;this.emit('bubble',t)}
-        m.marked=null
+        m.marked=null;m.cancelMark=false
       }
     }
     if(m.scout==='snow'&&m.phase===1&&m.d>=2.2){
@@ -933,10 +1171,13 @@ class Battle {
     this.readyAt[i]=this.time+[16,13,36][i]
     return true
   }
+  extendGarden(){
+    if(this.endless)for(let j=0;j<10;j++)this.map.waves.push(endWave(this.map.waves.length+1))
+  }
   choose(id){
     if(!this.picks?.includes(id)||this.status!=='play')return false
     this.picks=null;this.perks[id]++
-    for(let j=1;j<=10;j++)this.map.waves.push(endWave(this.wave+j))
+    this.extendGarden()
     return true
   }
   finish(ok){
@@ -968,6 +1209,7 @@ class Battle {
       if(m.hp<=0)continue
       if(m.returnShot){
         this.highlights.returns++
+        if(m.boss==='crab'){this.stats.counters++;m.stunned=this.time+.58}
         m.guard=0;this.emit('reflect',m,m.returnShot);m.returnShot=null
         this.hurt(m,Math.round(m.max*(m.scout ? .45 : rules.bounce)))
         if(m.hp<=0)continue
@@ -987,11 +1229,16 @@ class Battle {
       if(m.d>=this.map.path.length-1){
         m.hp=0
         if(m.boss==='crab'||m.scout==='crab')this.clearBubbles(m)
-        if(this.perks[4]){this.perks[4]--;if(m===this.focus)this.focus=null;this.emit('block',this.map.path[this.map.path.length-1]);continue}
+        if(this.perks[4]){this.perks[4]--;this.stats.shields++;if(m===this.focus)this.focus=null;this.emit('block',this.map.path[this.map.path.length-1]);continue}
+        this.stats.lastBite=m.boss||m.kind
+        const loss=Math.min(this.hp,m.bite)
+        this.stats.causes[m.kind]+=loss
+        this.stats.leaks[+m.alt]+=loss
+        if(m.boss)this.stats.escaped=true
         this.hp=Math.max(0,this.hp-m.bite)
         if(m===this.focus)this.focus=null
         this.bitten=this.time
-        this.emit('bite',this.map.path[this.map.path.length-1],m.bite)
+        this.emit('bite',this.map.path[this.map.path.length-1],loss)
         if(!this.hp){this.finish(false);return}
       }else this.position(m)
     }
@@ -1018,9 +1265,217 @@ class Battle {
     }
   }
 }
-const api={rules,scouts,bosses,perks,levels,horizons,worlds,towers,foes,props,Battle,step,key,dist,range,price,refund}
+const api={suggest,missions,objective,lessons,rules,scouts,bosses,perks,levels,horizons,worlds,towers,foes,props,Battle,step,key,dist,range,price,refund}
 if(typeof module!=='undefined'&&module.exports)module.exports=api
 else root.Orchard=api
+})(globalThis)
+
+</script>
+<script>
+/* Local battle checkpoints. Never store the renderer, map definitions, timers
+   from the OS, or another window's live objects. Reconnect projectiles by ID. */
+(function(root){
+'use strict'
+const A=typeof module!=='undefined'&&module.exports?require('./model.js'):root.Orchard
+const modes=['classic','family','blitz','endless']
+const names={classic:'经典闯关',family:'亲子合作',blitz:'闪电守卫',endless:'无尽守卫'}
+const nums=['time','cash','hp','serial','wave','cleared','prep','spawned','wait','iceUntil','nextLane','kills','combo','bestCombo','lastKill','seed']
+const extras=['bitten','cheer','pet','relief']
+const slot=(mode,i)=>'trip23_'+mode+'_'+(mode==='endless'?0:i)
+const assert=ok=>{if(!ok)throw new Error('Invalid battle checkpoint')}
+const num=x=>Number.isFinite(x)&&Math.abs(x)<1e12
+const whole=(x,l=0,h=1e9)=>Number.isInteger(x)&&x>=l&&x<=h
+const list=(x,n)=>Array.isArray(x)&&x.length<=n
+const plain=x=>x&&typeof x==='object'&&!Array.isArray(x)
+const at=(x,len)=>whole(x,0,len-1)
+function seed(g,n=1+Math.floor(Math.random()*2147483645)){
+  g.seed=n
+  g.random=()=> (g.seed=g.seed*16807%2147483647)/2147483647
+  return g
+}
+function pack(g,speed,rev){
+  assert(g.status==='play'&&whole(g.hp,1,10))
+  const state={v:23,mode:g.mode,index:g.endless?0:g.map.i,cols:g.map.cols,speed,rev,when:Date.now(),
+    highTide:g.highTide,readyAt:g.readyAt,perks:g.perks,picks:g.picks,
+    stats:g.stats,highlights:g.highlights,focus:g.focus?.id||0,
+    towers:g.towers,items:g.items,
+    mobs:g.mobs.map(m=>({...m,marked:m.marked?.id||0,nextCall:m.nextCall===Infinity?-1:m.nextCall})),
+    bullets:g.bullets.map(b=>({...b,o:b.o?.id||0,hit:b.hit?[...b.hit]:null,
+      tail:b.o?.hp<=0?{hp:0,prop:!!b.o.prop,slowEnd:b.o.slowEnd||0}:null}))}
+  for(const k of [...nums,...extras])if(g[k]!==undefined)state[k]=g[k]
+  return JSON.stringify(state)
+}
+function readStats(shape,raw){
+  const output={}
+  for(const key of Object.keys(shape)){
+    const v=raw[key],sample=shape[key]
+    if(Array.isArray(sample)){assert(list(v,2)&&v.length===2&&v.every(x=>whole(x)));output[key]=v.slice()}
+    else if(plain(sample))output[key]=readStats(sample,v)
+    else{
+      if(typeof sample==='boolean')assert(typeof v==='boolean')
+      else if(typeof sample==='string')assert(['','n','f','a','s','m','stag','pine','snow','crab'].includes(v))
+      else assert(whole(v))
+      output[key]=v
+    }
+  }
+  return output
+}
+function header(s){
+  assert(plain(s)&&s.v===23&&modes.includes(s.mode)&&at(s.index,10)&&[12,18].includes(s.cols))
+  assert(s.mode!=='endless'||s.index===0)
+  assert([1,2].includes(s.speed)&&Number.isSafeInteger(s.when)&&typeof s.rev==='string'&&s.rev.length>0&&s.rev.length<=80)
+  for(const k of nums)assert(num(s[k]))
+  assert(whole(s.seed,1,2147483646)&&whole(s.hp,1,10)&&whole(s.cash)&&whole(s.serial)&&whole(s.wave,0,10000))
+  assert(whole(s.cleared,0,s.wave)&&s.cleared===s.wave-(s.prep>0?0:1)&&s.prep>=0&&s.prep<=5)
+  assert(s.time>=0&&whole(s.spawned)&&whole(s.nextLane)&&typeof s.highTide==='boolean')
+  assert(list(s.towers,126)&&list(s.items,126)&&list(s.mobs,500)&&list(s.bullets,2000))
+  assert(list(s.perks,6)&&s.perks.length===6&&s.perks.every(x=>whole(x,0,1000)))
+  assert(list(s.readyAt,3)&&s.readyAt.length===3&&s.readyAt.every(num))
+  if(s.picks!==null)assert(s.mode==='endless'&&s.cleared===s.wave&&s.wave>0&&s.wave%10===0&&
+    list(s.picks,3)&&new Set(s.picks).size===3&&s.picks.every(x=>at(x,6)))
+  assert(whole(s.stats.shields,0,1000)&&s.perks[2]<=4&&s.perks.reduce((a,b)=>a+b,0)+s.stats.shields===(s.mode==='endless'?Math.floor(s.cleared/10)-(s.picks?1:0):0))
+}
+function unpack(s,emit=()=>{}){
+  header(s)
+  const g=seed(new A.Battle(s.index,emit,Math.random,s.mode,s.cols===18),s.seed)
+  const map=g.map
+  if(g.endless)while(map.waves.length<10+10*(s.perks.reduce((a,b)=>a+b,0)+s.stats.shields))g.extendGarden()
+  assert(s.wave<=map.waves.length&&s.spawned<=(s.wave?map.waves[s.wave-1].units.length:0))
+  assert(s.cleared<map.waves.length||s.picks!==null)
+  for(const k of nums)g[k]=s[k]
+  for(const k of extras)if(k in s){assert(num(s[k]));g[k]=s[k]}
+  for(const k of ['readyAt','perks','picks'])g[k]=s[k]?.slice()||null
+  g.highTide=s.highTide;g.paused=true
+  g.stats=readStats(g.stats,s.stats);g.highlights=readStats(g.highlights,s.highlights)
+  const actors=new Map(),occupied=new Set(map.road)
+  function register(raw,ground=false){
+    const a={...raw}
+    assert(whole(a.id,1,g.serial)&&!actors.has(a.id)&&num(a.x)&&num(a.y))
+    if(ground){
+      const key=A.key(a.x,a.y)
+      assert(at(a.x,map.cols)&&at(a.y,7)&&!occupied.has(key))
+      occupied.add(key)
+    }
+    actors.set(a.id,a)
+    return a
+  }
+  const health=a=>{assert(num(a.max)&&num(a.hp)&&a.hp>0&&a.hp<=a.max)}
+  const finite=(o,keys)=>{for(const k of keys)if(k in o)assert(num(o[k]))}
+  const position=p=>{assert(plain(p)&&num(p.x)&&num(p.y)&&p.x>=0&&p.x<map.cols&&p.y>=0&&p.y<7)}
+  g.towers=s.towers.map(raw=>{
+    const t=register(raw,true)
+    assert(at(t.type,6)&&whole(t.level,1,3)&&whole(t.paid)&&!t.prop&&num(t.angle)&&num(t.cd)&&num(t.built))
+    const charges=A.towers[t.type].cost
+    assert(t.paid===charges.slice(0,t.level).reduce((a,b)=>a+b,0)||(t.level>1&&t.paid===(t.level===2?0:charges[2])))
+    finite(t,['bubble','captor','fired'])
+    if(g.shoal(t.x,t.y))t.tidal=true;else delete t.tidal
+    t.reach=map.reach
+    return t
+  })
+  const original=g.items
+  g.items=s.items.map(raw=>{
+    const o=register(raw,true),base=original.find(v=>v.x===o.x&&v.y===o.y)
+    health(o);assert(o.prop===true&&base&&o.kind===base.kind&&o.id===base.id&&o.max===base.max&&o.gold===base.gold)
+    finite(o,['poisonEnd','dot','weak','flash'])
+    return o
+  })
+  g.mobs=s.mobs.map(raw=>{
+    const m=register(raw)
+    health(m)
+    assert(['n','a','s','m','f','b'].includes(m.kind)&&typeof m.alt==='boolean'&&(!m.alt||map.alt))
+    assert(num(m.d)&&m.d>=0&&m.d<map.path.length-1&&num(m.speed)&&m.speed>0&&whole(m.gold)&&whole(m.bite,1,4))
+    if(m.kind==='b')assert(['stag','snow','pine','crab'].includes(m.boss))
+    else assert(!m.boss)
+    if(m.scout)assert(m.kind==='n'&&['snow','crab'].includes(m.scout))
+    if(m.minion)assert(m.kind==='m'&&['snow','pine'].includes(m.minion))
+    if(m.returnShot){position(m.returnShot);m.returnShot={...m.returnShot}}
+    finite(m,['phase','charge','aimed','guard','flash','marked','nextCall','shell','exposed','poisonEnd','weak','dot','slow','slowEnd','stunned'])
+    if(m.nextCall===-1)m.nextCall=Infinity
+    for(const k of ['chilled','calling','cancelMark'])if(k in m)assert(typeof m[k]==='boolean')
+    m.marked=g.towers.find(t=>t.id===m.marked)||null
+    g.position(m)
+    return m
+  })
+  assert(!g.prep||!g.mobs.length)
+  g.focus=actors.get(s.focus)||null
+  assert(!s.focus||(g.focus&&(g.mobs.includes(g.focus)||g.items.includes(g.focus))))
+  g.bullets=s.bullets.map(raw=>{
+    const b={...raw}
+    for(const k of ['x','y','tx','ty','angle','left','speed','atk'])assert(num(b[k]))
+    assert(at(b.k,6)&&b.k!==3&&at(b.l,3)&&b.speed>0&&b.atk>0)
+    if(b.k===2){assert(list(b.hit,2000)&&b.hit.every(id=>whole(id)));b.hit=new Set(b.hit)}
+    else assert(b.hit===null)
+    if(b.tail){assert(b.tail.hp===0&&num(b.tail.slowEnd));assert(whole(b.o,1,g.serial));b.o={...b.tail,id:b.o}}
+    else {b.o=actors.get(b.o);assert(b.o&&(g.mobs.includes(b.o)||g.items.includes(b.o)))}
+    delete b.tail
+    return b
+  })
+  return g
+}
+// One independent slot per level and mode. A resumed window takes ownership.
+// A stale window can still finish a run and earn medals, but cannot erase a
+// newer checkpoint. Malformed records are ignored without rewriting them.
+function vault(storage,prefix){
+  let own=null,pausedWrites=false,fail=false
+  const id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
+  const load=key=>storage.getItem(prefix+key)
+  function valid(raw,key){
+    if(!raw||raw.length>524288)throw Error()
+    const s=JSON.parse(raw)
+    if(slot(s.mode,s.index)!==key)throw Error()
+    unpack(s)
+    return s
+  }
+  function listAll(save){
+    const rows=[]
+    try{
+      for(let j=0;j<storage.length;j++){
+        const entry=storage.key(j)
+        if(!entry?.startsWith(prefix+'trip23_'))continue
+        const key=entry.slice(prefix.length)
+        try{
+          const s=valid(load(key),key)
+          if(s&&s.index<=save.open&&(s.mode!=='endless'||save.best.every(v=>v.stars)))rows.push(s)
+        }catch{fail=true}
+      }
+    }catch{fail=true}
+    return rows.sort((a,b)=>b.when-a.when)
+  }
+  function claim(mode,i,prior=null){
+    const key=slot(mode,i)
+    own=null;pausedWrites=false
+    try{
+      const raw=load(key)
+      if(raw&&!valid(raw,key)){fail=true;return 'readonly'}
+      if((raw?JSON.parse(raw).rev:null)!==(prior?.rev||null))return 'stale'
+      own={key,rev:prior?.rev||null}
+      return 'ok'
+    }catch{fail=true;return 'readonly'}
+  }
+  function commit(g,speed,discard=false){
+    if(!own||pausedWrites)return pausedWrites?'stale':'readonly'
+    const {key,rev}=own
+    if(slot(g.mode,g.map.i)!==key)return 'readonly'
+    try{
+      const current=load(key)
+      if((current?JSON.parse(current).rev:null)!==rev){pausedWrites=true;return 'stale'}
+      if(discard){
+        if(current)storage.removeItem(prefix+key)
+        own=null
+        return 'cleared'
+      }
+      const next=id(),raw=pack(g,speed,next)
+      if(raw.length>524288)throw Error('oversize')
+      storage.setItem(prefix+key,raw)
+      own.rev=next
+      return 'saved'
+    }catch{fail=true;return 'readonly'}
+  }
+  return {claim,commit,listAll,get failed(){return fail}}
+}
+const api={names,seed,slot,pack,unpack,vault}
+if(typeof module!=='undefined'&&module.exports)module.exports=api
+else root.Camp=api
 })(globalThis)
 
 </script>
@@ -1161,7 +1616,8 @@ function eyes(x,y,s,mood='',blink=false){
 function carrot(x,y,s,t=0,mood='',skin=0){
   const ow=mood==='ow'
   go(x+(ow?Math.sin(t*49)*s*3:0),y,s,(ow?.13:0)+.04*Math.sin(t*3))
-  P('M-15 12 Q-36 18 -49 6 L-46 17 -54 23 Q-35 30 -15 18',G(9,27,'#ff7183','#bc315f'),ink,2.5)
+  const scarf=skin===6?['#ed9dff','#813bba']:skin===7?['#a6fff6','#189cbb']:skin===8?['#fff9ab','#fb9237']:null
+  P('M-15 12 Q-36 18 -49 6 L-46 17 -54 23 Q-35 30 -15 18',G(9,27,...(scarf||['#ff7183','#bc315f'])),ink,2.5)
   P('M-27 18 Q-36 21 -43 17',null,'#ffb192',2.5)
   for(let d of [-1,1]){
     E(d*12,29,6.6,5.3,'#aa4932',ink,2,d*.45)
@@ -1173,10 +1629,10 @@ function carrot(x,y,s,t=0,mood='',skin=0){
   leaf(0,-1,1.23,-.08,'#d4fa5b','#49b743')
   end()
   const body='M-28 -3 C-28 -23 -7 -26 5 -25 C29 -25 34 -8 27 8 C22 23 11 28 6 35 Q3 40 -1 35 C-9 29 -27 20 -28 -3Z'
-  P(body,skin===3||skin===4?G(-25,35,'#fffef3','#f0faff','#9ad9f5'):skin===5||mood==='gold'?G(-25,34,'#fffbc5','#ffe67a','#ffbf29','#e48024'):G(-25,34,'#ffdd60','#ff9d2c','#ff682f','#e9562b'),ink,2.8)
+  P(body,skin===8?G(-25,35,'#fffefc','#9fffea','#66c4ff','#8055c9'):skin===3||skin===4?G(-25,35,'#fffef3','#f0faff','#9ad9f5'):skin===5||mood==='gold'?G(-25,34,'#fffbc5','#ffe67a','#ffbf29','#e48024'):G(-25,34,'#ffdd60','#ff9d2c','#ff682f','#e9562b'),ink,2.8)
   P('M-24 -1 Q-25 -17 -10 -18 M-4 -19 L-1 -19',null,'#fff2a0',3.5)
   P('M23 -9 Q29 4 16 18 M-23 7 L-17 9 M-21 11 L-18 12 M3 26 L9 25',null,'#da5228',2.2)
-  P('M-21 13 Q0 22 22 12 Q25 13 21 19 Q2 28 -19 20 Q-24 16 -21 13',skin===2||skin===3?G(14,23,'#67deff','#196ecd'):skin===1?G(14,23,'#86ed72','#288658'):G(14,23,'#ff6873','#d62c58'),ink,1.8)
+  P('M-21 13 Q0 22 22 12 Q25 13 21 19 Q2 28 -19 20 Q-24 16 -21 13',scarf?G(14,23,...scarf):skin===2||skin===3?G(14,23,'#67deff','#196ecd'):skin===1?G(14,23,'#86ed72','#288658'):G(14,23,'#ff6873','#d62c58'),ink,1.8)
   P('M-10 18 Q-3 20 5 18',null,'#ffa781',1.6)
   star(-14,18,6.8)
   for(let d of [-1,1]){
@@ -1218,6 +1674,36 @@ function hat(k){
       O(d*21,-22,10,ink);O(d*21,-22,5,'#aa7895')
       E(2+d*12,-2,7,8,'#34334a',ink,1,d*.46)
     }
+  }else if(k===6){
+    // Star keeper. Velvet cone, folded brim, a dangling star lantern.
+    P('M-19 -22 Q-14 -48 12 -50 Q27 -51 33 -37 Q14 -40 18 -24Z',G(-49,-20,'#e6aaff','#9a60dc','#573b97'),ink,2.3)
+    L(32,-37,32,-27,'#ffe7a4',1.7)
+    glow(32,-22,20,'#ffdf6ba6');star(32,-21,7.9)
+    B(-19,-29,38,7,3,'#ffbf47',ink,1.7)
+    E(0,-20,29,5.2,G(-26,-14,'#d096fa','#6845af'),ink,2.3)
+    sparkle(4,-39,5);sparkle(-5,-34,2.2)
+    star(-5,-25,6)
+  }else if(k===7){
+    // Brass diving helmet, transparent dome and offset pressure valve.
+    O(0,-7,32,'#79f8f11e','#0f3545',3.3)
+    O(0,-7,31,null,'#85f8f7',2.2)
+    P('M-23 -17 Q-19 -33 0 -35 Q19 -32 23 -17Z',G(-34,-17,'#ffe797','#cf7639'),ink,2)
+    B(-12,-41,24,8,3,'#eda547',ink,2)
+    B(-25,-22,50,7,3,'#fff9c9',ink,2)
+    for(const d of [-1,1]){O(29*d,-7,7,'#ffb248',ink,2.1);O(29*d,-7,3,'#8efcff',ink,1.4)}
+    O(0,-26,8,'#3d5a76',ink,2);O(0,-26,5,G(-30,-21,'#f0ffff','#35d4e1'))
+    O(37,-29,4.5,'#73edff88','#fff',1.4);O(43,-39,2.6,'#94e8ffff')
+    P('M-21 -23 Q-16 -32 -9 -33',null,white,2.6)
+  }else if(k===8){
+    for(const d of [-1,1]){
+      go(17*d,-27,d,0,1)
+      P('M-2 0 Q12 0 24 -17 C24 -7 19 2 13 4 L22 0 Q19 11 4 16 L0 8Z',G(-12,12,'#fff','#a9fff8','#719dff'),ink,2.2)
+      O(6,8,6,'#ffe275',ink,1.5);end()
+    }
+    P('M-22 -17 L-24 -35 -9 -28 0 -48 10 -28 24 -36 22 -17 9 -19 0 -13 -9 -19Z',G(-40,-18,'#9cf7ff','#4b5faf','#34365d'),ink,2.2)
+    P('M-22 -19 L-9 -21 0 -15 9 -21 22 -19',null,'#ffd96d',3.7)
+    P('M0 -41 L7 -30 0 -21 -7 -30Z',G(-40,-18,'#f8ffff','#45f4e6','#6f9fff'),'#ffa942',1.7)
+    sparkle(0,-32,5);sparkle(-29,-28,4)
   }else{
     P('M-20 -15 L-26 -36 -11 -28 0 -42 12 -28 25 -36 19 -15Z',G(-40,-13,'#fffbb2','#ffb72d'),ink,2)
     B(-21,-21,42,7,3,'#fff38b',ink,2);star(0,-25,6,'#ff6965','#8b3b38')
@@ -1774,7 +2260,7 @@ function sky(w,ext=0){
     go(x,y,.9,-.48)
     P('M0 0 L100 -1.3 100 1Z','#d8fcff65');O(100,0,2.4,'#fff7df');glow(100,0,13,'#a9eaff87');end()
   }
-  moon(1045+ext*.52,135,w===1?1.28:1)
+  moon(ext<360?938+ext*.29:1045+ext*.52,140,w===1?1.28:1)
   cloud(1087+ext*.52,198,.84,'#a5ccde38')
   cloud(208-ext*.5,185,.75,'#8dc7dc2e')
   cloud(57-ext,225,.86,'#92dded2d')
@@ -2004,8 +2490,18 @@ function logo(){
   }
   leaf(83,-32,.7,-.52);leaf(84,-32,.82,.42);leaf(85,-31,.58,1.25)
   star(-204,2,13);sparkle(188,-16,11);sparkle(-182,-27,6)
-  L(-161,65,-125,65,'#ffe69585',1.7);L(125,65,161,65,'#ffe69585',1.7)
-  for(const [i,v] of [...'星 光 童 话 大 冒 险'].entries())label(v,(i-6)*17,65,17,'#ffeaaa',null,0,800)
+  for(const d of [-1,1]){
+    go(0,64,d,0,1)
+    P('M93 -9 L139 -12 131 0 140 12 91 11Z',G(-11,12,'#bd5562','#933c52'),ink,2.6)
+    P('M89 8 L102 4 104 16Z','#70314d',ink,2)
+    sparkle(118,0,5,'#ffe893');end()
+  }
+  go(0,64)
+  P('M-104 16 L-104 -9 Q-104 -13 -99 -13 Q0 -22 99 -13 Q104 -13 104 -9 L104 16 Q0 7 -104 16Z',G(-16,16,'#ff8577','#d55458','#ac364b'),ink,3.2)
+  P('M-99 -9 Q0 -18 99 -9 M-98 11 Q0 3 98 11',null,'#ffd987',1.8)
+  for(const [i,v] of [...'首领大作战'].entries())label(v,(i-2)*29,-1+(i-2)**2*.45,20,'#fff3b4','#a2453d',2,900)
+  Story.crown(-84,6,.57);Story.crown(84,6,.57)
+  end()
   end()
 }
 function node(x,y,n,active,locked,record,t){
@@ -2029,6 +2525,12 @@ function node(x,y,n,active,locked,record,t){
   }
   if(record?.gold)carrot(-42,-16,.42,t,'gold')
   if(record?.clear)prop('C',43,-17,.49)
+  if(record?.hunt)Story.crown(0,-26,.77)
+  if(record?.task){
+    O(41,19,11,ink)
+    O(41,19,9,'#42bea1','#ffe988',1.8)
+    P('M36 19 L40 23 47 15',null,white,3)
+  }
   if(active){
     go(0,-54+Math.sin(4*t)*4,1)
     P('M-16 -8 Q-20 -15 -13 -15 L13 -15 Q20 -15 16 -8 L3 6 Q0 10 -3 6Z','#ffca42','#8d4628',3)
@@ -2066,7 +2568,7 @@ function actors(w,selected,save,t,ext,skin=0,pet=false,endless=false){
       else Story.boss(['','pine','crab','snow'][i],x,y,1.07,t)
     }
   }else positions[w].forEach(([x,y],j)=>{
-    const i=first(w)+j;node(x,y,i+1,selected===i&&i<=save.open,i>save.open,save.best[i],t)
+    const i=first(w)+j;node(x,y,i+1,selected===i&&i<=save.open,i>save.open,{...save.best[i],...save.honors[i]},t)
   })
   sparks(t,ext)
 }
@@ -2227,6 +2729,29 @@ function bubble(o,x,y,t,soft){
   L(-3,-21,-3,-25,'#ffde65',3.7);L(-11,-18,-15,-21,'#ffde65',3.7)
   end()
 }
+function pine(m,x,y,t,soft){
+  if(m.calling){
+    gauge(x,y,48,(m.nextCall-m.d)/2.1,'#ffc360',5.5)
+    if(m.aimed>0)gauge(x,y,42,m.aimed,'#90ffcf',4.2)
+    for(const d of [-1,1]){
+      go(x+d*40,y-26,d,0,1)
+      // Curved sound lines double as a growing warning signal.
+      for(let j=0;j<3;j++){
+        go(7*j,0,.8+Math.abs(Math.sin((soft?0:5*t)-j*.4))*.12)
+        P('M3 -9 Q11 0 3 9',null,ink,6)
+        P('M3 -9 Q11 0 3 9',null,m.aimed?'#a4ffe1':'#ffe296',3.5)
+        end()
+      }
+      end()
+    }
+  }else if(m.guard>t){
+    for(const d of [-1,1]){
+      go(x,y,d,0,1)
+      P('M34 -36 C55 -24 53 17 32 33 L38 11 33 0 42 -13Z','#eb906a98','#ffd17e',2.5)
+      end()
+    }
+  }else if(m.stunned>t)for(let j=0;j<3;j++)star(x+(j-1)*24,y-35,8)
+}
 function snow(m,x,y,t,soft){
   if(m.charge>0){
     const lock=m.aimed/rules.lock
@@ -2243,7 +2768,38 @@ function effect(e,t,soft,X,Y){
   const {x,y,data}=e,f=(t-e.start)/e.life
   if(f<0||f>=1)return
   go();alpha(Math.min(1,(1-f)*3))
-  if(e.type==='thaw'){
+  if(e.type==='frost'){
+    const r=data*78*(.24+.76*Math.sqrt(f))
+    go(x,y,1,soft?0:f*.39)
+    O(0,0,r,Art.radial(0,0,r,'#ffd76f3c','#fff7bd0d','#5af3ff4a'),'#93fcff',3.1)
+    O(0,0,r*.79,null,'#ffe090bc',2.2)
+    if(!soft)for(let n=0;n<10;n++){
+      go(0,0,.84,n*pi/5)
+      go(0,r)
+      if(n%2)P('M0 -16 L6 0 0 21 -6 0Z',G(-10,15,'#e5ffff','#52d7ff'),'#defcff',1.7)
+      else sparkle(0,0,11,'#fff7b1')
+      end();end()
+    }
+    end()
+  }else if(e.type==='crown'){
+    const u=soft?1:Math.min(1,f*4),ty=y<170?56:-58
+    go(x,y+ty*(soft?.6:.65+f*.63),.5+u*.62)
+    glow(0,0,72,'#ffcc42a8')
+    if(!soft)for(let n=0;n<10;n++){
+      const a=2*pi*n/10
+      sparkle(Math.cos(a)*(31+f*27),Math.sin(a)*(25+f*15),8,'#ffda76')
+    }
+    Adventure.token(0,0,1.15,true)
+    end()
+  }else if(e.type==='whistle'){
+    if(!soft)O(x,y,51+f*21,null,'#ffd789a3',2.3)
+  }else if(e.type==='cancelCall'){
+    label('召唤打断！',x,y<166?y+60:y-65,20,'#c4ffb9',ink,5)
+    if(!soft)for(let j=0;j<6;j++){
+      const a=j*pi/3+.35
+      Art.leaf(x+Math.sin(a)*(44+f*30),y+Math.cos(a)*(43+f*31),.51,a+f*2)
+    }
+  }else if(e.type==='thaw'){
     for(const p of data){
       const u=Math.min(1,1.7*f),dx=(X(p)-x)*u,dy=(Y(p)-y)*u
       const r=Math.hypot(dx,dy)
@@ -2259,7 +2815,13 @@ function effect(e,t,soft,X,Y){
   }else if(e.type==='reflect'){
     const u=Math.min(1,f*2.1)
     const vx=X(data)+(x-X(data))*u,vy=Y(data)+(y-Y(data))*u-46*Math.sin(u*pi)
-    if(!soft&&u<1)Story.bubble(vx,vy,.57,t)
+    if(!soft&&u<1){
+      for(let i=1;i<7;i++){
+        const a=Math.max(0,u-i*.042)
+        O(X(data)+(x-X(data))*a,Y(data)+(y-Y(data))*a-46*Math.sin(a*pi),8-i,'#74fdffbb','#e0ffffbc',1.3)
+      }
+      glow(vx,vy,31,'#7defffb6');Story.bubble(vx,vy,.57,t);star(vx,vy,9)
+    }
     else O(x,y,26+f*24,null,'#9efeff',2.8)
     if(u>.6)label('破壳反击',x,y<167?y+48:y-51,19,'#a6fffb',ink,4)
   }else if(e.type==='stagger'){
@@ -2268,7 +2830,7 @@ function effect(e,t,soft,X,Y){
   }
   end()
 }
-return {shoal,surge,gates,fork,crystal,cracks,crab,bubble,snow,effect}
+return {shoal,surge,gates,fork,crystal,cracks,crab,bubble,pine,snow,effect}
 })()
 
 </script>
@@ -2584,10 +3146,16 @@ function draw(g,events,choice,ext,uiTime,settings,armed=-1){
   if(g.map.alt)Signals.fork(g,t,soft,X,Y)
   const home=p[p.length-1],bit=t-g.bitten<.63
   Story.hero(g,X(home),Y(home),t,settings.skin)
-  if(!g.towers.length&&g.map.i===0&&!g.endless&&!choice){
-    const q={x:2,y:2}
-    O(X(q),Y(q),26+Math.sin(t*4)*3,null,'#ffe380',2.7)
-    star(X(q),Y(q)-31+3*Math.cos(t*5),9)
+  const q=settings.suggest!==false&&!choice&&Orchard.suggest(g)
+  if(q&&(armed<0||q.type===armed)){
+    const z=soft?0:Math.sin(t*4)
+    go(X(q),Y(q))
+    glow(0,0,40,'#ffe87a59')
+    O(0,0,28+z*2,'#ffce5b26','#fff2a6',2.9)
+    O(0,0,31+z*2,null,'#d99535',1.4)
+    star(0,-28+3*z,10.5)
+    for(const d of [-1,1])sparkle(23*d,-14-z*2,5,'#fffabc')
+    end()
   }
   if(armed>=0){
     const color=towers[armed].color
@@ -2626,6 +3194,7 @@ function draw(g,events,choice,ext,uiTime,settings,armed=-1){
   // face and the countdown even when pausing exactly on a rocket impact.
   const leader=g.mobs.some(m=>m.boss||m.scout)
   const behind=v=>leader&&(v.type==='boom'||v.type==='ring'||v.type==='meteor'||v.type==='freeze'||v.type==='shatter'||v.type==='ice')
+  for(const v of events)if(v.type==='frost')Signals.effect(v,t,soft,X,Y)
   if(leader)for(const v of events)if(behind(v)){
     go();if(soft)alpha(.75);fx(v,t);burst(v,t,soft);end()
   }
@@ -2664,8 +3233,8 @@ function draw(g,events,choice,ext,uiTime,settings,armed=-1){
   }
   for(const b of g.bullets)bullet(b)
   for(const v of events){
-    if(behind(v))continue
-    if(v.type==='reflect'||v.type==='stagger'||v.type==='thaw'){
+    if(behind(v)||v.type==='frost')continue
+    if(v.type==='reflect'||v.type==='stagger'||v.type==='thaw'||v.type==='crown'||v.type==='whistle'||v.type==='cancelCall'){
       Signals.effect(v,t,soft,X,Y);continue
     }
     go();if(soft)alpha(.75)
@@ -2674,6 +3243,7 @@ function draw(g,events,choice,ext,uiTime,settings,armed=-1){
   }
   if(leader)for(const m of g.mobs){
     if(m.marked)Signals.crab(g,m,t,soft,X,Y)
+    if(m.boss==='pine')Signals.pine(m,X(m),Y(m),t,soft)
     if(m.boss==='snow'||m.scout==='snow')Signals.snow(m,X(m),Y(m),t,soft)
   }
   if(g.focus)crosshair(g.focus,g.paused?uiTime:t)
@@ -2741,6 +3311,10 @@ const Sounds=(()=>{
     if(t-(last[k]??-1)<.085)return
     last[k]=t
     switch(k){
+      case 'whistle':voice(690,1420,.30,.045);voice(1160,770,.27,.036,'sine',.14);break
+      case 'cancelCall':voice(520,166,.19,.06,'triangle');voice(1890,780,.24,.06,'wind');break
+      case 'frost':voice(1120,274,.32,.19,'wind');voice(1870,2014,.22,.045);voice(161,60,.3,.095);break
+      case 'crown':voice(320,1027,.23,.067,'triangle');voice(875,1842,.3,.07,'sine',.09);voice(932,3900,.38,.07,'wind');break
       case 'warn':voice(260,620,.28,.047);break
       case 'brace':voice(186,420,.57,.072,'triangle');voice(660,300,.41,.063,'wind');break
       case 'thaw':voice(2290,1320,.23,.045);voice(1660,420,.28,.054,'wind');break
@@ -2779,7 +3353,7 @@ const Sounds=(()=>{
 const Journal=(()=>{
   const modes=['经典闯关','闪电守卫','亲子合作','无尽守卫']
   const ids=['classic','blitz','family','endless']
-  const costumes=['红围巾','探险家','小水手','小雪人','熊猫仔','黄金国王']
+  const costumes=['红围巾','探险家','小水手','小雪人','熊猫仔','黄金国王','星灯守卫','泡泡船长','极光骑士']
   const monsters=['n','f','a','s','m','stag','pine','crab','snow']
   const notes=['喜欢排队散步，太阳花能同时照顾一整群。','自称跑得比风快，直到遇见第一座冰星塔。','把锅盖当盔甲。毒菇能削弱它的防御。','一紧张就分成两只，别让它走到最后一个弯。','个头小，脾气急。用风刃扫过它们整排。']
   const glyphs={
@@ -2790,10 +3364,12 @@ const Journal=(()=>{
     go:'M9 5L16 12 9 19'
   }
   const glyph=id=>'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="'+glyphs[id]+'"/></svg>'
-  const eligible=save=>[true,...[3,6,9].map(i=>!!save.best[i].stars),save.best.every(v=>v.clear),save.best.every(v=>v.stars===3)]
+  const eligible=save=>[true,...[3,6,9].map(i=>!!save.best[i].stars),save.best.every(v=>v.clear),save.best.every(v=>v.stars===3),
+    save.honors.filter(v=>v.task).length>=3,save.honors.filter(v=>v.hunt).length>=5,
+    save.honors.every(v=>v.hunt&&v.task)]
   function init({$,pic,read,write,save,modal,close,notify,guide,changed,muted,profile}){
     const pref=read('settings',{})
-    const settings={soft:!!pref.soft,night:!!pref.night,skin:eligible(save)[pref.skin]?Number(pref.skin):0,volume:[.2,.42,.68,.92].includes(pref.volume)?pref.volume:.68}
+    const settings={suggest:pref.suggest!==false,soft:!!pref.soft,night:!!pref.night,skin:Number.isInteger(pref.skin)&&eligible(save)[pref.skin]?pref.skin:0,volume:[.2,.42,.68,.92].includes(pref.volume)?pref.volume:.68}
     const raw=read('seen',[])
     const found=new Set(Array.isArray(raw)?raw.filter(k=>monsters.includes(k)):[])
     let mode='classic',record=Math.max(0,Math.floor(Number(read('record',0))||0))
@@ -2820,7 +3396,7 @@ const Journal=(()=>{
     }
     function drawModes(){
       const available=save.best.every(b=>b.stars>0)
-      const desc=['十个关卡，挑战满血和全清。','任选已解锁地图打六波，带 80 枚额外金币出发。','一人建塔，一人施法，每波一起开战。',available?'每五波迎战首领，每十波挑选强化。最高 '+record+' 波。':'集齐十关通关记录，开启专属地图「永夜花园」。']
+      const desc=['逐关出发，挑战满血、全清与首领猎手。','任选已解锁地图打六波，带 80 枚额外金币出发。','一人建塔，一人施法，每波一起开战。',available?'每五波迎战首领，每十波挑选强化。最高 '+record+' 波。':'集齐十关通关记录，开启专属地图「永夜花园」。']
       modal('modes','今晚怎么玩','<div class="cards" id="modeCards"></div><p>经典闯关记录星级和勋章，所有模式都可以收集怪物。</p>')
       ids.forEach((id,i)=>{
         const b=document.createElement('button')
@@ -2839,7 +3415,7 @@ const Journal=(()=>{
     }
     function dress(){
       modal('dress','萝卜衣橱','<div class="cards triple" id="outfits"></div><p>点选已获得的装扮，出发时就穿这一套。</p>')
-      const locks=['自带装扮','通过第 4 关','通过第 7 关','通过第 10 关','十关全清道具','收集 30 颗星']
+      const locks=['自带装扮','通过第 4 关','通过第 7 关','通过第 10 关','十关全清道具','收集 30 颗星','完成 3 项挑战','集齐 5 枚猎手章','集齐挑战和猎手章']
       const ok=eligible(save)
       costumes.forEach((name,i)=>{
         const b=document.createElement('button')
@@ -2864,11 +3440,12 @@ const Journal=(()=>{
       $('towerBook').onclick=guide
     }
     function preferences(){
-      modal('settings','座舱设置 · V2.2','<div id="prefList"></div><div id="autoView"></div><p>独立打开时尝试保持常亮，在大厅内由大厅管理。</p>')
+      modal('settings','座舱设置 · V2.3','<div id="prefList"></div><div id="autoView"></div><p>独立打开时尝试保持常亮，在大厅内由大厅管理。</p>')
       $('autoView').textContent=profile()
       const rows=[
         ['画面亮度','night',[false,true],['标准','柔光']],
         ['动态效果','soft',[false,true],['完整','轻量']],
+        ['开局推荐','suggest',[true,false],['显示','关闭']],
         ['音效音量','volume',[.2,.42,.68,.92],['轻','低','中','高']]
       ]
       for(const [label,key,values,words] of rows){
@@ -2890,9 +3467,9 @@ const Journal=(()=>{
     $('settings').innerHTML=glyph('settings')
     $('modes').onclick=drawModes;$('skins').onclick=dress;$('settings').onclick=preferences
     apply()
-    return {settings,meet,collection,sync,best,drawModes,preferences,get record(){return record},get mode(){return mode},get name(){return modes[ids.indexOf(mode)]}}
+    return {settings,meet,collection,sync,best,drawModes,preferences,setMode(id){mode=id;apply()},get record(){return record},get mode(){return mode},get name(){return modes[ids.indexOf(mode)]}}
   }
-  return {init}
+  return {init,eligible,costumes}
 })()
 
 </script>
@@ -3014,26 +3591,30 @@ function init({$,pic,arm,order}){
       const on=!!m&&g.focus===m
       const sub=m?(on?'再点取消':i===1?props[m.kind][0]+'  +'+m.gold+' 金币':Orchard.scouts[m.scout]||(Orchard.bosses[m.boss]||Orchard.foes[m.kind])[0]):
         ['等待出怪','已全清',g.endless?'每五波出现':g.wave===g.map.waves.length&&g.spawned===g.map.waves.at(-1).units.length?'已击退':'终波登场'][i]
-      if(i===2)put(b.querySelector('b'),m?.scout?'锁定先锋':'锁定首领')
+      const trapped=i===2&&g.towers.some(t=>t.bubble>g.time)
+      if(i===2)put(b.querySelector('b'),trapped?'解救炮塔':m?.scout?'锁定先锋':'锁定首领')
       if(i===1)put(b.querySelector('b'),m?.kind==='C'?'瞄准宝箱':'清理障碍')
-      put(b.querySelector('small'),sub)
+      put(b.querySelector('small'),trapped?'点此破泡反击':sub)
+      b.classList.toggle('rescue',trapped)
       b.disabled=!m||g.status!=='play'
       b.classList.toggle('active',on)
       if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',String(on))
     }
   }
-  function refresh(g,choice,armed){
-    const id=[g.hp,g.cash,g.kills,g.items.length,g.focus?.id,g.wave,g.spawned,g.mobs.length,
+  function refresh(g,choice,armed,rec){
+    const progress=g.mode==='classic'?Adventure.questLine(g):''
+    const id=[rec?.type,progress,g.towers.some(t=>t.bubble>g.time),g.hp,g.cash,g.kills,g.items.length,g.focus?.id,g.wave,g.spawned,g.mobs.length,
       g.towers.length,armed,choice?.tower?.id,!!choice,g.status,g.paused].join('.')
     if(id===was)return
     was=id
     for(const [k,b] of cards.entries()){
       b.disabled=g.cash<towers[k].cost[0]||g.status!=='play'
       b.classList.toggle('active',armed===k)
+      b.classList.toggle('recommended',!!rec&&!choice&&armed<0&&rec.type===k)
       b.setAttribute('aria-pressed',String(armed===k))
     }
     put($('buildHelp'),armed>=0?'点空地建'+towers[armed].name+' · 再点炮塔取消':
-      choice&&!choice.tower?'点左侧炮塔也可直接建造':choice?'点炮塔可预选下一座':'先选炮塔，再点空地建造')
+      choice&&!choice.tower?'点左侧炮塔也可直接建造':choice?'点炮塔可预选下一座':progress&&(g.towers.length||g.wave)?'✦ '+Orchard.missions[g.map.i][0]+'  ·  '+progress:'先选炮塔，再点空地建造')
     const slim=document.body.classList.contains('slim')
     put($('tally'),slim?'击退 '+g.kills+' · 道具 '+g.items.length:'击退 '+g.kills+' 只　·　剩 '+g.items.length+' 件道具')
     for(const [i,v] of Array.from($('health').children).entries())v.classList.toggle('empty',i>=g.hp)
@@ -3042,6 +3623,226 @@ function init({$,pic,arm,order}){
   return {launch,refresh,targets,reset(){was=''},leave(){game=null}}
 }
 return {apply,chapters,init}
+})()
+
+</script>
+<script>
+/* V2.3. Optional objectives and in-car pick-up-and-play.
+   All artwork uses the same paths as the board, even in the large diorama. */
+const Adventure=(()=>{
+'use strict'
+const {missions,levels,worlds,objective,bosses}=Orchard
+const {go,end,alpha,P,O,E,B,L,G,glow,shadow,star,sparkle,ink,white,carrot,coin}=Art
+const num=i=>String(i+1).padStart(2,'0')
+const bright=['#69edb5','#78e4ff','#bdb4ff']
+function token(x,y,s=1,hunt=false){
+  go(x,y,s)
+  for(const d of [-1,1]){
+    go(0,0,d,0,1)
+    P('M2 6 L14 5 21 25 13 22 8 29Z',hunt?'#f46a71':'#69ccbe',ink,2.4)
+    L(10,12,14,20,'#ffd585',2);end()
+  }
+  O(0,-2,22,ink)
+  O(0,-3,20,G(-22,20,'#fff4b3','#ffc237','#e5872a'))
+  O(0,-3,15.5,hunt?'#b54253':'#1e6870','#8c482d',1.6)
+  if(hunt)Story.crown(0,4,.64)
+  else star(0,-3,12)
+  sparkle(15,-15,6);end()
+}
+function stamp(i,x,y,s=1){
+  go(x,y,s)
+  glow(0,0,46,bright[levels[i].world]+'4f');shadow(0,27,28)
+  if(!i)Art.prop('C',0,1,.97)
+  else if(i===1){coin(-6,2,21);coin(13,9,14);sparkle(9,-17,6)}
+  else if(i===7)Story.ice(0,0,1.02)
+  else if(i===6||i===9)Story.boss(levels[i].boss,0,6,.75)
+  else if(i===5){Art.portal(0,1,.82,.8)}
+  else Art.tower([0,0,2,1,0,5,4,3,5][i],2,1,3,1,-1.13,.5)
+  end()
+}
+function questLine(g){
+  const q=objective(g)
+  return q.met?'已达成':q.missed?'下次再试':(g.map.i===1?'已建 ':'')+Math.min(q.value,q.target)+' / '+q.target
+}
+function reason(g,won){
+  const {stats:s,highlights:h,map}=g
+  const loss=s.causes,peak=Object.entries(loss).sort((a,b)=>b[1]-a[1])[0]
+  const who=g.endless?s.lastBite:map.boss
+  if(s.escaped&&(peak[0]==='b'||s.lastBite===who)){
+    const tip={pine:'松果王吹哨时点它，集火 1 秒能阻止援军。',
+      crab:'泡泡困住炮塔时点破它，能破壳并反击。',
+      snow:h.finalStop?'已经打断冲刺。在最后一弯补毒菇和火箭。':'雪团王亮橙圈时点它，持续集火打断冲刺。',
+      stag:'提前在拐角放毒菇和火箭，点巨角王集中火力。'}
+    return '首领溜走了 · '+(tip[who]||map.tip)
+  }
+  if(map.alt&&s.leaks[0]!==s.leaks[1]){
+    const p=s.leaks[0]>s.leaks[1]?0:1
+    return (p?'下路':'上路')+'漏怪损失 '+s.leaks[p]+' 点生命 · 在汇合处补冰星和火箭。'
+  }
+  if(peak[1]){
+    const note={f:'在前两个弯道补冰星，留住飞毛腿。',n:'把太阳花放进内弯，让它同时照顾两段路。',a:'用毒菇削弱铁甲，火箭在后方接力。',m:'在出口前补太阳花，接住分裂的小团子。',s:'在直道用风刃穿透分裂怪，弯道补太阳花。',b:map.tip}
+    return Orchard.foes[peak[0]][0]+'造成 '+peak[1]+' 点伤害 · '+note[peak[0]]
+  }
+  return won?'':map.tip
+}
+// A large companion illustration on the other half of a panoramic display.
+// This stays out of the hit-test tree and is never drawn per animation frame.
+function diorama(i,skin,kind,mode){
+  const w=levels[i].world,hue=bright[w],boss=mode==='endless'?'pine':levels[i].boss
+  const lost=kind==='lost',won=kind==='won',closet=kind==='dress'
+  const {label}=Scenery
+  go(440,308)
+  glow(0,-30,342,'#112e59ee')
+  for(let n=0;n<24;n++){
+    go(0,-27,1,n*Math.PI/12)
+    P('M-4 0 L-27 -272 L22 -272 5 0Z',G(-272,0,hue+'00',hue+'3b'));end()
+  }
+  O(0,-31,198,G(-232,167,'#17254dee',hue+'b8','#f3ce837d'),'#ffefa270',2.5)
+  O(0,-31,210,null,'#ffeea346',2)
+  for(let n=0;n<40;n++){
+    const a=n*2.4,r=157+Math.sin(n*27.2)*134
+    if(n%3&&Math.cos(a)*r<184)sparkle(Math.sin(a)*r*1.4,Math.cos(a)*r-27,2+n%7,n%2?'#fceba7':'#b4f8ff')
+  }
+  go(0,62)
+  E(0,33,275,55,'#111b38',ink,5)
+  E(0,24,276,53,G(-15,90,'#4899a9','#274b75','#112951'),ink,4)
+  E(0,9,274,52,G(-48,55,'#e6ffea',hue,'#39868f'),white,3)
+  for(const d of [-1,1]){
+    for(let j=0;j<3;j++)Scenery.pine(d*(163+j*31),2+j*3,1.07-.2*j,w)
+  }
+  if(won||closet){
+    for(const d of [-1,1]){
+      shadow(d*143,15,60);token(d*148,-36,2.1,d===1)
+      sparkle(d*204,-53,12)
+    }
+    shadow(0,27,95);carrot(4,-67,2.65,.18,'yay',skin)
+    if(!closet)Story.crown(4,-207,1.9)
+  }else{
+    shadow(97,4,100)
+    Story.boss(boss,103,-77,2.85,.37,boss==='snow'?1:2)
+    shadow(-89,34,75);carrot(-87,-36,2.04,.44,lost?'ow':'ha',skin)
+    Art.tower([3,0,2,1,0,5,4,3,5,1][i],3,-187,14,1.45,-1,.2)
+    Art.prop('C',198,26,1.44)
+    sparkle(167,-5,9)
+  }
+  for(let j=0;j<7;j++)star((j-3)*44,63+10*Math.cos((j-3)*.55),9+(j===3?6:0))
+  end()
+  const title=closet?'小萝卜的新衣':won?'守卫成功':lost?'再试一次吧':mode==='endless'?'永夜花园':worlds[w]+'  ·  '+levels[i].name
+  label(title,0,196,39,'#fff2ba',ink,9)
+  const desc=closet?'完成经典挑战，收集专属装扮':won?'把胜利的星星带回小岛':lost?'调整塔位，重新出发':kind==='quests'?'首领猎手  ·  击退首领并通关':bosses[boss][0]+'  ·  '+bosses[boss][1]
+  label(desc,0,248,desc.length>32?20:23,'#cef6ff',ink,6,700)
+  end()
+}
+
+function init({$,pic,icon,save,modal,showArt,begin,start,travelRows,notify}){
+  let latest='',cue='',key=''
+  function tickets(){
+    const done=save.honors.filter(v=>v.task).length,kills=save.honors.filter(v=>v.hunt).length
+    const trips=travelRows(),s=trips[0],id=[done,kills,s?.rev,trips.length].join('.')
+    if(latest===id)return
+    latest=id
+    $('quests').innerHTML='<span>挑战手册<small>挑战 '+done+'　猎手 '+kills+'</small></span>'+icon('right')
+    $('quests').prepend(pic(70,68,(x,y)=>token(x,y-2,1.13,true)))
+    $('travel').hidden=!s
+    if(!s)return
+    $('travel').innerHTML='<span>继续守卫<small>'+(s.mode==='endless'?'永夜':num(s.index)+' 关')+' · 第 '+(s.wave+(s.prep>0&&!s.picks?1:0))+' 波</small></span>'+icon('right')
+    $('travel').prepend(pic(70,68,(x,y)=>{go(x,y);O(0,0,27,'#8dffe035','#9ff4e4',2);carrot(0,5,.58,.4,'ha');end()}))
+    $('travel').onclick=()=>trips.length===1?travel(s):journeys()
+  }
+  function quests(world){
+    const total=save.honors.filter(v=>v.hunt).length,done=save.honors.filter(v=>v.task).length
+    modal('quests','挑战手册','<div id="regions" class="row"></div><div id="goals"></div>'+
+      '<p>经典模式完成目标并通关可点亮挑战，击退首领并通关可得猎手章。<br><b>挑战 '+done+' / 10　·　首领猎手 '+total+' / 10</b>　一星即可解锁下一关。</p>')
+    const a=Scenery.first(world),b=Scenery.first(world+1)||10
+    showArt(Math.max(a,Math.min(b-1,save.open)),'quests','classic')
+    worlds.forEach((w,i)=>{
+      const btn=document.createElement('button')
+      btn.className='nav'+(world===i?' picked':'');btn.textContent=w
+      btn.dataset.region=i
+      btn.onclick=()=>quests(i)
+      $('regions').append(btn)
+    })
+    for(let i=a;i<b;i++){
+      const [title,goal]=missions[i],v=save.honors[i],locked=i>save.open
+      const r=document.createElement('button')
+      r.className='goal'+(v.task?' met':'')
+      r.disabled=locked;r.dataset.quest=i+1
+      r.innerHTML='<b>'+num(i)+'</b><span class="mission"><b>'+title+'<small>'+levels[i].name+'</small></b><small>'+goal+'</small></span>'+
+        '<span class="trophy'+(v.hunt?'':' pending')+'">猎手</span><strong>'+(locked?icon('lock')+'未解锁':v.task?'已达成':'去挑战')+'</strong>'+icon('right')
+      r.querySelector('.mission').before(pic(80,75,(x,y)=>stamp(i,x,y,.96)))
+      r.querySelector('.trophy').prepend(pic(42,46,(x,y)=>token(x,y-2,.75,true)))
+      r.onclick=()=>{if(i<=save.open)start(i,'classic')}
+      $('goals').append(r)
+    }
+  }
+  const place=s=>s.mode==='endless'?'永夜花园':num(s.index)+' · '+levels[s.index].name
+  const wave=s=>s.picks?'选祝福':s.prep>0?'第 '+(s.wave+1)+' 波待战':'第 '+s.wave+' 波'
+  function journeys(page=0){
+    const data=travelRows()
+    if(!data.length){tickets();return}
+    const pages=Math.ceil(data.length/4)
+    page=Math.min(pages-1,page)
+    modal('trips','守卫行囊','<div id="runs"></div><div id="pager" class="row"><button class="nav">'+icon('back')+'上一页</button>'+
+      '<b>'+(page+1)+' / '+pages+'</b><button class="nav">下一页'+icon('right')+'</button></div><p>各关和各模式分别保存，最近玩过的排在前面。</p>')
+    for(const [n,s] of data.slice(page*4,page*4+4).entries()){
+      const r=document.createElement('button')
+      r.className='goal';r.dataset.run=page*4+n
+      r.innerHTML='<span class="mission"><b>'+place(s)+'</b><small>'+Camp.names[s.mode]+' · '+s.cols+' 列</small></span><b>'+wave(s)+'</b><span>'+icon('heart')+' '+s.hp+'</span>'+icon('right')
+      r.prepend(pic(77,76,(x,y)=>stamp(s.index,x,y,.94)))
+      r.onclick=()=>travel(s,page)
+      $('runs').append(r)
+    }
+    const [prev,next]=$('pager').querySelectorAll('button')
+    $('pager').hidden=pages===1
+    prev.disabled=!page;next.disabled=page>=pages-1
+    prev.onclick=()=>journeys(page-1);next.onclick=()=>journeys(page+1)
+  }
+  function travel(s,page=null,restart=false){
+    const label=place(s)
+    modal('travel',restart?'从头开始这一关？':'继续这场守卫？',
+      '<div id="runCard"><div><span>'+Camp.names[s.mode]+'　'+s.cols+' × 7</span><h3>'+label+'</h3><b>'+wave(s)+'</b><span>'+icon('heart')+' '+s.hp+' / 10　'+s.towers.length+' 座塔</span></div></div>'+
+      '<p>'+(restart?'重新开始会替换本关这份进度，已获得的星级与勋章会保留。':'保留原来的棋盘和塔位。回来时先暂停，点「继续」再开战。')+'</p>'+
+      '<div class="row buttons">'+(page!==null&&!restart?'<button class="nav" id="allRuns">全部进度</button>':'')+
+      '<button class="nav" id="fresh">'+(restart?'确定重开':'重新开始')+'</button><button class="honey" id="restore">'+(restart?'保留进度':icon('play')+'继续守卫')+'</button></div>')
+    showArt(s.index,'travel',s.mode)
+    $('runCard').prepend(pic(188,172,(x,y)=>{
+      glow(x,y,90,bright[levels[s.index].world]+'66')
+      shadow(x,y+54,73);Story.boss(s.mode==='endless'?'pine':levels[s.index].boss,x,y+18,1.79,.21)
+      sparkle(x-56,y-53,10);sparkle(x+66,y-34,6)
+    }))
+    if($('allRuns'))$('allRuns').onclick=()=>journeys(page)
+    $('restore').onclick=()=>restart?travel(s,page):begin(s.index,s.mode,s,true)
+    $('fresh').onclick=()=>restart?begin(s.index,s.mode,s,false):travel(s,page,true)
+  }
+  function hud(g,v,boss,choice,assist){
+    const q=$('challenge'),b=$('aimKey')
+    const active=!v.wings&&!v.folded&&!choice&&g.status==='play'
+    q.hidden=!active||g.mode!=='classic';b.hidden=!active||!boss
+    if(!q.hidden){
+      const mission=objective(g),id=[g.map.i,questLine(g)].join('/')
+      if(cue!==id){
+        cue=id;q.dataset.state=mission.met?'met':mission.missed?'missed':'live'
+        q.innerHTML='<b>'+mission.name+'</b><span>'+questLine(g)+'</span>'
+        q.prepend(pic(72,67,(x,y)=>stamp(g.map.i,x,y,.8)))
+      }
+    }
+    if(!b.hidden){
+      const trapped=g.towers.some(t=>t.bubble>g.time)
+      const id=[boss.scout,boss.boss,boss.id,g.focus===boss,trapped].join('/')
+      if(key!==id){
+        key=id
+        const text=trapped?'救出炮塔':g.focus===boss?'取消集火':boss.scout?'锁定先锋':'锁定首领'
+        b.classList.toggle('rescue',trapped)
+        b.classList.toggle('active',!trapped&&g.focus===boss)
+        b.textContent=text
+        b.prepend(pic(82,71,(x,y)=>boss.scout?Story.scout(boss.scout,x,y+4,.94):Story.boss(boss.boss,x,y+6,.83)))
+        b.onclick=assist
+      }
+    }
+  }
+  return {tickets,quests,travel,journeys,hud,reset(){key=cue=''}}
+}
+return {init,diorama,stamp,questLine,token,reason}
 })()
 
 </script>
@@ -3116,11 +3917,49 @@ function syncProgress(incoming){
     if(missing)write('progress',save)
   }
 }
+// Retain the old progress payload so another screen on V2.2 can still
+// merge stars and badges without stripping the new collection.
+Object.defineProperty(save,'honors',{value:levels.map(()=>({hunt:false,task:false}))})
+function honors(remote,changed=false){
+  const current=read('honors23',[])
+  if(!Array.isArray(current)){unreadable.add('honors23');unavailable=true;return}
+  const incoming=Array.isArray(remote)?remote:[]
+  for(const [i,v] of save.honors.entries()){
+    for(const key of ['hunt','task']){
+      v[key] ||= current[i]?.[key]===true||incoming[i]?.[key]===true
+      if(v[key]&&!current[i]?.[key])changed=true
+    }
+  }
+  if(changed)write('honors23',save.honors)
+}
+honors()
+let storage
+try{storage=window.localStorage}catch{}
+const vault=Camp.vault(storage,prefix)
+let saving='',hasRun=false,requestedSave=false,goalNoted=false
+const travelRows=()=>vault.listAll(save)
+function checkpoint(force=false){
+  requestedSave=false
+  if(!g||g.status!=='play'||(!force&&!hasRun&&!g.wave&&!g.towers.length&&g.cash===g.map.cash&&!g.focus))return
+  const flag=vault.commit(g,speed)
+  if(flag==='saved'){hasRun=true;return}
+  if(saving!==flag){
+    saving=flag
+    notify(flag==='stale'?'另一窗口已接管续玩，本局不覆盖它的进度':'当前浏览器无法保存续玩进度',2.6)
+  }
+}
+function deferSave(){
+  if(requestedSave||!g||g.status!=='play')return
+  requestedSave=true
+  const run=g
+  queueMicrotask(()=>{if(requestedSave&&run===g)checkpoint()})
+}
 let muted=!!read('muted',false), selected=save.open,world=levels[selected].world
 let g=null,choice=null,dialog='',speed=1,events=[],zoom=1,ext=0,frameTime=0,bank=0,clock=0
 let lastHud='',lastTip='',lastCash=-1,noticeUntil=0,mapPet=-1,wasNear=false
 let book,victoryTime=0,discovery='',view,armed=-1
 const cockpit=Cockpit.init({$,pic,arm,order:quickFocus})
+const adventure=Adventure.init({$,pic,icon,save,modal,showArt,begin,start,travelRows,notify})
 const wallet={x:366,y:45}
 const hands=new Map()
 function walletPosition(){
@@ -3181,6 +4020,7 @@ function resize(){
   Board.configure(view)
   Cockpit.apply(view)
   if($('autoView'))$('autoView').textContent=profile()
+  if(dialog)paintArt()
   watch=late=steady=quality=0
   raster()
   if(!view.wings)armed=-1
@@ -3231,7 +4071,16 @@ async function awake(){
 }
 document.addEventListener('pointerdown',()=>{Sounds.unlock();awake()},{capture:true,passive:true})
 addEventListener('storage',e=>{
-  if(!e.newValue||!e.key?.startsWith(prefix))return
+  if(!e.key?.startsWith(prefix))return
+  if(e.key.startsWith(prefix+'trip23_')){
+    if(!g&&!dialog)adventure.tickets()
+    return
+  }
+  if(!e.newValue)return
+  if(e.key===prefix+'honors23'){
+    try{honors(JSON.parse(e.newValue))}catch{return}
+    if(!g&&!dialog)mapUI()
+  }
   if(e.key===prefix+'progress'){
     let remote
     try{remote=JSON.parse(e.newValue)}catch{return}
@@ -3249,9 +4098,10 @@ document.addEventListener('visibilitychange',()=>{
   }else awake()
   frameTime=0;Sounds.gate(muted,!!g?.paused||document.hidden)
 })
-addEventListener('pagehide',()=>{if(lock)lock.release().catch(()=>{})})
+addEventListener('pagehide',()=>{checkpoint();if(lock)lock.release().catch(()=>{})})
 addEventListener('pageshow',awake)
 function exitGame(){
+  checkpoint()
   if(embedded){
     if(g)g.paused=true
     Sounds.gate(muted,true)
@@ -3259,6 +4109,7 @@ function exitGame(){
   }else showMap()
 }
 function mapUI(){
+  adventure.tickets()
   Cockpit.chapters(view,world,save,icon)
   const locked=selected>save.open&&book.mode!=='endless'
   $('score').innerHTML='<span>'+save.best.reduce((s,b)=>s+b.stars,0)+' <small>/ 30</small></span><i></i><span>'+save.best.filter(b=>b.gold).length+' <small>/ 10</small></span>'
@@ -3288,7 +4139,7 @@ function mapUI(){
 function showMap(){
   if(g)g.paused=true
   $('tip').style.visibility='visible'
-  cockpit.leave()
+  cockpit.leave();document.body.classList.remove('family')
   g=null;armed=-1;choice=null;events=[];dialog='';bank=0
   for(const id of ['play','wheel','notice','veil','panel'])display(id,false)
   display('map',true);world=book.mode==='endless'?0:levels[selected].world;resize();mapUI();audioUI()
@@ -3298,19 +4149,42 @@ function flip(d){
   selected=clamp(save.open,first(world),first(world)+positions[world].length-1)
   display('notice',false);mapUI();backdrop();Sounds.play('tap')
 }
-function start(i){
-  if(i>save.open||!levels[i])return
-  selected=i;world=levels[i].world;g=new Battle(i,event,Math.random,book.mode,view.panoramic);wasNear=false;armed=-1
-  speed=1;events=[];discovery='';choice=null;dialog='';bank=0;frameTime=0;lastCash=-1;lastHud=lastTip=''
+function start(i,mode=book.mode){
+  syncProgress();honors()
+  if(i>save.open||!levels[i]||mode==='endless'&&!save.best.every(b=>b.stars))return
+  const prior=travelRows().find(s=>s.mode===mode&&(s.index===i||mode==='endless'))
+  if(prior)return adventure.travel(prior)
+  begin(i,mode)
+}
+function begin(i,mode,prior=null,restore=false){
+  if(i>save.open||!levels[i]||mode==='endless'&&!save.best.every(b=>b.stars))return
+  const claimed=vault.claim(mode,i,prior)
+  if(claimed==='stale'){
+    releaseModal();showMap();notify('进度在另一窗口已更新，请重新选择');return
+  }
+  let next
+  try{next=restore?Camp.unpack(prior,event):Camp.seed(new Battle(i,event,Math.random,mode,view.panoramic))}
+  catch{releaseModal();showMap();notify('这份进度暂时无法打开，已保留原存档');return}
+  releaseModal();book.setMode(mode);cockpit.leave();adventure.reset()
+  selected=i;world=next.map.world;g=next;wasNear=false;armed=-1
+  goalNoted=restore&&Orchard.objective(g).met
+  hasRun=!!prior;requestedSave=false;saving='';resumeAfter=false
+  speed=restore?prior.speed:1;events=[];discovery='';choice=null;dialog='';bank=0;frameTime=0;lastCash=-1;lastHud=lastTip=''
   for(const id of ['map','panel','veil','wheel','notice'])display(id,false)
   display('play',true)
   $('levelName').innerHTML='<b>'+(g.mode==='classic'?'第 '+num(i)+' 关':book.name)+'</b>'+g.map.name
   document.body.classList.toggle('family',g.family)
   display('stageInfo',false);setupSkills()
-  $('speed').textContent='1×';$('speed').classList.remove('active')
-  resize();pause(false);Sounds.play('build')
+  $('speed').textContent=speed+'×';$('speed').classList.toggle('active',speed===2)
+  resize();pause(restore);Sounds.play('build')
+  if(prior&&!restore)checkpoint(true)
+  if(g.picks)draft(g.picks)
+  if(claimed==='readonly')notify('本局不能保存续玩进度，旧存档已保留',2.6)
+  else if(restore&&!g.picks)notify('已回到原来的棋盘，点「继续」开战',2.3)
+  else if(g.mode==='classic'&&i!==0&&!save.honors[i].task)notify('挑战 · '+Orchard.missions[i][1],1.9)
 }
 function event(type,p,data){
+  if(type==='income'||type==='wave'||type==='build'||type==='free')deferSave()
   if(type==='seen'){book.meet(p.boss||p.kind);return}
   if(type==='draft'){draft(data);return}
   if(type==='record'){book.best(data);return}
@@ -3319,28 +4193,35 @@ function event(type,p,data){
     return
   }
   if(type==='won'||type==='lost'){
+    requestedSave=false
+    if(vault.commit(g,speed,true)==='readonly')saving='readonly'
     if(type==='won'&&g.mode==='classic'){
-      syncProgress()
+      syncProgress();honors()
+      const owned=Journal.eligible(save),v=save.honors[selected]
+      v.hunt ||= g.stats.bossKills>0;v.task ||= Orchard.objective(g).met
+      honors(null,true)
       const r=save.best[selected]
-      const allStars=save.best.every(v=>v.stars===3),allCleared=save.best.every(v=>v.clear)
-      if(!r.stars)discovery=({3:'解锁探险家装扮',6:'解锁小水手装扮',9:'解锁小雪人装扮和无尽守卫'})[selected]||''
+      const endlessWasOpen=save.best.every(v=>v.stars)
       r.stars=Math.max(r.stars,data.stars);r.gold ||= data.gold;r.clear ||= data.clear
-      if(!allCleared&&save.best.every(v=>v.clear))discovery+='　解锁熊猫仔'
-      if(!allStars&&save.best.every(v=>v.stars===3))discovery+='　解锁黄金国王'
       save.open=Math.min(9,Math.max(save.open,selected+1));write('progress',save)
+      const unlocked=Journal.eligible(save).map((on,i)=>on&&!owned[i]?Journal.costumes[i]:'').filter(Boolean)
+      if(!endlessWasOpen&&save.best.every(v=>v.stars))unlocked.push('无尽守卫')
+      if(unlocked.length)discovery='新解锁　'+unlocked.join(' · ')
     }
     victoryTime=clock;Sounds.play(type);result(type==='won');return
   }
+  if(type==='crown')notify('击退'+Orchard.bosses[data][0]+'！'+(g.mode==='classic'?'通关可得首领猎手章':'守住这波！'))
+  if(type==='cancelCall')notify('打断成功！松果援军没来得及出发')
   if(type==='gift')notify('开出免费 Lv.2 '+towers[p.type].name+'！')
   if(type==='wave'&&g.map.waves[data-1].kinds.includes('b')){
     const id=g.map.waves[data-1].boss||g.map.boss
-    notify(Orchard.bosses[id][0]+'来了！'+({pine:'留意松果援军',crab:'点破泡泡救出塔',snow:'破甲后会召唤雪团',stag:'点它集中火力'})[id])
+    notify(Orchard.bosses[id][0]+'来了！'+({pine:'吹哨时点它集火',crab:'点破泡泡救出塔',snow:'破甲后会召唤雪团',stag:'点它集中火力'})[id])
   }
   if(type==='build'&&dist(p,g.map.path.at(-1))<2.6)g.cheer=g.time
-  if(type==='bubble'||type==='brace'||type==='warn')display('notice',false)
+  if(type==='bubble'||type==='brace'||type==='warn'||type==='whistle')display('notice',false)
   if(type==='income'||type==='bonus')Sounds.play('coin')
   if(p){
-    const life={reflect:.85,thaw:.55,stagger:.95,freeze:.58,combo:.75,slice:.21,jump:.39,free:.44,block:.55,shatter:.58,meteor:.52,rush:.82,summon:.77,heal:.65,hit:.24,ring:.41,ice:.33,boom:.36,coin:.81,gift:1.1,pop:.62,bite:.72,build:.5}[type]
+    const life={crown:1.45,whistle:.54,cancelCall:.97,frost:.47,reflect:.85,thaw:.55,stagger:.95,freeze:.58,combo:.75,slice:.21,jump:.39,free:.44,block:.55,shatter:.58,meteor:.52,rush:.82,summon:.77,heal:.65,hit:.24,ring:.41,ice:.33,boom:.36,coin:.81,gift:1.1,pop:.62,bite:.72,build:.5}[type]
     if(life){events.push({type,x:Board.X(p),y:Board.Y(p),data,life,start:g.time,wallet});if(events.length>160)events.splice(0,32)}
     if(type!=='hit'&&type!=='gift')Sounds.play(type)
   }
@@ -3348,6 +4229,7 @@ function event(type,p,data){
 function pause(value){
   if(!g||g.status!=='play')return
   g.paused=value;frameTime=0;bank=0
+  if(value)checkpoint()
   $('pause').classList.toggle('active',value)
   $('pause').innerHTML=value?icon('play')+'继续':icon('pause')+'暂停'
   Sounds.gate(muted,value||document.hidden);hud()
@@ -3359,7 +4241,16 @@ function hud(){
   if(g.family)skills()
   const boss=g.mobs.find(m=>m.boss||m.scout)
   stageInfo(boss)
-  if(view.wings)cockpit.refresh(g,choice,armed)
+  adventure.hud(g,view,boss,choice,assistBoss)
+  if(!goalNoted&&g.mode==='classic'&&g.status==='play'&&Orchard.objective(g).met){
+    goalNoted=true
+    if(!boss&&!g.paused&&!choice&&!dialog){
+      notify('挑战达成 · '+Orchard.missions[g.map.i][0]+'　通关即可点亮',1.85)
+      Sounds.play('crown')
+    }
+  }
+  const suggestion=book.settings.suggest&&Orchard.suggest(g)
+  if(view.wings)cockpit.refresh(g,choice,armed,suggestion)
   if(lastCash!==g.cash){
     $('coins').textContent=g.cash;$('coins').prepend(pic(30,30,(x,y)=>Art.coin(x,y,14)))
     lastCash=g.cash;walletPosition()
@@ -3404,7 +4295,10 @@ function hud(){
   else if(g.paused)text='<b>已暂停</b>  可建塔、升级或点选集火'
   else if(target?.kind==='I'&&g.linked(target).length)text='<b>集火糖冰</b>　碎裂时，附近糖冰会失去一半耐久'
   else if(target)text='<b>集火'+(Orchard.scouts[target.scout]||(Orchard.bosses[target.boss]||props[target.kind]||foes[target.kind])[0])+'</b> '+(g.towers.some(v=>dist(v,target)<=range(v))?'再点一次取消':'暂时没有炮塔能打到')
+  else if(g.mode==='classic'&&g.map.i===0&&g.stats.opening===1&&g.at(4,2)?.type===3&&g.at(4,3)?.kind==='C')text='<b>试试集火</b>　点太阳花下方的宝箱，能拿 65 金币'
+  else if(suggestion&&g.mode==='classic'&&g.wave<=1)text='<b>金星格 · '+towers[suggestion.type].name+'</b>　'+(suggestion.step===0?['靠近宝箱，清障拿金币','弯道清障，省下建塔的钱','沿直线贯穿整排障碍','先减速，下一座接火箭','涨潮后浅滩攻速提高 35%','减速拦住旋涡出口的怪物','在弯道同时清两边的障碍','同时融化旁边的两块糖冰','瞄准两路汇合的地方','先给铁甲怪挂上毒伤'][g.map.i]:towers[suggestion.type].desc)
   else if(g.family&&ready)text='一人负责建塔，一人施放魔法。准备好再开战'
+  else if(g.mode==='classic'&&g.wave>0&&g.map.waves[g.wave-1]?.lesson&&!ready&&g.spawned<=3&&!boss)text='<b>'+g.map.waves[g.wave-1].lesson+'</b> '+Orchard.missions[g.map.i][2]
   else if(boss?.scout)text=boss.scout==='snow'?'戴毛线帽的先锋会冲刺，出现橙圈时点它':'泡泡兵来了，点破困塔的泡泡就能反击'
   else if(boss&&g.map.i>=4)text='<b>首领出现</b>　点它集火，也要留意前方的小怪'
   else if(g.map.tides.length&&g.highTide)text='<b>涨潮中</b>　浅滩无法建塔，浅滩塔攻速提高 35%'
@@ -3424,12 +4318,22 @@ function arm(k){
   armed=armed===k?-1:k
   display('notice',false);Sounds.play('tap');hud()
 }
+function assistBoss(){
+  if(!g||dialog||choice||g.status!=='play')return
+  const boss=g.mobs.find(m=>m.boss||m.scout)
+  if(!boss)return
+  const trapped=g.towers.find(t=>t.bubble>g.time)
+  if(trapped)g.rescue(trapped)
+  else g.target(boss)
+  armed=-1;Sounds.play('tap');hud();deferSave()
+}
 function quickFocus(i){
   if(!g||dialog||g.family||!view.wings||g.status!=='play')return
+  if(i===2)return assistBoss()
   const o=cockpit.targets()[i]
   if(!o)return
   if(choice)hideWheel()
-  armed=-1;g.target(o);Sounds.play('tap');hud()
+  armed=-1;g.target(o);Sounds.play('tap');hud();deferSave()
 }
 function hideWheel(){
   choice=null;display('wheel',false);$('wheel').replaceChildren();hud()
@@ -3443,7 +4347,7 @@ function showWheel(p){
     b.setAttribute('aria-label',label+(cost!=null?' '+cost:''))
     b.innerHTML=label+(cost!=null?'<span>'+cost+'</span>':'')
     if(cost!=null)b.lastChild.prepend(goldPic())
-    b.onclick=()=>{if(choice!==p)return;fn();hideWheel()}
+    b.onclick=()=>{if(choice!==p)return;fn();hideWheel();deferSave()}
     wheel.append(b);return b
   }
   const places=Cabin.wheel(view,p,!!t)
@@ -3456,6 +4360,8 @@ function showWheel(p){
       const [u,v]=places[i]
       const cost=def.cost[0],b=button(def.name,cost,u,v,()=>g.build(p.x,p.y,i),'buy',g.cash<cost)
       b.style.setProperty('--tint',def.color);b.dataset.tower=i
+      const q=book.settings.suggest&&Orchard.suggest(g)
+      if(q&&q.x===p.x&&q.y===p.y&&q.type===i){b.classList.add('recommended');b.setAttribute('aria-description','开局推荐')}
       b.prepend(pic(54,50,(u,v)=>Art.tower(i,1,u,v+3,.78)))
       const preview=()=>{p.preview=i;hud()}
       b.onpointerenter=preview;b.onpointerdown=preview;b.onfocus=preview
@@ -3488,9 +4394,10 @@ function tap(x,y){
   if(o&&g.rescue(o)){hud();return}
   if(!hit&&dist(p,g.map.path.at(-1))===0){g.pet=g.time;Sounds.play('pet');return}
   if(!o&&g.wet(p.x,p.y)){notify('潮水还没退，请稍后建塔');return}
-  if(hit||o?.prop){g.target(hit||o);Sounds.play('tap');hud();return}
+  if(hit||o?.prop){g.target(hit||o);Sounds.play('tap');hud();deferSave();return}
   if(o||g.canBuild(p.x,p.y)){
-    showWheel({...p,tower:o,preview:0});Sounds.play('tap')
+    const rec=book.settings.suggest&&Orchard.suggest(g)
+    showWheel({...p,tower:o,preview:rec&&p.x===rec.x&&p.y===rec.y?rec.type:0});Sounds.play('tap')
   }
 }
 $('stage').onpointerdown=e=>{
@@ -3561,7 +4468,8 @@ function stageInfo(b){
     const shell=b.shell>0,charge=b.charge>0
     let tag=b.scout?'先锋':'首领',fraction=b.hp/b.max,label='生命'
     kind='boss'
-    if(shell){
+    if(b.calling){kind='charge';tag='吹哨中'}
+    else if(shell){
       kind='shell';label=tag='冰甲'
       fraction=b.shell/Math.round(b.max*.16)
     }else if(charge){
@@ -3598,6 +4506,11 @@ function stageInfo(b){
 }
 function battleHint(b){
   if(!b)return ''
+  if(b.boss==='pine'){
+    if(b.calling)return g.focus===b?'<b>保持集火</b>　即将打断召唤':'<b>松果王吹哨了</b>　点它集火 1 秒，阻止援军'
+    if(b.guard>g.time)return '<b>援军出现</b>　毒菇能削弱硬壳'
+  }
+  if(b.boss==='stag')return g.focus===b?'<b>正在集火巨角王</b>　毒菇削甲，配合火箭追击':'点巨角王集火，别让它跑掉'
   if(b.boss==='snow'||b.scout==='snow'){
     const enemy=b.scout?'雪原先锋':'雪团王'
     if(b.charge>0)return g.focus===b?'<b>保持集火</b>　就要打断冲刺了！':'<b>点'+enemy+'</b>　持续集火打断冲刺'
@@ -3628,12 +4541,24 @@ function draft(picks){
     b.onclick=()=>{
       if(dialog!=='draft'||!g.choose(id))return
       dialog='';releaseModal();lastHud='';pause(!resumeAfter);Sounds.play('build')
-      notify('已获得「'+name+'」')
+      deferSave();notify('已获得「'+name+'」')
     }
     $('blessings').append(b)
   }
 }
-let resumeAfter=false
+let resumeAfter=false,illustration=null
+function paintArt(){
+  const el=$('vignette')
+  el.hidden=!view.panoramic||!illustration
+  if(!el.hidden&&el.dataset.key!==illustration.key){
+    el.replaceChildren(pic(880,600,()=>Adventure.diorama(...illustration.args)))
+    el.dataset.key=illustration.key
+  }
+}
+function showArt(i,kind,mode){
+  const args=[i,book.settings.skin,kind,mode]
+  illustration={key:args.join('.'),args};paintArt()
+}
 function modal(name,title,html){
   armed=-1;hideWheel();display('notice',false)
   if(!dialog)resumeAfter=!!g&&!g.paused
@@ -3641,7 +4566,9 @@ function modal(name,title,html){
   if(g&&name!=='result')pause(true)
   display('veil',true);display('panel',true)
   $('map').inert=true;$('play').inert=true
+  if(name!=='travel'&&name!=='quests')showArt(g?.map.i??selected,name==='result'?g.status:name,g?.mode||book.mode)
   $('panel').className=name
+  $('panel').setAttribute('aria-label',title)
   $('panel').innerHTML='<h2>'+title+'</h2>'+html
   if(name!=='result'&&name!=='draft'){
     const b=document.createElement('button');b.className='round close';b.setAttribute('aria-label','关闭');b.innerHTML=icon('close')
@@ -3652,14 +4579,16 @@ function closeModal(){
   if(!dialog||dialog==='result'||dialog==='draft')return
   dialog='';releaseModal()
   if(!g)mapUI()
+  else if(g.status!=='play')return result(g.status==='won')
   if(resumeAfter&&g)pause(false)
+  else if(g)hud()
 }
 function releaseModal(){
   $('map').inert=false;$('play').inert=false
-  display('veil',false);display('panel',false)
+  display('veil',false);display('panel',false);display('vignette',false);illustration=null
 }
 function guide(){
-  modal('guide','守卫图鉴','<p>点空地建塔，点塔升级或按实付金额的 80% 出售。点怪物或障碍物集火，再点取消。<br>清障能拿金币、腾位置。<b>宝箱</b>有机会开出免费二级塔。暂停也能建塔。</p><div class="guide-grid"></div><p>剩 8 点生命得三星，5 点得两星，保住萝卜就有一星。<br>满血得<b>金萝卜</b>，拆完障碍物得<b>全清道具</b>。两枚勋章可以分次拿。</p><div class="row books"><button class="nav" id="monsterBook">怪物手册</button><button class="nav" id="inSettings">座舱设置</button></div>')
+  modal('guide','守卫图鉴','<p>点空地建塔，点塔升级或按实付金额的 80% 出售。点怪物或障碍物集火，再点取消。<br>清障能拿金币、腾位置。<b>宝箱</b>有机会开出免费二级塔。暂停也能建塔。</p><div class="guide-grid"></div><p>剩 8 点生命得三星，5 点得两星，保住萝卜就有一星。<br>经典通关后，满血得<b>金萝卜</b>，清障得<b>全清道具</b>，击退首领得<b>首领猎手</b>。</p><div class="row books"><button class="nav" id="monsterBook">怪物手册</button><button class="nav" id="inSettings">座舱设置</button></div>')
   $('monsterBook').onclick=book.collection;$('inSettings').onclick=book.preferences
   towers.forEach((d,i)=>{
     const v=document.createElement('div')
@@ -3672,11 +4601,14 @@ function preview(){
   const w=g.wave+(g.prep>0?1:0)
   const leader=g.map.waves.slice(w-1).find(v=>v.kinds.includes('b'))?.boss||g.map.boss
   const [name,desc]=Orchard.bosses[leader]
-  modal('waves','波次预览','<div class="wave-grid"></div><p>'+g.map.tip+'<br><b>'+name+'</b> · '+desc+' 漏过损失 4 点。</p>')
-  g.map.waves.forEach(({kinds,units,boss,scout},i)=>{
+  const task=Orchard.objective(g),on=g.mode==='classic'
+  modal('waves','波次预览',(on?'<div class="goalLine"><b>'+task.name+'　'+Adventure.questLine(g)+'</b><span>'+task.goal+'</span></div>':'')+
+    '<div class="wave-grid"></div><p>'+(on?task.hint:g.map.tip)+'<br><b>'+name+'</b> · '+desc+' 漏过损失 4 点。</p>')
+  g.map.waves.forEach(({kinds,units,boss,scout,lesson},i)=>{
     if(g.endless&&i<g.map.waves.length-10)return
     const v=document.createElement('div');v.className=i+1===w?'current':i+1<w?'past':''
     if(kinds.includes('b'))v.classList.add('leader')
+    else if(lesson&&on)v.classList.add('lesson')
     v.innerHTML='<b>'+num(i)+'</b>';v.title=kinds.map(k=>foes[k][0]+' × '+units.filter(u=>u===k).length).join('　')
     if(scout){
       v.classList.add('scout')
@@ -3685,18 +4617,23 @@ function preview(){
     }
     for(const k of kinds)v.append(k==='b'?pic(31,34,(x,y)=>Story.boss(boss||g.map.boss,x,y+3,.4)):avatar(k,30))
     const count=document.createElement('small');count.textContent=units.length+' 只';v.append(count)
+    if(on&&lesson){const note=document.createElement('em');note.textContent=lesson;v.append(note)}
     $('panel').querySelector('.wave-grid').append(v)
   })
 }
 function highlight(){
   const h=g.highlights
   switch(g.map.i){
+    case 0:return '清除 '+g.stats.broken+' 件道具'
+    case 1:return '前四波自建 '+g.stats.opening+' 座塔'
+    case 2:return '单道风刃最多击中 '+g.stats.pierce+' 个目标'
+    case 3:return g.stats.interrupts?'打断召唤 '+g.stats.interrupts+' 次':'冰爆 '+g.stats.frost+' 次'
     case 4:return h.boost?'浅滩加速开火 '+h.boost+' 次':'退潮时在浅滩建塔可加速'
     case 5:return '旋涡出口击退 '+h.exit+' 只'
     case 6:return h.returns?'泡泡反击 '+h.returns+' 次':'点破困塔的泡泡可反击'
     case 7:return '连带震裂糖冰 '+h.thaw+' 次'
     case 8:return '上路 '+h.lanes[0]+' 只　下路 '+h.lanes[1]+' 只'
-    case 9:return h.finalStop?'成功打断雪团王冲刺':h.stops?'打断先锋冲刺 '+h.stops+' 次':'橙圈亮起时集火可打断冲刺'
+    case 9:return h.finalStop?'成功打断雪团王冲刺':h.stops?'打断先锋冲刺 '+h.stops+' 次':'冰爆 '+g.stats.frost+' 次'
     default:return ''
   }
 }
@@ -3704,10 +4641,18 @@ function result(won){
   const r=g.result,advance=won&&g.mode==='classic'&&selected<9
   const extra=g.mode!=='classic',detail=highlight()
   if(g.endless)book.best(g.cleared)
+  const task=Orchard.objective(g)
+  const advice=Adventure.reason(g,won)
+  const mission=won&&!extra?'<div class="goalLine '+(task.met?'success':'')+'"><b>'+task.name+(task.met?' ✓':'')+'</b><span>'+
+    (task.met?'挑战达成':task.goal)+'</span></div>':''
+  const medals='<div class="row seals">'+[
+    [r.gold,'金萝卜','满血'],[r.clear,'全清道具','剩 '+g.items.length],[!!g.stats.bossKills,'首领猎手','击退首领']
+  ].map(([on,name,cue])=>'<div class="badge '+(on?'':'off')+'"><span>'+name+'<small>'+(on?'已获得':cue)+'</small></span></div>').join('')+'</div>'
   modal('result',g.endless?'永夜花园 · 守住 '+g.cleared+' 波':won?selected===9?'极光下的胜利！':'守卫成功！':'萝卜需要支援',
     '<div id="laurel"></div><p>'+(g.endless?'':'第 '+num(selected)+' 关　')+g.map.name+'　·　剩余生命 '+g.hp+' / 10</p>'+
     '<p class="result-stat">击退 '+g.kills+' 只　·　最高 '+g.bestCombo+' 连击'+(g.endless?'　·　最佳 '+book.record+' 波':detail?'　·　<b>'+detail+'</b>':'')+'</p>'+
-    (extra?'<p>'+book.name+' · '+(g.endless?'每十波可以再选一份祝福。':'经典关卡的星级和勋章保持不变。')+'</p>':won?'<div class="row"><div class="badge '+(r.gold?'':'off')+'">金萝卜'+(r.gold?' ✓':' · 满血')+'</div><div class="badge '+(r.clear?'':'off')+'">全清道具'+(r.clear?' ✓':' · 剩 '+g.items.length)+'</div></div>':'<p>'+(selected>=4?g.map.tip:'在弯道放冰星塔和太阳花，试试让怪物多吃几轮伤害。')+'</p>')+
+    (extra?'<p>'+book.name+' · '+(g.endless?'每十波可以再选一份祝福。':'经典关卡的星级和勋章保持不变。')+'</p>':won?medals+mission:'')+
+    (advice&&(!won||g.stats.escaped)?'<p class="advice">'+advice+'</p>':'')+
     (discovery?'<p class="award">'+discovery.trim()+'</p>':'')+
     (unavailable?'<p>本次进度仅保留在当前页面</p>':'')+
     '<div class="row buttons"><button class="nav" id="home">选关</button><button class="'+(advance?'nav':'honey')+'" id="again">再来一次</button>'+(advance?'<button id="advance" class="honey">下一关 '+icon('right')+'</button>':'')+'</div>')
@@ -3717,6 +4662,7 @@ function result(won){
     const badges=$('panel').querySelectorAll('.badge')
     badges[0].prepend(pic(42,49,(x,y)=>Art.carrot(x,y+7,.48,0,'gold')))
     badges[1].prepend(pic(45,47,(x,y)=>Art.prop('C',x,y,.71)))
+    badges[2].prepend(pic(51,52,(x,y)=>Adventure.token(x,y-2,.93,true)))
   }
   $('home').onclick=()=>{releaseModal();showMap()}
   $('again').onclick=()=>{releaseModal();start(selected)}
@@ -3740,7 +4686,7 @@ function laurels(){
   const jump=won?10*Math.abs(Math.sin(u*4)):0
   Art.go(x,y+31-jump,1.34,won?.07*Math.sin(5*u):0)
   Art.carrot(0,0,1,u,won?'yay':'ow',book.settings.skin)
-  if(g.result.clear&&book.settings.skin!==5)Story.crown(0,-31,.93)
+  if(g.result.clear&&book.settings.skin<5)Story.crown(0,-31,.93)
   Art.end()
   if(!g.endless)for(let i=-1;i<=1;i++){
     const on=i+1<g.result.stars
@@ -3790,8 +4736,9 @@ $('full').onclick=async()=>{
   catch{notify('当前浏览器未开启全屏权限')}
 }
 document.addEventListener('fullscreenchange',()=>{$('full').innerHTML=icon(document.fullscreenElement?'small':'full')})
-$('waves').onclick=preview
-$('speed').onclick=()=>{speed=3-speed;$('speed').textContent=speed+'×';$('speed').classList.toggle('active',speed===2)}
+$('quests').onclick=()=>adventure.quests(world)
+$('challenge').onclick=$('waves').onclick=preview
+$('speed').onclick=()=>{speed=3-speed;$('speed').textContent=speed+'×';$('speed').classList.toggle('active',speed===2);deferSave()}
 $('pause').onclick=()=>{hideWheel();pause(!g.paused)}
 $('early').onclick=()=>{if(choice||g.paused)return;g.early();hud()}
 $('veil').onclick=closeModal
@@ -3806,6 +4753,7 @@ book=Journal.init({$,pic,read,write,save,modal,close:closeModal,notify,guide,pro
   changed(mode){if(mode==='endless')selected=Math.min(selected,save.open);world=mode==='endless'?0:levels[selected].world;mapUI();backdrop()}})
 resize();mapUI();audioUI();awake()
 if(unavailable)notify('当前浏览器只保留本次游玩进度')
+else if(vault.failed)notify('有一份续玩进度无法读取，已原样保留')
 requestAnimationFrame(frame)
 })()
 
