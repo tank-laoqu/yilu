@@ -1094,6 +1094,59 @@ body.luluPicking #luluEntry em{color:#ffe3a0}
  body.luluPicking #shade #panel #collection button{height:13.55vh}
 }
 
+/* 回眸相遇 */
+#shade #panel #themes #seaEntry{
+ position:relative;display:flex;align-items:center;justify-content:flex-start;overflow:hidden;
+ box-sizing:border-box;width:100%;height:clamp(70px,min(13.6vh,9.3vw),148px);min-height:0;
+ margin:0 0 .68em;padding:.36em .88em;border-radius:.94em;
+ color:#f0fcff;border:1px solid #bbecff50;text-align:left;
+ background:linear-gradient(90deg,#041330cc,#04133070 27%,transparent 52%),url(./media/sea-card.webp) 50% 41% / cover,#071e41;
+ text-shadow:0 1px 6px #020b27
+}
+#shade #panel #themes #luluFilms[hidden]+#seaEntry{display:none}
+#seaEntry .seaCaption{display:grid;justify-items:start;gap:.13em;white-space:nowrap}
+#seaEntry small{font-size:.72em;line-height:1.6;font-weight:500;letter-spacing:.11em;color:#9ce4ff}
+#seaEntry strong{font:700 1.22em/1.32 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.03em}
+#seaEntry em{font-size:.7em;font-style:normal;letter-spacing:.052em;color:#c0ebff;font-weight:400;line-height:1.4}
+#seaEntry:focus-visible{outline:2px solid #b3ecff;outline-offset:2px}
+@media(hover:hover){#seaEntry:hover{filter:brightness(1.12)}}
+#seaEntry:active{filter:brightness(.93)}
+@media(max-height:1000px) and (orientation:landscape){
+ body.luluPicking #shade #panel #themes #seaEntry{height:clamp(62px,calc(23vh - 96px),125px)}
+}
+@media(max-height:860px) and (orientation:landscape){
+ #seaEntry small{display:none}
+ body.luluPicking #shade #panel #themes #seaEntry{margin-bottom:.48em}
+ body.luluPicking #shade #panel{padding-block:.7em .83em}
+}
+@media(max-width:710px){
+ #shade #panel #themes #seaEntry{padding-inline:.69em}
+ #seaEntry strong{font-size:1.11em}
+ #seaEntry em{font-size:.67em}
+}
+@media(max-height:670px){
+ body.luluPicking #shade #panel #themes #seaEntry{height:clamp(43px,10.5vh,66px);margin-bottom:.48em}
+ #seaEntry small{display:none}
+}
+@media(max-height:500px){
+ body.luluPicking #shade #panel #themes #seaEntry{height:clamp(38px,10.85vh,52px);margin-bottom:6px}
+ #seaEntry em{display:none}
+ #seaEntry strong{font-size:15px}
+}
+/* Fit all seven destinations in the existing picker, including short dashboard windows. */
+@media(max-height:1050px){
+ body.luluPicking #shade #panel #collection button{max-height:16.15vh}
+}
+@media(max-height:670px){
+ body.luluPicking #shade #panel{padding-block:.4em .52em;max-height:100%}
+ body.luluPicking #shade #panel .panelTop{margin-bottom:.28em}
+ body.luluPicking #shade #panel #collection button{max-height:15vh}
+}
+@media(max-height:390px){
+ body.luluPicking #shade #panel #themes #luluFilms button{max-height:14.3vh}
+ body.luluPicking #shade #panel #collection button{max-height:12.5vh}
+ body.luluPicking #shade #panel #themes #luluFilms{gap:5px;margin-bottom:5px}
+}
 </style>
 </head>
 <body>
@@ -1155,6 +1208,7 @@ body.luluPicking #luluEntry em{color:#ffe3a0}
   <span class="luluIntro"><small>欢乐群舞 <span>· 29 秒</span></small><strong>四只噜噜排排舞</strong><em>支持双屏联动</em></span>
 </button>
 </div>
+<button type="button" id="seaEntry" aria-label="回眸相遇，深海互动，轻触海面唤它靠近"><span class="seaCaption"><small>深海互动</small><strong>回眸相遇</strong><em>轻触海面，唤它靠近</em></span></button>
 <div class="reverie-switch" role="group" aria-label="星愿之境 · 氛围模式">
     <button type="button" data-reverie="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3 Q10 12 2 13 Q10 13 10 22 Q11 13 19 13 Q11 12 10 3Z M19 1v8M15 5h8"/></svg>星愿剧场</button>
     <button type="button" data-reverie="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3A9 9 0 1 0 21 14A8.5 8.5 0 0 1 11 3Z M18 2v6M15 5h6"/></svg>静谧陪伴</button>
@@ -12202,6 +12256,11 @@ W.Secrets={packet,valid,play,act,draw};
   art.ready=()=>{if(panel==='motor')fillCars();render()};joinedAt=Date.now();
   const canShowSpring=!twin&&!document.querySelector('meta[name="winter-tour"]');
   $('luluFilms').hidden=$('danceEntry').hidden=$('luluEntry').hidden=!canShowSpring;
+  $('seaEntry').onclick=()=>{
+    const choice=inSpring()?$('lulu').dataset.role:o.view;
+    const modes={s:'single',w:'wide',p:'pair',l:'left',r:'right'};
+    location.assign('./sea.html'+(modes[choice]?'#'+modes[choice]:''));
+  };
   spring=W.SpringPlayer({
     enabled:canShowSpring,
     browsing:()=>panel==='themes',
