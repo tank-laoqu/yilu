@@ -1,0 +1,15 @@
+{
+  "id": "gold-miner",
+  "title": "黄金矿工",
+  "subtitle": "瞄准放钩，双人抢矿或合作闯关",
+  "category": "动作休闲",
+  "players": "1–2 人",
+  "tags": [
+    "同屏双人",
+    "星夜矿场",
+    "限时闯关",
+    "触控"
+  ],
+  "accentColor": "#FFB544",
+  "entry": "index.html"
+}

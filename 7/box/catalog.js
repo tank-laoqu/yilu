@@ -102,5 +102,23 @@ window.BOX_CATALOG = [
     "cover": "games/carrot-guard/cover.webp",
     "coverWide": "games/carrot-guard/cover-wide.webp",
     "coverRev": "8c08d990e21fe931"
+  },
+  {
+    "id": "gold-miner",
+    "title": "黄金矿工",
+    "subtitle": "瞄准放钩，双人抢矿或合作闯关",
+    "category": "动作休闲",
+    "players": "1–2 人",
+    "tags": [
+      "同屏双人",
+      "星夜矿场",
+      "限时闯关",
+      "触控"
+    ],
+    "accentColor": "#FFB544",
+    "entry": "index.html",
+    "cover": "games/gold-miner/cover.webp",
+    "coverWide": "games/gold-miner/cover-wide.webp",
+    "coverRev": "3a1de82113f7453a"
   }
 ];
