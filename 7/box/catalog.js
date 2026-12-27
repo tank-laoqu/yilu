@@ -138,5 +138,23 @@ window.BOX_CATALOG = [
     "cover": "games/yilu-match/cover.webp",
     "coverWide": "games/yilu-match/cover-wide.webp",
     "coverRev": "8655438fffb73f5d"
+  },
+  {
+    "id": "i6-escape",
+    "title": "谁堵了我的车",
+    "subtitle": "挪车解围，挑战 49 步终局",
+    "category": "益智闯关",
+    "players": "1–2 人",
+    "tags": [
+      "双难度",
+      "副驾试走",
+      "每日挑战",
+      "自动续局"
+    ],
+    "accentColor": "#82E0BE",
+    "entry": "index.html",
+    "cover": "games/i6-escape/cover.webp",
+    "coverWide": "games/i6-escape/cover-wide.webp",
+    "coverRev": "959b876645bafe1d"
   }
 ];
