@@ -88,20 +88,20 @@ window.BOX_CATALOG = [
   },
   {
     "id": "carrot-guard",
-    "title": "保卫小萝卜",
-    "subtitle": "建塔清障，挑战三大首领",
+    "title": "保卫小理子",
+    "subtitle": "守住牛仔帽，陪小理子去旅行",
     "category": "策略塔防",
     "players": "1–2 人",
     "tags": [
       "亲子同屏",
-      "10 关",
+      "15 关",
       "无尽挑战"
     ],
     "accentColor": "#FFBE52",
     "entry": "index.html",
     "cover": "games/carrot-guard/cover.webp",
     "coverWide": "games/carrot-guard/cover-wide.webp",
-    "coverRev": "8c08d990e21fe931"
+    "coverRev": "de17f0917d9e08a6"
   },
   {
     "id": "gold-miner",
