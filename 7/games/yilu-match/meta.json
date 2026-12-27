@@ -1,0 +1,15 @@
+{
+  "id": "yilu-match",
+  "title": "一路消消乐",
+  "subtitle": "和理想同学一起闯 20 关",
+  "category": "旅行三消",
+  "players": "1–2 人",
+  "tags": [
+    "同屏双人",
+    "20 关",
+    "全屏解压",
+    "公仔乐园"
+  ],
+  "accentColor": "#72E9D8",
+  "entry": "index.html"
+}

@@ -120,5 +120,23 @@ window.BOX_CATALOG = [
     "cover": "games/gold-miner/cover.webp",
     "coverWide": "games/gold-miner/cover-wide.webp",
     "coverRev": "3a1de82113f7453a"
+  },
+  {
+    "id": "yilu-match",
+    "title": "一路消消乐",
+    "subtitle": "和理想同学一起闯 20 关",
+    "category": "旅行三消",
+    "players": "1–2 人",
+    "tags": [
+      "同屏双人",
+      "20 关",
+      "全屏解压",
+      "公仔乐园"
+    ],
+    "accentColor": "#72E9D8",
+    "entry": "index.html",
+    "cover": "games/yilu-match/cover.webp",
+    "coverWide": "games/yilu-match/cover-wide.webp",
+    "coverRev": "8655438fffb73f5d"
   }
 ];
