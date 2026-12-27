@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#111f3c">
-<title>保卫小理子 V3.0 · 小理子来啦</title>
+<title>保卫小理子 V3.1 · 风铃牧场</title>
 <style>
 * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
 :root { background:#11203d; color:#fff6d9; font:700 20px/1.3 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; color-scheme:dark }
@@ -667,6 +667,102 @@ body:not(.wide) #bar #life { gap:5px }
 #panel.result .farewell { color:#ffdf8f; font-size:19px; letter-spacing:1px; margin:3px 0 }
 
 </style>
+<style>
+/* Windbell Ranch • The rope stays outside every cell, even when an
+   eighteen-column checkpoint is opened on the older panel. */
+.pasture #chapter { color:#fff2bc; text-shadow:0 3px #411936,0 0 12px #40223e }
+.pasture #chapter span { color:#ffdc97 }
+.pasture #score { background:linear-gradient(150deg,#663742,#28213e); border-color:#d69468 }
+.pasture #map .ribbon { background:linear-gradient(#824549,#442440);border-color:#f2b472 }
+body.pasture:not(.panoramic) #map .arrow {
+  top:449px; background:linear-gradient(145deg,#954c46,#422745);
+  border-color:#ffc76e; color:#fff1c1
+}
+body.pasture:not(.panoramic) #map #prev { left:49px }
+body.pasture:not(.panoramic) #map #next { right:49px }
+body.pasture #map~#play[hidden]~#notice { top:218px }
+.pasture #map #start { border-color:#ffe09b }
+#lasso {
+  position:absolute; left:22px; top:453px; width:128px; height:136px; gap:0; padding:0 2px 8px;
+  flex-direction:column; line-height:1.28; border-radius:28px;
+  background:linear-gradient(153deg,#c86b3c,#843e42 70%,#673341);
+  color:#fff7d6; border:2px solid #ffdb7c;
+  box-shadow:inset 0 2px #fff8d639,0 5px #351930,0 8px 16px #20122955
+}
+#lasso b,#lasso small { display:block }
+#lasso b { font-size:20px; font-weight:900; letter-spacing:.4px }
+#lasso small { font-size:16px; color:#ffdf9a; font-weight:650; margin-top:3px }
+#lasso>* { pointer-events:none }
+#lasso[data-state=wait],#lasso[data-state=empty],#lasso[data-state=cast] {
+  border-color:#937692; background:linear-gradient(154deg,#60425a,#342846); color:#e8e0ee
+}
+#lasso[data-state=empty] canvas { filter:saturate(.28); opacity:.76 }
+#lasso[data-state=empty] small,#lasso[data-state=wait] small { color:#efdce1 }
+#lasso[data-state=queue] { background:linear-gradient(150deg,#358e93,#244965);border-color:#75f3db }
+#lasso[data-state=queue] small { color:#c4fff7 }
+#lasso:is([data-state=ring],[data-state=free],[data-state=horn]) {
+  border:3px solid #fff4a5; background:linear-gradient(147deg,#ffdf81,#ffad38 68%,#ed7c2c);
+  color:#4a2328; box-shadow:inset 0 4px #fff4c572,0 4px #8b4038,0 0 26px #ffaf52a6
+}
+#lasso:is([data-state=ring],[data-state=free],[data-state=horn]) small { color:#662f1b }
+#lasso:not(:disabled):active { transform:translateY(3px) scale(.975) }
+.ranch #stageInfo[data-kind=supply] i { background:#ffdb81 }
+.ranch #stageInfo[data-kind=bell] span { color:#ffe593 }
+body.ranch:not(.wide):not(.folded) #stageInfo { top:187px; left:22px; width:128px; background:#271f3de6; border-color:#dc9070 }
+body.ranch:not(.wide):not(.folded) #aimKey { top:304px }
+body.ranch:not(.wide) #upcoming { font-size:17px;gap:3px }
+body.ranch:not(.wide) #levelName {gap:7px}
+body.ranch:not(.wide) #tip {font-size:18px;white-space:normal;text-align:center}
+.ranch.wide #lasso {
+  top:299px; right:calc(var(--dock) + 23px); left:auto; height:86px; width:calc(var(--rail) - 46px);
+  flex-direction:row; gap:12px; padding:0 20px 0 9px; text-align:left; justify-content:flex-start; border-radius:25px
+}
+.ranch.wide #lasso:after { content:''; width:13px; height:13px; margin-left:auto; border-radius:50%; background:#ffe485; box-shadow:0 0 9px #ffec79aa }
+.ranch.wide #lasso:disabled:after { box-shadow:none; background:#79647e }
+.ranch.wide #lasso:not(:disabled):after { border:2px solid #fff3ba }
+.ranch.wide #lasso b { font-size:22px }
+.ranch.wide #lasso small { font-size:17px }
+.ranch.wide.slim #lasso { gap:4px; padding-inline:6px 12px }
+.ranch.wide.slim #lasso b { font-size:20px }
+.ranch.wide.slim #lasso small { font-size:15px }
+.ranch.wide:not(.family) #orders { top:273px; grid-template-rows:repeat(2,86px) }
+.ranch.wide #orders [data-order="0"] { display:none }
+.ranch.wide.family #callTitle { display:none }
+.ranch.wide.family #lasso { top:269px; height:73px }
+.ranch.wide.family #assist { top:348px; grid-template-rows:repeat(3,73px);gap:6px }
+.ranch.wide.family #assist button { height:73px }
+.ranch.folded #lasso { left:230px; top:618px; width:170px; height:75px; padding:0 5px; flex-direction:row; gap:3px; border-radius:19px }
+.ranch.folded #lasso canvas { width:48px!important; height:42px!important }
+.ranch.folded #lasso b { font-size:17px }
+.ranch.folded #lasso small { font-size:15px }
+.ranch.folded #bottom #levelName { visibility:hidden }
+body.ranch.folded #tip { left:409px; right:299px; white-space:normal; line-height:1.25; top:0; bottom:11px; font-size:17px }
+body.ranch.folded.family #tip { right:445px }
+body.ranch.folded.family #early { left:49% }
+#panel.dress { width:965px; padding-inline:25px }
+#outfits { grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px }
+#outfits .costume { padding-inline:2px }
+#outfits .costume b { font-size:19px }
+#outfits .costume small { font-size:15.5px }
+#panel.collection { width:955px }
+#panel.collection #dex { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px }
+#panel.collection .entry { min-height:101px }
+#panel.collection .entry b { font-size:18.5px }
+#panel.collection .entry small { font-size:15.6px }
+#panel.quests #regions button { padding-inline:9px }
+#panel.pastureBook { width:944px; padding:29px 26px 24px; background:linear-gradient(137deg,#593550,#20233f); border-color:#e9a875 }
+#panel.pastureBook p { margin:15px 0 10px;font-size:18px }
+#panel.pastureBook .books button { min-height:max(68px,var(--touch));font-size:20px;padding-inline:27px }
+#panel.pastureBook #railManual>div { background:linear-gradient(143deg,#733e50,#382942); border-color:#d5976b99 }
+#panel.pastureBook #railManual b { color:#ffdf89 }
+#panel.pastureBook #railManual small { font-size:16.8px; line-height:1.42 }
+#panel.guide .books button { padding-inline:20px }
+.ranch #panel.result { border-color:#ecac72; background:linear-gradient(153deg,#663b54,#1a213d 75%) }
+.ranch #panel.result .farewell { color:#ffde8b }
+.ranch #panel.result .award { font-size:17px }
+
+
+</style>
 </head>
 <body>
 <canvas id="base" aria-hidden="true"></canvas>
@@ -720,6 +816,7 @@ body:not(.wide) #bar #life { gap:5px }
     <div id="stageInfo" hidden></div>
     <button id="aimKey" hidden></button>
     <button id="challenge" hidden></button>
+    <button id="lasso" hidden></button>
     <div id="wheel" hidden></div>
     <div id="bottom">
       <div id="levelName"></div>
@@ -936,11 +1033,304 @@ else root.Railway=api
 
 </script>
 <script>
+/* Windbell Ranch. Paths, lassos and bell crossings all use travelled tiles.
+   The simulation doesn't read screen size, frame rate, audio or the current outfit. */
+(function(root){
+'use strict'
+const props={
+  N:['巨型仙人掌',164,46],H:['干草垛',92,29],Z:['牛仔补给箱',212,69],B:['小木桶',106,38]
+}
+const turns=[
+ [
+ ['03 23 21 61 65 95 92 b2','','',385,
+  'B00 H10 H30 N50 B70 N80 Z33 B14 H43 B54 H73 Z84 B96 N24 H05 B66 Na3',[[3,2,3],[5,2,0],[7,4,1]]],
+ ['04 34 31 81 85 d5 d2 h2','','',430,
+  'B00 H20 N40 H60 Z53 N74 B92 H93 H73 B25 H15 Zb4 N96 Hc2 Bb1 Hf0 Nf4 Bg5 Zh6 B06 H46 Nd0',[[4,2,3],[7,2,0],[12,4,1]]]
+ ],
+ [
+ ['01 51 53 13 15 95 91 b1','','31',405,
+  'H00 H10 N40 B60 Z02 Z32 B62 H72 H82 B04 H34 N54 B74 Na4 B06 Z46 H86 Na0 Tb5',[[2,2,3],[4,2,0],[6,4,1]]],
+ ['01 81 83 23 25 e5 e1 h1','','41',460,
+  'H00 H10 N30 B60 H70 Z02 Z42 B62 N72 H92 Ha2 Bb4 N94 B14 H34 H54 H64 Z86 Nd4 Hc0 Bf3 Bg0 Th5 H46 Nd6',[[3,2,3],[5,2,0],[7,4,1]]]
+ ],
+ [
+ ['b1 21 23 a3 a5 05','','81',440,
+  'B00 N20 H30 Z60 B90 Ha0 B02 H32 H42 Z52 N72 H92 B13 N14 H34 H44 B64 Z84 Nb4 H06 B56 N86',[[1,1,2],[6,2,3],[8,2,1]]],
+ ['h1 31 33 e3 e5 05','','d1',485,
+  'B00 N30 H40 H50 Z80 B90 Hd0 He0 Bg0 H22 N52 H62 Z82 Ba2 Nc2 He2 Zg3 B14 H34 H44 B74 H94 Ha4 Zc4 Nf4 B56 Na6 Th6',[[2,1,2],[11,2,3],[13,2,1]]]
+ ],
+ [
+ ['01 51 50 80 83 b3','05 35 36 96 94 54 53 83 b3','31 35',480,
+  'N00 H20 H30 B40 Z02 H12 Z32 B62 H24 Z44 H16 B26 N04 B85 Na4 Ha1 Tb5',[[2,2,3],[4,2,0],[4,5,1]]],
+ ['01 61 60 b0 b3 h3','05 55 56 f6 f4 84 83 b3 h3','41 45',565,
+  'N00 H20 H40 B50 Z02 H12 Z42 B62 B81 H72 N92 Za2 H34 B14 N04 H16 B46 H74 Z95 Hb5 Ne5 Hc1 Nd2 Bf2 Bg4 Tg6',[[3,2,3],[5,2,1],[4,4,0]]]
+ ],
+ [
+ ['02 32 30 90 95 25 23 63','','22 65',505,
+  'Z00 N10 H20 B41 H61 H71 Na0 Z11 N52 H82 B04 H14 H44 Z54 N74 B76 H86 Ba2 Tb5',[[2,1,3],[4,2,4],[8,3,1]]],
+ ['02 52 50 e0 e5 35 33 a3','','32 95',585,
+  'Z00 N10 H30 B61 H81 H91 Nc1 Bd1 H21 Z72 Nb2 Hd2 Z13 N23 H14 B44 H74 H84 Z94 Nb4 Nd4 B86 Hc6 Bf3 Ng1 Tg5',[[3,1,3],[6,2,4],[13,3,1]]]
+ ]
+]
+const schedule=[
+ ['初遇风车','第 3 波，小理子会捡到一根套索','nnfnasffab','',.715,1.07,.88,1.10],
+ ['回声铃门','在铃旁建塔。怪刚过门，甩绳让铃再响一次','nnafnsaffab','',.815,1.23,.94,1.19],
+ ['仙人掌峡谷','左边建风扇迎着长队，太阳花点燃干草','nnfnsafasfab','',.83,1.20,1.08,1.44],
+ ['双铃牧道','上路快，下路重。点怪选好目标再甩绳','faafnfsasfnab','UDUDMUDMMMDMM',.52,1,.91,1.18],
+ ['星夜牧场','野牛偷铃时，点牛角集火或用套索夺回','nftasnafstaafsb','',.76,1.26,1.04,1.24]
+]
+const missions=[
+ ['第一次出手','用套索拉回 1 只怪并击退它','第 3 波有一次免费练习，等走过两格再出手。',1],
+ ['一铃双响','触发 2 次套索追加齐射','让怪物倒退穿过铃门，附近要有能开火的塔。',2],
+ ['一箭穿峡','一道风刃击中 6 个目标','在长路左边建风扇。前几波的长队最容易达成。',6],
+ ['双路牛仔','在上、下两路各触发 1 次追加齐射','两边都在铃旁建塔。第 5、9 波开始补充套索。',2],
+ ['夺回星铃','夺回野牛王偷走的铜铃','等铃挂上牛角，用套索抢回或点野牛王持续集火。',1]
+]
+const special=['套索练习','一铃双响','顺风长队','双路齐来','牛角夺铃']
+function chapter(wide,{parse,route,key}){
+ return turns.map((pair,j)=>{
+   const [road,other,markers,cash,objects,plan]=pair[+wide]
+   const [name,tip,pattern,lanes,scale,leader,normal,fast]=schedule[j]
+   const path=route(road),alt=other?route(other):null
+   const gates=markers?markers.split(' ').map((s,k)=>{
+     const p=parse(s),side=!!(alt&&k),line=side?alt:path
+     const d=line.findIndex(o=>o.x===p.x&&o.y===p.y)
+     if(d<2||d>=line.length-2)throw Error('Bell is off the road '+s)
+     return {...p,d,alt:side}
+   }):[]
+   const waves=Array.from(pattern,(c,k)=>{
+     const lane=lanes[k]||'U'
+     const line={n:'nnnnn',f:'nffnf',a:'annaa',s:'snnfn',t:'tnfnt'}[c]
+     let interval=Math.max(.43,.79-.022*k-j*.025)
+     const count=6+Math.floor(k*.59)+Math.floor(j/3)
+     let units=c==='b'?[...['nbnnffn','anbnfnns','anbfnffan','anbfntnfn','nbtnfafnnt'][j]]:Array.from({length:count},(_,n)=>line[n%line.length])
+     if(j===0&&k===2){units=[...'ffnfnfn'];interval=.95}
+     if(j===2&&[0,2,6,9].includes(k)){units=[...(k===0?'nnnnnnnnnn':'nnnannnnnann')];interval=k===0?.36:.4}
+     if(j===3&&c!=='b'){
+       units=[...(lane==='U'?'nnffnfnf':lane==='D'?'nananana':'fatnfanannft')]
+       if(c==='s')units[4]='s'
+       if(k>6&&lane==='M'&&c==='a')units[6]='a'
+       interval=lane==='M'?.51:.65
+     }
+     if(c==='b')interval=j===3?1.04:.87
+     const w={units,kinds:[...new Set(units)],interval,lane}
+     if(k+1===[3,1,1,5,15][j])w.lesson=special[j]
+     return w
+   })
+   const ranch={plan,gates,scale:wide?[.683,.83,.815,.49,.79][j]:scale,leader:leader*(wide?1.07:1)}
+   return {i:15+j,world:4,cols:wide?18:12,reach:wide?1.08:1,pace:wide?fast:normal,
+     path,alt,road:new Set(path.concat(alt||[]).map(o=>key(o.x,o.y))),tides:[],jumps:[],cash,
+     name,tip,ranch,boss:j===4?'bull':'stag',waves,
+     props:objects.split(' ').map(s=>({kind:s[0],...parse(s.slice(1))}))}
+ })
+}
+function initial(map){
+ return {stock:map.i===15?0:1,lesson:false,guided:false,queued:0,pull:null,casts:0,roped:0,recovered:false,stolen:false,
+    echoes:0,sides:0,bursts:0,chains:0,needles:0,echoed:false,
+    gates:map.ranch.gates.map(()=>({rang:false,last:-10,again:false,hits:0}))}
+}
+function objective(g){
+ const q=g.ranch,n=g.map.i-15,[name,goal,hint,target]=missions[n]
+ const value=[q.roped,q.echoes,g.stats.pierce,(q.sides&1)+(q.sides>>1),+q.recovered][n]
+ return {name,goal,hint,target,value,met:value>=target,missed:false}
+}
+function newWave(g){
+ const q=g.ranch
+ q.lesson=g.map.i===15&&g.wave===3
+ if(q.lesson||g.wave===5||g.wave===9){
+   if(!q.stock)g.emit('refill',g.map.path.at(-1))
+   q.stock=1
+ }
+ q.echoed=false
+ for(const s of q.gates){s.rang=false;s.again=false}
+}
+function free(g){return g.ranch.lesson&&g.prep===0}
+function ready(g){return g.ranch&&g.ranch.stock>0&&g.status==='play'&&!g.prep&&!g.ranch.pull}
+function eligible(g,m){return !!m&&m.hp>0&&!m.prop&&!m.tethered&&
+   (m.boss?m.boss==='bull'&&g.ranch.stolen:m.d>=2)}
+function remaining(g,m){return (m.alt?g.map.alt:g.map.path).length-1-m.d}
+function target(g){
+ if(!ready(g))return null
+ const queued=g.ranch.queued
+ if(queued)return g.mobs.find(m=>m.id===queued&&eligible(g,m))||null
+ if(eligible(g,g.focus))return g.focus
+ if(g.ranch.stolen){
+   const bull=g.mobs.find(m=>m.boss==='bull'&&eligible(g,m))
+   if(bull)return bull
+ }
+ let best=null,gap=Infinity
+ for(const m of g.mobs)if(eligible(g,m)){
+    const d=remaining(g,m)
+    if(d<gap){best=m;gap=d}
+ }
+ return best
+}
+function crossing(g,m){
+ if(!m||m.boss||g.ranch.stolen||g.ranch.echoed)return -1
+ return g.map.ranch.gates.findIndex((p,i)=>p.alt===m.alt&&g.ranch.gates[i].rang&&m.d>=p.d&&m.d-p.d<2)
+}
+function queue(g){
+ if(!g.ranch||g.status!=='play')return false
+ if(g.ranch.queued){
+   if(!g.paused)return false
+   g.ranch.queued=0
+   return true
+ }
+ const m=target(g)
+ if(!m)return false
+ g.ranch.queued=m.id
+ return true
+}
+const span=.84
+function startStep(g,dt){
+ const q=g.ranch
+ if(q.queued){
+   const m=target(g)
+   q.queued=0
+   if(m){
+     const gratis=free(g)
+     if(!gratis){q.stock=0;q.casts++}
+     q.lesson=false
+     m.tethered=true
+     q.pull={id:m.id,from:m.d,alt:m.alt,elapsed:0,horn:!!m.boss,gate:crossing(g,m)}
+     g.emit('rope',m,gratis)
+   }
+ }
+ const a=q.pull
+ if(!a)return
+ a.elapsed+=dt
+ if(a.elapsed>=span||!g.mobs.some(m=>m.id===a.id&&m.hp>0)){
+   q.pull=null
+   const waiting=g.mobs.find(m=>m.id===a.id&&m.landed&&m.hp>0)
+   if(waiting)g.defeat(waiting)
+ }
+}
+function point(g,side,d){
+ const path=side?g.map.alt:g.map.path,i=Math.min(path.length-2,Math.floor(d)),p=path[i],v=path[i+1]
+ return {x:p.x+(v.x-p.x)*(d-i),y:p.y+(v.y-p.y)*(d-i)}
+}
+function nearby(t,p){return Math.hypot(t.x-p.x,t.y-p.y)<=2.55}
+function armedBell(g,i){
+ const p=g.map.ranch.gates[i]
+ return !!p&&g.towers.some(t=>nearby(t,p)&&!(t.bubble>g.time))
+}
+function opportunity(g,m){
+ const gate=crossing(g,m)
+ return armedBell(g,gate)?gate:-1
+}
+function chime(g,i,again){
+ const q=g.ranch,gate=q.gates[i],p=g.map.ranch.gates[i]
+ if(q.stolen||(!again&&gate.rang)||(again&&(!gate.rang||q.echoed)))return
+ gate.rang=true;gate.last=g.time;gate.again=again
+ if(again)q.echoed=true
+ let count=0
+ // Keep the tower's regular cooldown. A bell grants a shot, not a reset.
+ for(const t of g.towers.slice()){
+   if(!nearby(t,p)||t.bubble>g.time)continue
+   const o=g.aim(t)
+   if(o){
+     const cd=t.cd
+     g.fire(t,o);t.cd=cd;t.chimed=g.time;count++
+   }
+ }
+ gate.hits=count;q.bursts+=count
+ if(again&&count){q.echoes++;q.sides|=1<<+p.alt}
+ g.emit(again?'encore':'chime',p,count)
+}
+function returnBell(g,m,rope){
+ const q=g.ranch
+ if(!q.stolen)return
+ q.recovered=true;q.stolen=false
+ m.horn=0;m.stunned=g.time+(rope?1.85:1.2)
+ g.emit('recoverBell',m,rope)
+ for(const s of q.gates)s.rang=false
+}
+function advance(g,m){
+ const q=g.ranch,a=q.pull
+ if(!a||a.id!==m.id)return false
+ if(a.horn){
+   if(a.elapsed>=.33)returnBell(g,m,true)
+   return true
+ }
+ const f=Math.max(0,Math.min(1,(a.elapsed-.16)/.60))
+ m.d=a.from-2*f*f*(3-2*f)
+ g.position(m)
+ if(a.gate>=0&&m.d<g.map.ranch.gates[a.gate].d){
+   chime(g,a.gate,true)
+ }
+ if(f===1&&m.landed&&m.hp>0)g.defeat(m)
+ return true
+}
+function passed(g,m,before){
+ if(g.ranch.stolen)return
+ for(let i=0;i<g.ranch.gates.length&&m.hp>0;i++){
+    const gate=g.map.ranch.gates[i]
+    if(gate.alt===m.alt&&before<gate.d&&m.d>=gate.d)chime(g,i,false)
+ }
+}
+// A lethal hit resolves on landing. Keep the full two-tile movement
+// and the promised shot even if a projectile was already in flight.
+function inSwing(g,m){
+ const a=g.ranch.pull
+ return a?.id===m.id&&!a.horn&&a.elapsed<.76
+}
+function clearStep(g){
+ const q=g.ranch
+ if(q.pull&&!g.mobs.some(m=>m.id===q.pull.id))q.pull=null
+ if(q.queued&&!target(g))q.queued=0
+}
+function unwrap(g,m,damage){
+ if(!(m.coat>0))return damage
+ const n=Math.min(damage,m.coat)
+ m.coat-=n
+ if(m.coat===0){m.speed*=.56;m.stunned=g.time+.54;g.emit('unroll',m)}
+ return damage-n
+}
+function bullHit(g,m,n,dot,poison){
+ if(m.phase===1)return n*(poison?.88:.6)
+ if(g.ranch.stolen){
+   if(!dot&&g.focus===m){
+     const part=Math.min(n,m.horn)
+     m.horn-=part
+     if(m.horn<=0)returnBell(g,m,false)
+     return n-part
+   }
+   return n*(poison?.63:.32)
+ }
+ return n
+}
+function bull(g,m){
+ const q=g.ranch
+ if(m.phase===1&&(m.hp<=m.max*.73||m.d>=g.map.path.length*.32)){
+    m.phase=2;m.horn=Math.ceil(.095*m.max);q.stolen=true;g.emit('theft',m)
+ }else if(m.phase===2&&!(m.stunned>g.time)&&(m.hp<=m.max*.32||m.d>=g.map.path.length*.68)){
+    m.phase=3;m.speed*=1.68;g.emit('rush',m)
+ }
+}
+function destroy(g,o,splash){
+ if(o.kind==='N'){
+   g.ranch.needles++;g.emit('needles',o)
+   g.around(o,1.9,v=>g.hurt(v,v.prop?106:192,false,false,undefined,true))
+ }else if(o.kind==='H'&&splash){
+   g.ranch.chains++;g.emit('blaze',o)
+   g.around(o,1.47,v=>{
+     if(!v.prop||v.kind==='H')g.hurt(v,v.prop?v.max:136,false,false,undefined,true)
+   })
+ }
+}
+const api={props,missions,chapter,initial,objective,newWave,eligible,ready,free,target,crossing,queue,span,startStep,advance,passed,point,nearby,armedBell,opportunity,inSwing,clearStep,unwrap,bull,bullHit,destroy,remaining}
+if(typeof module!=='undefined'&&module.exports)module.exports=api
+else root.WindRanch=api
+})(globalThis)
+
+</script>
+<script>
 /* The same fixed-step rules drive both the browser and the headless playtests.
    Positions and distances are in tiles, time in game seconds. */
 (function (root) {
 'use strict'
 const Rail=typeof module!=='undefined'&&module.exports?require('./rail.js'):root.Railway
+const Ranch=typeof module!=='undefined'&&module.exports?require('./ranch.js'):root.WindRanch
 const towers = [
   {name:'瓶子炮',desc:'满级为异种邻塔加速 16%',color:'#75e8ad',cost:[65,80,120],atk:[13,23,35],cd:[.37,.335,.29],range:[2.35,2.65,2.95]},
   {name:'冰星塔',desc:'群体减速，可配合火箭冰爆',color:'#8ae7ff',cost:[95,115,155],atk:[11,20,34],cd:[1.12,1,.88],range:[2.25,2.55,2.85],slow:[.4,.48,.55]},
@@ -956,9 +1346,10 @@ const foes = {
 const props = {
   M:['蘑菇',72,30], L:['树桩',135,44], C:['宝箱',185,65], R:['陨石',240,62], T:['帐篷',165,50], I:['糖冰',195,55]
 }
-Object.assign(props,Rail.props)
+Object.assign(props,Rail.props,Ranch.props)
+foes.t=['风滚团团',1.1,1.48,12,1]
 foes.v=['补给车厢',1,1,65,0]
-const worlds = ['星光森林','月色海湾','极光雪原','星灯山城']
+const worlds = ['星光森林','月色海湾','极光雪原','星灯山城','风铃牧场']
 // Each waypoint / obstacle uses a column (0…9,a…h) followed by a row (0…6).
 const designs = [
   ['萤火小径','01 31 35 75 71 a1 a4 b4','M10 M23 L14 C43 M46 T52 R64 M80 C93 M96 Lb1 M86 L50 T06 R02','nnfnasffab',315],
@@ -1009,8 +1400,9 @@ const missions=[
   ['一炮双路','一枚火箭同时击中两路怪物','汇合口放冰星塔，等两路靠拢再用火箭。',1],
   ['极光破招','在终波打断雪团王的冲刺','看见橙圈后点雪团王，持续集火 1.15 秒。',1]
 ]
-missions.push(...Rail.missions)
+missions.push(...Rail.missions,...Ranch.missions)
 function objective(g){
+  if(g.ranch)return Ranch.objective(g)
   if(g.train)return Rail.objective(g)
   const i=g.map.i, [name,goal,hint,target,limit]=missions[i]
   const h=g.highlights,stats=g.stats
@@ -1055,7 +1447,7 @@ const longPlans=[
 ]
 function suggest(g){
   if(g.endless||g.cleared>=3||g.stats.opening>=3||g.status!=='play')return null
-  const plan=g.map.rail?.plan||(g.map.cols===18?longPlans:plans)[g.map.i]
+  const plan=g.map.ranch?.plan||g.map.rail?.plan||(g.map.cols===18?longPlans:plans)[g.map.i]
   const step=g.stats.opening
   for(let i=0;i<step;i++){
     const [x,y,type]=plan[i]
@@ -1077,6 +1469,7 @@ const tips=[
   '雪团王破甲会召唤雪团，蓄力时集火打断冲刺'
 ]
 const bosses={
+  bull:['偷铃野牛王','点牛角集火或用套索夺回铜铃，最后留意冲锋。'],
   mole:['鼹鼠站长','集火车厢，命中变蓝。击破蓝车能反击站长。'],
   stag:['巨角王','角越大，走得越稳。用毒菇削弱它，再集中火力。'],
   pine:['贪吃松果王','吹哨时集火 1 秒可阻止援军。半血后它会加速。'],
@@ -1147,6 +1540,8 @@ const horizons=levels.map(l=>panorama(l,false))
 const railway={parse,route,key,wave}
 levels.push(...Rail.chapter(false,railway))
 horizons.push(...Rail.chapter(true,railway))
+levels.push(...Ranch.chapter(false,railway))
+horizons.push(...Ranch.chapter(true,railway))
 function chooseMap(i,mode,wide){
   const map=wide?horizons[i]:levels[i]
   if(mode==='blitz'){
@@ -1193,6 +1588,7 @@ class Battle {
       return {...p,hp,max:hp,gold,id:++this.serial,prop:true}
     })
     this.focus=null; this.status='play'; this.paused=false; this.wait=0; this.spawned=0
+    if(this.map.ranch){this.ranch=Ranch.initial(this.map);this.stats.causes.t=0}
     if(this.map.rail){
       this.train=Rail.initial()
       // The first station lends a bottle cannon. A loan has no resale value.
@@ -1212,7 +1608,7 @@ class Battle {
     const index=this.prep>0?this.wave:this.wave-1
     const w=this.map.waves[index],n=this.prep>0?0:this.spawned
     if(!w||n>=w.units.length)return null
-    if(this.train)return {kind:w.units[n],alt:Rail.lane(this,index,n),pair:false}
+    if(this.train||this.ranch)return {kind:w.units[n],alt:Rail.lane(this,index,n),pair:false}
     return {kind:w.units[n],alt:!!(this.nextLane%2),pair:!!(this.map.alt&&index>=3&&n%2===0&&n+1<w.units.length)}
   }
   drive(i){return Rail.send(this,i)}
@@ -1258,7 +1654,8 @@ class Battle {
     const n=this.bonus();this.cash+=n;this.prep=0;this.nextWave();this.emit('bonus',null,n);return true
   }
   bonus(){return Math.ceil(this.prep*5)}
-  nextWave(){this.wave++;this.spawned=0;this.wait=0;this.emit('wave',null,this.wave)}
+  lasso(){return Ranch.queue(this)}
+  nextWave(){this.wave++;this.spawned=0;this.wait=0;if(this.ranch)Ranch.newWave(this);this.emit('wave',null,this.wave)}
   position(m){
     const path=m.alt?this.map.alt:this.map.path, j=Math.min(path.length-2,Math.floor(m.d)),p=path[j],q=path[j+1]
     m.x=p.x+(q.x-p.x)*(m.d-j);m.y=p.y+(q.y-p.y)*(m.d-j)
@@ -1267,7 +1664,7 @@ class Battle {
   spawn(kind,d=0,alt=false,summoned=false,scout=null){
     const [,hp,speed,gold,bite]=foes[kind],i=this.map.i,w=Math.max(1,this.wave)
     const growth=kind==='b'?Math.max(1.5,2.65-Math.max(0,i-4)*.23):2.65
-    const tuning=this.train?this.map.rail.scale*(this.mode==='blitz'?1.12:(this.map.waves[w-1]?.tutorial||1)):this.endless?(.78+.026*w):this.mode==='blitz'?1.15:i===8?.88:1
+    const tuning=this.ranch?this.map.ranch.scale*(this.mode==='blitz'?1.12:1):this.train?this.map.rail.scale*(this.mode==='blitz'?1.12:(this.map.waves[w-1]?.tutorial||1)):this.endless?(.78+.026*w):this.mode==='blitz'?1.15:i===8?.88:1
     const max=Math.round(hp*(53+14*w+growth*w*w)*(1+i*.135)*tuning)
     const m={kind,d,alt:!!alt,id:++this.serial,hp:max,max,speed:speed*this.map.pace*(.78+.023*i+.017*Math.min(20,w)),gold,bite}
     if(this.mode==='blitz')m.speed*=1.21
@@ -1278,9 +1675,11 @@ class Battle {
       m.scout=scout;m.max=m.hp=Math.round(max*1.62);m.gold+=10
       m.phase=1;m.nextCall=this.time+1.95
     }
+    if(kind==='t')m.coat=Math.ceil(m.max*.34)
     if(kind==='b'){
       m.boss=this.map.waves[w-1]?.boss||this.map.boss
       if(this.train){m.max=m.hp=Math.round(max*(this.mode==='blitz'?1.06:this.map.rail.leader))}
+      else if(this.ranch)m.max=m.hp=Math.round(max*this.map.ranch.leader)
       else if(!this.endless&&this.mode!=='blitz'){
         // A longer path on the panorama gives more time under fire.
         const factor=([1,1,1,1.06,1.05,.98,1.10,1.12,1.06,1.26])[i]
@@ -1293,8 +1692,8 @@ class Battle {
     }
     this.position(m);this.mobs.push(m);this.emit('seen',m);return m
   }
-  hurt(o,n,dot=false,fromIce=false,source){
-    if(o.hp<=0)return
+  hurt(o,n,dot=false,fromIce=false,source,splash=false){
+    if(o.hp<=0||o.landed)return
     if(this.train)Rail.impact(this,o,source)
     // The first real hit while focused primes a counter. Merely tapping,
     // poison ticks and unfocused splash cannot arm a wagon.
@@ -1314,6 +1713,8 @@ class Battle {
         o.barrier-=absorbed;n-=absorbed
       }
     }
+    if(o.kind==='t')n=Ranch.unwrap(this,o,n)
+    if(o.boss==='bull')n=Ranch.bullHit(this,o,n,dot,poison)
     if(o.shell>0){
       const absorb=Math.min(o.shell,n)
       o.shell-=absorb;n-=absorb
@@ -1328,13 +1729,18 @@ class Battle {
     }
     if(!dot)o.flash=this.time+.075
     if(o.hp>0)return
-    this.defeat(o,source,fromIce)
+    if(this.ranch&&Ranch.inSwing(this,o)){o.hp=.001;o.landed=true;return}
+    this.defeat(o,source,fromIce,splash)
   }
-  defeat(o,source,fromIce=false){
+  defeat(o,source,fromIce=false,splash=false){
     o.hp=0
     if(o===this.focus)this.focus=null
     if(!o.prop){
       if(this.train&&source!=null&&source>=0)this.train.knock|=1<<source
+      if(this.ranch){
+        if(o.tethered&&!o.boss)this.ranch.roped++
+        if(o.boss==='bull')this.ranch.stolen=false
+      }
       if(o.kind==='v')Rail.loose(this,o)
       if(o.boss==='mole')Rail.detach(this)
       if(o.boss){this.stats.bossKills++;this.emit('crown',o,o.boss)}
@@ -1361,7 +1767,8 @@ class Battle {
         for(const p of ice)this.hurt(p,Math.ceil(p.max/2),false,true)
       }
       if(this.train)Rail.destroy(this,o)
-      if((o.kind==='C'||o.kind==='W') && this.random()<.56){
+      if(this.ranch)Ranch.destroy(this,o,splash)
+      if((o.kind==='C'||o.kind==='W'||o.kind==='Z') && this.random()<.56){
         const t=this.place(o.x,o.y,Math.floor(this.random()*6),2,0)
         this.emit('gift',t)
       }
@@ -1371,13 +1778,13 @@ class Battle {
   }
   aim(t){
     const r=range(t)
-    if(this.focus&&this.focus.hp>0&&dist(t,this.focus)<=r)return this.focus
+    if(this.focus&&this.focus.hp>0&&!this.focus.landed&&dist(t,this.focus)<=r)return this.focus
     let pick=null
     // The two Clocktower routes have different lengths.
     let remaining=Infinity
     for(const o of this.mobs){
       const d=(o.alt?this.map.alt:this.map.path).length-o.d
-      if(o.hp>0&&d<remaining&&dist(t,o)<=r){pick=o;remaining=d}
+      if(o.hp>0&&!o.landed&&d<remaining&&dist(t,o)<=r){pick=o;remaining=d}
     }
     if(pick)return pick
     let near=r
@@ -1402,7 +1809,7 @@ class Battle {
     }
     this.emit('fire',t,o)
     if(k===3){
-      this.around(t,range(t),v=>this.hurt(v,v.kind==='I'?atk*2:v.prop?atk*1.4:atk,false,false,source))
+      this.around(t,range(t),v=>this.hurt(v,v.kind==='I'?atk*2:v.prop?atk*1.4:atk,false,false,source,true))
       this.emit('ring',t,range(t));return
     }
     this.bullets.push({x:t.x,y:t.y,o,k,l,atk,source,angle:t.angle,
@@ -1437,7 +1844,7 @@ class Battle {
           const slow=towers[1].slow[b.l]
           if(!(v.slowEnd>this.time)||v.slow<=slow){v.slow=slow;v.slowEnd=this.time+1.55+this.perks[1]}
         }
-        this.hurt(v,b.atk*(v!==o&&b.k===5?.72:1)*(frost?1.35:1),false,false,b.source)
+        this.hurt(v,b.atk*(v!==o&&b.k===5?.72:1)*(frost?1.35:1),false,false,b.source,b.k===5)
       })
       if(b.k===5&&lanes===3)this.stats.cross++
       if(frost){this.stats.frost++;this.emit('frost',p,radius)}
@@ -1463,6 +1870,7 @@ class Battle {
     for(const t of this.towers)if(t.captor===m.id){t.bubble=0;t.captor=0}
   }
   bossTick(m){
+    if(m.boss==='bull')Ranch.bull(this,m)
     if(m.boss==='mole')Rail.engine(this,m,step)
     if(m.boss==='pine'){
       const left=m.nextCall-m.d
@@ -1518,10 +1926,13 @@ class Battle {
   }
   skill(i){
     if(!this.family||this.paused||this.status!=='play'||!(this.readyAt[i]<=this.time)||!this.mobs.length)return false
-    const m=this.focus||this.mobs.reduce((a,b)=>a.d>b.d?a:b)
+    const m=this.focus||this.mobs.reduce((a,b)=>(this.ranch?Ranch.remaining(this,a)<Ranch.remaining(this,b):a.d>b.d)?a:b)
     if(i===0){this.iceUntil=this.time+3.2;this.emit('freeze',m)}
     else if(i===1){
-      this.emit('meteor',m);this.around(m,2.1,v=>this.hurt(v,95+this.wave*27))
+      this.emit('meteor',m);this.around(m,2.1,v=>this.hurt(v,95+this.wave*27,false,false,undefined,true))
+      // A second finger can pause or exit before the next animation frame.
+      this.mobs=this.mobs.filter(v=>v.hp>0)
+      if(this.ranch)Ranch.clearStep(this)
     }else if(i===2){
       if(this.hp>=10)return false
       this.hp=Math.min(10,this.hp+2);this.emit('heal',this.map.path[this.map.path.length-1])
@@ -1557,11 +1968,12 @@ class Battle {
     const w=this.map.waves[this.wave-1]
     if(this.spawned<w.units.length && (this.wait-=step)<=0){
       const n=this.spawned++
-      this.spawn(w.units[n],0,this.train?Rail.lane(this,this.wave-1,n):!!this.map.alt&&this.nextLane++%2===1,false,n===w.scoutAt?w.scout:null)
+      this.spawn(w.units[n],0,this.train||this.ranch?Rail.lane(this,this.wave-1,n):!!this.map.alt&&this.nextLane++%2===1,false,n===w.scoutAt?w.scout:null)
       // After three teaching waves, groups of two arrive close together
       // with a matching rest. Total spawn cadence stays unchanged.
-      this.wait+=w.interval*(this.map.alt&&!this.train&&this.wave>=4?(this.spawned%2 ? .50 : 1.50):1)
+      this.wait+=w.interval*(this.map.alt&&!this.train&&!this.ranch&&this.wave>=4?(this.spawned%2 ? .50 : 1.50):1)
     }
+    if(this.ranch)Ranch.startStep(this,step)
     for(const o of this.items.slice())if(o.poisonEnd>this.time)this.hurt(o,o.dot*step,true)
     for(const m of this.mobs.slice()){
       if(m.poisonEnd>this.time)this.hurt(m,m.dot*step,true,false,m.poisonSource)
@@ -1574,6 +1986,7 @@ class Battle {
         this.hurt(m,Math.round(m.max*(m.scout ? .45 : rules.bounce)))
         if(m.hp<=0)continue
       }
+      if(this.ranch&&Ranch.advance(this,m))continue
       if(this.iceUntil>this.time){
         if(m.boss==='crab'||m.scout==='crab')m.nextCall+=step
         continue
@@ -1587,6 +2000,7 @@ class Battle {
         this.emit('jump',this.map.path[a]);m.d+=b-a;this.emit('jump',this.map.path[b])
       }
       if(m.d>=(m.alt?this.map.alt:this.map.path).length-1){
+        if(m.boss==='bull')this.ranch.stolen=false
         if(m.boss==='mole')Rail.detach(this)
         m.hp=0
         if(m.boss==='crab'||m.scout==='crab')this.clearBubbles(m)
@@ -1601,7 +2015,7 @@ class Battle {
         this.bitten=this.time
         this.emit('bite',this.map.path[this.map.path.length-1],loss)
         if(!this.hp){this.finish(false);return}
-      }else this.position(m)
+      }else {this.position(m);if(this.ranch)Ranch.passed(this,m,before)}
     }
     // A carriage attached this tick was not in the movement snapshot.
     if(this.train&&this.map.boss==='mole')for(const m of this.mobs)if(m.kind==='v'&&m.hp>0)Rail.follow(this,m)
@@ -1612,6 +2026,7 @@ class Battle {
     }
     this.bullets=this.bullets.filter(b=>this.projectile(b,step))
     this.mobs=this.mobs.filter(m=>m.hp>0)
+    if(this.ranch)Ranch.clearStep(this)
     if(this.spawned===w.units.length&&!this.mobs.length){
       this.cleared=this.wave
       if(this.endless)this.emit('record',null,this.wave)
@@ -1628,7 +2043,7 @@ class Battle {
     }
   }
 }
-const api={Rail,suggest,missions,objective,lessons,rules,scouts,bosses,perks,levels,horizons,worlds,towers,foes,props,Battle,step,key,dist,range,price,refund}
+const api={Rail,Ranch,suggest,missions,objective,lessons,rules,scouts,bosses,perks,levels,horizons,worlds,towers,foes,props,Battle,step,key,dist,range,price,refund}
 if(typeof module!=='undefined'&&module.exports)module.exports=api
 else root.Orchard=api
 })(globalThis)
@@ -1644,7 +2059,7 @@ const modes=['classic','family','blitz','endless']
 const names={classic:'经典闯关',family:'亲子合作',blitz:'闪电守卫',endless:'无尽守卫'}
 const nums=['time','cash','hp','serial','wave','cleared','prep','spawned','wait','iceUntil','nextLane','kills','combo','bestCombo','lastKill','seed']
 const extras=['bitten','cheer','pet','relief']
-const slot=(mode,i)=>(mode==='endless'||i<10?'trip23_':'trip24_')+mode+'_'+(mode==='endless'?0:i)
+const slot=(mode,i)=>(mode==='endless'||i<10?'trip23_':i<15?'trip24_':'trip31_')+mode+'_'+(mode==='endless'?0:i)
 const assert=ok=>{if(!ok)throw new Error('Invalid battle checkpoint')}
 const num=x=>Number.isFinite(x)&&Math.abs(x)<1e12
 const whole=(x,l=0,h=1e9)=>Number.isInteger(x)&&x>=l&&x<=h
@@ -1658,7 +2073,7 @@ function seed(g,n=1+Math.floor(Math.random()*2147483645)){
 }
 function pack(g,speed,rev){
   assert(g.status==='play'&&whole(g.hp,1,10))
-  const state={v:g.train?24:23,mode:g.mode,index:g.endless?0:g.map.i,cols:g.map.cols,speed,rev,when:Date.now(),
+  const state={v:g.ranch?31:g.train?24:23,mode:g.mode,index:g.endless?0:g.map.i,cols:g.map.cols,speed,rev,when:Date.now(),
     highTide:g.highTide,readyAt:g.readyAt,perks:g.perks,picks:g.picks,
     stats:g.stats,highlights:g.highlights,focus:g.focus?.id||0,
     towers:g.towers,items:g.items,
@@ -1666,6 +2081,7 @@ function pack(g,speed,rev){
     bullets:g.bullets.map(b=>({...b,o:b.o?.id||0,hit:b.hit?[...b.hit]:null,
       tail:b.o?.hp<=0?{hp:0,prop:!!b.o.prop,slowEnd:b.o.slowEnd||0}:null}))}
   if(g.train)state.train=g.train
+  if(g.ranch)state.ranch=g.ranch
   for(const k of [...nums,...extras])if(g[k]!==undefined)state[k]=g[k]
   return JSON.stringify(state)
 }
@@ -1677,7 +2093,7 @@ function readStats(shape,raw){
     else if(plain(sample))output[key]=readStats(sample,v)
     else{
       if(typeof sample==='boolean')assert(typeof v==='boolean')
-      else if(typeof sample==='string')assert(['','n','f','a','s','m','stag','pine','snow','crab','mole'].includes(v))
+      else if(typeof sample==='string')assert(['','n','f','a','s','m','stag','pine','snow','crab','mole','bull','t'].includes(v))
       else assert(whole(v))
       output[key]=v
     }
@@ -1685,7 +2101,7 @@ function readStats(shape,raw){
   return output
 }
 function header(s){
-  assert(plain(s)&&s.v===(s.index<10?23:24)&&modes.includes(s.mode)&&at(s.index,A.levels.length)&&[12,18].includes(s.cols))
+  assert(plain(s)&&s.v===(s.index<10?23:s.index<15?24:31)&&modes.includes(s.mode)&&at(s.index,A.levels.length)&&[12,18].includes(s.cols))
   assert(s.mode!=='endless'||s.index===0)
   assert([1,2].includes(s.speed)&&Number.isSafeInteger(s.when)&&typeof s.rev==='string'&&s.rev.length>0&&s.rev.length<=80)
   for(const k of nums)assert(num(s[k]))
@@ -1752,7 +2168,7 @@ function unpack(s,emit=()=>{}){
     else assert(!map.rail?.cells.has(A.key(t.x,t.y)))
     if(t.loan)assert(t.car&&map.i===10&&t.type===0&&t.paid===charges.slice(1,t.level).reduce((a,b)=>a+b,0))
     else assert(t.paid===charges.slice(0,t.level).reduce((a,b)=>a+b,0)||(!t.car&&t.level>1&&t.paid===(t.level===2?0:charges[2])))
-    finite(t,['bubble','captor','fired'])
+    finite(t,['bubble','captor','fired','chimed'])
     if(g.shoal(t.x,t.y))t.tidal=true;else delete t.tidal
     t.reach=map.reach
     return t
@@ -1772,8 +2188,15 @@ function unpack(s,emit=()=>{}){
   g.mobs=s.mobs.map(raw=>{
     const m=register(raw)
     health(m)
-    assert(['n','a','s','m','f','b','v'].includes(m.kind)&&typeof m.alt==='boolean'&&(!m.alt||map.alt))
+    assert(['n','a','s','m','f','b','v','t'].includes(m.kind)&&typeof m.alt==='boolean'&&(!m.alt||map.alt))
     assert(num(m.d)&&m.d>=0&&m.d<(m.alt?map.alt:map.path).length-1&&num(m.speed)&&m.speed>0&&whole(m.gold)&&whole(m.bite,m.kind==='v'?0:1,4))
+    if(m.kind==='t')assert(g.ranch&&num(m.coat)&&m.coat>=0&&m.coat<=Math.ceil(m.max*.34))
+    if('landed' in m)assert(g.ranch)
+    if('tethered' in m)assert(g.ranch&&m.tethered===true)
+    if(m.boss==='bull'){
+      assert(whole(m.phase,1,3))
+      if(m.phase>1)assert(num(m.horn)&&m.horn>=0&&m.horn<=Math.ceil(m.max*.095))
+    }
     assert(validSource(m.poisonSource))
     if('charged' in m)assert(m.kind==='v'&&typeof m.charged==='boolean')
     if(m.kind==='v')assert(map.boss==='mole'&&whole(m.wagon,1,2)&&!m.bite)
@@ -1797,6 +2220,43 @@ function unpack(s,emit=()=>{}){
       for(const v of cars)assert(v.wagon<=m.drawn&&Math.abs(v.d-Math.max(0,m.d-1.42*v.wagon))<1e-5)
     }else assert(!cars.length)
   }
+  if(map.ranch){
+    // No derived world coordinates in storage. Preserve the exact phase of
+    // the throw and reconnect targets only after all live IDs are validated.
+    const q=s.ranch,R=A.Ranch,n=map.ranch.gates.length
+    assert(plain(q)&&list(q.gates,n)&&q.gates.length===n)
+    assert(whole(q.stock,0,1)&&whole(q.casts,0,3)&&whole(q.queued,0,g.serial)&&whole(q.sides,0,3))
+    assert(q.stock+q.casts<=+(map.i!==15||g.wave>=3)+ +(g.wave>=5)+ +(g.wave>=9))
+    assert(!q.lesson||(map.i===15&&g.wave===3))
+    for(const f of ['lesson','guided','stolen','recovered','echoed'])assert(typeof q[f]==='boolean')
+    for(const f of ['roped','echoes','bursts','chains','needles'])assert(whole(q[f]))
+    assert(q.echoes<=q.casts&&q.roped<=q.casts+ +(map.i===15))
+    const bull=g.mobs.find(m=>m.boss==='bull')
+    assert(q.stolen===!!(bull?.horn>0)&&(!q.recovered||map.i===19&&!q.stolen))
+    g.ranch={...q,gates:q.gates.map(s=>{
+       assert(plain(s)&&whole(s.hits,0,126)&&typeof s.rang==='boolean'&&typeof s.again==='boolean'&&num(s.last)&&s.last>=-10&&s.last<=g.time)
+       return {...s}
+    })}
+    if(q.queued)assert(R.target(g)?.id===q.queued)
+    if(q.pull!==null){
+       const a=q.pull,m=g.mobs.find(m=>m.id===a?.id)
+       assert(m&&m.tethered&&!q.queued&&a.alt===m.alt&&a.horn===!!m.boss)
+       assert(num(a.elapsed)&&a.elapsed>0&&a.elapsed<R.span&&whole(a.gate,-1,n-1))
+       assert(num(a.from)&&a.from<(a.alt?map.alt:map.path).length-1)
+       if(a.horn)assert(m.boss==='bull'&&a.from===m.d&&a.gate===-1)
+       else{
+         assert(a.from>=2)
+         const f=Math.max(0,Math.min(1,(a.elapsed-.16)/.60))
+         assert(Math.abs(m.d-(a.from-2*f*f*(3-2*f)))<1e-6)
+         if(a.gate>=0){
+           const gate=map.ranch.gates[a.gate]
+           assert(a.alt===gate.alt&&a.from>=gate.d&&a.from<gate.d+2)
+         }
+       }
+       g.ranch.pull={...a}
+    }
+    for(const m of g.mobs)if('landed' in m)assert(m.landed===true&&m.tethered&&q.pull?.id===m.id&&!q.pull.horn&&q.pull.elapsed<.76)
+  }else assert(!s.ranch)
   assert(!g.prep||!g.mobs.length)
   g.focus=actors.get(s.focus)||null
   assert(!s.focus||(g.focus&&(g.mobs.includes(g.focus)||g.items.includes(g.focus))))
@@ -1833,7 +2293,7 @@ function vault(storage,prefix){
     try{
       for(let j=0;j<storage.length;j++){
         const entry=storage.key(j)
-        if(!entry?.startsWith(prefix+'trip23_')&&!entry?.startsWith(prefix+'trip24_'))continue
+        if(!entry?.startsWith(prefix+'trip23_')&&!entry?.startsWith(prefix+'trip24_')&&!entry?.startsWith(prefix+'trip31_'))continue
         const key=entry.slice(prefix.length)
         try{
           const s=valid(load(key),key)
@@ -1893,20 +2353,21 @@ function journal(levels,read,write,onError){
     const missing=best.findIndex(v=>!v.stars)
     return missing<0?best.length-1:missing
   }}
-  const keys=['progress','honors23','rail24']
+  const keys=['progress','honors23','rail24','ranch31']
   function entries(key){
     if(key==='progress')return {open:Math.min(9,save.open),best:best.slice(0,10)}
     if(key==='honors23')return honors.slice(0,10)
-    return {best:best.slice(10),honors:honors.slice(10)}
+    const from=key==='rail24'?10:15
+    return {best:best.slice(from,from+5),honors:honors.slice(from,from+5)}
   }
   function merge(key,src){
     if(src==null)return true
-    const rail=key==='rail24',badges=key==='honors23'
+    const rail=key==='rail24'||key==='ranch31',offset=key==='ranch31'?15:10,badges=key==='honors23'
     if(badges?!Array.isArray(src):typeof src!=='object'||Array.isArray(src)||
       src.best!=null&&!Array.isArray(src.best)||rail&&src.honors!=null&&!Array.isArray(src.honors))return false
     const wins=badges?null:src.best,extras=badges?src:rail?src.honors:null
-    for(let j=0;j<(rail?levels.length-10:10);j++){
-      const i=rail?j+10:j,v=wins?.[j],a=extras?.[j],b=best[i],h=honors[i]
+    for(let j=0;j<(rail?Math.min(5,levels.length-offset):10);j++){
+      const i=rail?j+offset:j,v=wins?.[j],a=extras?.[j],b=best[i],h=honors[i]
       if(v){
         b.stars=Math.max(b.stars,Math.min(3,Math.floor(+v.stars||0)))
         b.gold ||= !!v.gold;b.clear ||= !!v.clear
@@ -1934,11 +2395,15 @@ function journal(levels,read,write,onError){
     }
   }
   function award(i,r,hunt,task){
-    if(i>save.open||!r.stars)return
+    if(i>save.open||!r.stars)return false
     const b=best[i],a=honors[i]
     a.task ||= task;a.hunt ||= hunt
     b.stars=Math.max(b.stars,r.stars);b.gold ||= r.gold;b.clear ||= r.clear
-    for(const key of i<10?keys.slice(0,2):['rail24'])write(key,entries(key))
+    let durable=true
+    for(const key of i<10?keys.slice(0,2):[i<15?'rail24':'ranch31']){
+      if(write(key,entries(key))===false)durable=false
+    }
+    return durable
   }
   sync()
   return {save,sync,award,keys}
@@ -2105,6 +2570,7 @@ function eyes(x,y,s,mood='',blink=false){
   end()
 }
 function monster(k,x,y,s,t=0,dir=1,blink=false){
+  if(k==='t')return RanchArt.tumble(x,y,s,t)
   if(k==='v')return RailArt.wagon(x,y,s,t)
   const pal={n:['#f8a0f1','#c769de','#8740be'],f:['#ffdc87','#ff9072','#db4957'],a:['#bee5fc','#7896c6','#52538a'],s:['#c1ff97','#54d89e','#299490'],m:['#c1ff97','#54d89e','#299490'],b:['#ce9aff','#9161c7','#553586']}[k]
   const boss=k==='b',fast=k==='f',arm=k==='a',split=k==='s'
@@ -2147,6 +2613,7 @@ function mushroom(x,y,s,blue=false){
   P('M-21 -3 Q-19 -9 -16 -12',null,'#ffefc088',3);end()
 }
 function prop(k,x,y,s){
+  if(Orchard.Ranch.props[k])return RanchArt.prop(k,x,y,s)
   if(Orchard.Rail.props[k])return RailArt.prop(k,x,y,s)
   go(x,y,s)
   if(k==='M'){
@@ -2416,7 +2883,8 @@ function cowboy(small,skin,shining){
 }
 
 // Hats share the same brow line, so switching clothes cannot hide the eyes.
-function outfit(skin,small,shining){
+function outfit(skin,small,shining,t){
+ if(skin>=13){cowboy(small,skin===15?5:0,shining);RanchArt.hat(skin,small,t);return}
  const edge=small?8:4,ink='#382639',brass='#703622',ivory='#fff3c9'
  const g=(...colors)=>Art.G(-139,-22,...colors)
  const pin=(x,y,k=1)=>{
@@ -2531,7 +2999,7 @@ function outfit(skin,small,shining){
  if(shining&&skin!==5)star(-82,-41,18)
 }
 function scarf(skin){
- const tones={2:['#76eefe','#2870bd'],3:['#ff8972','#cb1945'],8:['#c2bcff','#6b5bd4'],9:['#64edee','#2769a3'],10:['#a2ffe3','#287756'],11:['#ff9756','#b71f32'],12:['#ff8780','#c22a50']}
+ const tones={2:['#76eefe','#2870bd'],3:['#ff8972','#cb1945'],8:['#c2bcff','#6b5bd4'],9:['#64edee','#2769a3'],10:['#a2ffe3','#287756'],11:['#ff9756','#b71f32'],12:['#ff8780','#c22a50'],13:['#ff8342','#b3223c'],14:['#76ffec','#156478'],15:['#f94b62','#98173a']}
  const tone=tones[skin]
  if(!tone)return
  const fill=Art.G(83,115,...tone)
@@ -2565,6 +3033,10 @@ function feeling(g){
  const t=g.time,intent=cues.get(g),since=intent?t-intent.at:Infinity
  if(g.status==='lost')return {pose:'lost',age:0}
  if(g.status==='won')return {pose:'salute',age:0}
+ if(g.ranch?.pull){
+   const a=g.ranch.pull,m=g.mobs.find(p=>p.id===a.id),h=g.map.path.at(-1)
+   if(m)return {pose:'cast',age:a.elapsed,look:m.x>=h.x?1:-1,up:Math.sign(m.y-h.y)}
+ }
  if(t-g.bitten<.91)return {pose:'ow',age:t-g.bitten}
  let gap=3.01,foe
  for(const m of g.mobs){
@@ -2594,6 +3066,7 @@ function draw(x,y,width,t=0,name='idle',skin=0,o={}){
  const small=o.small??(width<92),soft=!!o.soft
  const guess=typeof name==='string'?{pose:name,age:t}:name
  const {pose,age=t,look=0,up=0}=guess
+ const casting=pose==='cast',swing=casting?sin(pi*clamp(age/.84)):0
  const hurt=pose==='ow',timid=pose==='fear',alert=timid||pose==='worry'||pose==='surprise'
  const tap=pose==='pet',safe=pose==='phew',check=pose==='check'
  const peek=safe&&age<.48,cry=pose==='lost',napTime=pose==='nap'
@@ -2606,9 +3079,9 @@ function draw(x,y,width,t=0,name='idle',skin=0,o={}){
  const back=soft?0:hurt?sin(f*30)*Math.exp(-f*3):timid?.28*sin(t*22):0
  const lift=soft?0:free||tap?Math.abs(sin(f*6.4))*Math.exp(-f*.91)*27:hurt?Math.max(0,1-f*2)*32:0
  const bob=soft?0:(napTime?5:2.9)*tw
- const tilt=(alert?-.07:hurt?-.185+.08*wiggle:free?.102+.11*wiggle:check?-.13:cry?.18:napTime?.09:.02*tw)+(o.tilt||0)
+ const tilt=(casting?(look||1)*(.16-swing*.33):alert?-.07:hurt?-.185+.08*wiggle:free?.102+.11*wiggle:check?-.13:cry?.18:napTime?.09:.02*tw)+(o.tilt||0)
  const peekOut=cry?clamp((age-.67)*2):0
- const top=alert?-5:hurt?30+back*10:free?-6-lift*.12:peek?16:check?cos(f*7)*8:napTime?22:cry?67-peekOut*20:-2
+ const top=casting?-12:alert?-5:hurt?30+back*10:free?-6-lift*.12:peek?16:check?cos(f*7)*8:napTime?22:cry?67-peekOut*20:-2
  const crownLift=o.lift||0
  begin(x,y,0,width/338)
  if(o.ground)oval(3,119,103,13,rg(0,119,103,'#311529ae','#29192500'))
@@ -2642,7 +3115,7 @@ function draw(x,y,width,t=0,name='idle',skin=0,o={}){
  scarf(skin)
  begin(0,-33+top-crownLift,tilt)
  ctx.scale(o.flip??1,1);ctx.translate(0,33)
- outfit(skin,small,free&&!cry)
+ outfit(skin,small,free&&!cry,time)
  if(low&&[0,5,6].includes(skin)){
     shape('M-100 -50L-90 -35M-88 -47L-78 -33',null,'#502533',6)
     shape('M-103 -31L-85 -51M-90 -30L-73 -49',null,'#fed08f',4)
@@ -2651,6 +3124,7 @@ function draw(x,y,width,t=0,name='idle',skin=0,o={}){
  for(const sign of [-1,1]){
    const salute=(free||tap||check)&&sign===1,hold=alert||peek||hurt
    let xx=sign*(hold?91:salute?103:99),yy=hold?(hurt?30:12):salute?-8:65
+   if(casting&&sign===(look||1)){xx=sign*(107+12*swing);yy=6-39*(1-swing)}
    if(free&&sign===-1){xx=-113;yy=45}
    if(cry){xx=sign*96;yy=51}
    if(tap&&salute){xx=115;yy=25+12*sin(time*17)}
@@ -2678,6 +3152,8 @@ function draw(x,y,width,t=0,name='idle',skin=0,o={}){
      const a=i*tau/6+.29
      diamond(cos(a)*150,sin(a)*116-9,10+sin(time*4+i)*3,'#fff1a1')
    }
+ }else if(casting){
+    diamond((look||1)*147,-34+tw*9,16,'#ffefa1')
  }else if(napTime){
     for(let i=0;i<2;i++){begin(102+i*26,-98+tw*5-i*22,.14,.94-i*.21)
       shape('M-12 -13H11L-11 10H12',null,'#283350',11)
@@ -2691,6 +3167,723 @@ function ceremony(x,y,w,u,skin,gold,soft=false){
  draw(x,y,w,u,gold?'gold':'win',gold&&k>=.5?5:skin,{soft,lift:lift*39,flip:Math.max(.035,Math.abs(cos(k*pi))),tilt:lift*.18})
 }
 return {draw,medal,react,feeling,ceremony}
+})()
+
+</script>
+<script>
+/* Windbell Ranch · All shapes are local paths. Sunset scenery goes on the
+   cached floor layer. Only the windmill, actors and feedback move per frame. */
+const RanchArt=(()=>{
+'use strict'
+const {go,end,alpha,P,E,O,B,L,G,glow,radial,shadow,star,sparkle,eyes,white,ink,pi,tau}=Art
+const {sin,cos}=Math,clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>(x=clamp(x),x*x*(3-2*x))
+const night='#2a2039',brown='#572935',honey='#ffdb7a',sea='#78efd5'
+const R=Orchard.Ranch
+function stitch(p){
+ const c=Art.c
+ c.strokeStyle='#773c2a';c.lineWidth=5.8;c.stroke(p)
+ c.strokeStyle='#fac462';c.lineWidth=3.5;c.stroke(p)
+ c.setLineDash([2.3,4.2]);c.strokeStyle='#fff4ad';c.lineWidth=2.6;c.stroke(p);c.setLineDash([])
+}
+function loop(x,y,s,a=.15,shine=false){
+ go(x,y,s,a)
+ const p=new Path2D()
+ p.ellipse(0,0,24,19,0,0,tau);stitch(p)
+ if(shine){glow(-14,-13,18,'#ffbf358f');sparkle(-15,-14,7)}
+ end()
+}
+function coil(x,y,s=1){
+ go(x,y,s,-.45)
+ for(let i=0;i<3;i++)loop(-1,-5,i*.145+.64,0,i===2)
+ stitch(new Path2D('M-3 15C-8 27 11 33 17 22Q19 17 25 19'))
+ B(-7,9,12,11,4,'#ae5435',brown,2)
+ L(-3,10,-3,19,'#ffc785',2);star(11,-4,8)
+ end()
+}
+function bell(x,y,s=1,a=0,lit=true){
+ go(x,y,s,a)
+ const edge=lit?'#683524':'#373451'
+ if(lit)glow(0,3,44,'#ffb92365')
+ O(0,-17,6,null,edge,6);O(0,-17,6,null,lit?'#ffd35e':'#7999ae',3)
+ O(0,17,6,lit?'#ff9440':'#62799b',edge,2.3)
+ P('M-22 13Q-15 6 -15 -3C-14 -23 14 -23 15 -3Q15 6 22 13Q2 20 -22 13Z',lit?G(-17,16,'#fffab4','#ffc839','#db6327'):G(-17,16,'#bbdbec','#618ca8','#374462'),edge,2.5)
+ P('M-19 10Q0 4 19 10',null,lit?'#fff297':'#b5d5eb',3)
+ P('M-10 1Q-9 -9 -4 -10',null,'#fffbd9',3)
+ P('M-18 13Q0 18 18 13',null,lit?'#ffc855':'#95a7ce',1.8)
+ end()
+}
+function sprout(x,y,s,c='#ff926a'){
+ go(x,y,s)
+ for(let j=-2;j<=2;j++){
+   go(j*3,0,1,j*.45)
+   P('M0 0Q-9 -15 0 -32Q10 -13 0 0Z',j%2?G(-27,0,'#8fbea1','#2e766e'):G(-27,0,'#64ab9d','#236275'),night,1.3)
+   L(0,-4,0,-20,'#bdd59e8d',1);end()
+ }
+ for(const d of [-1,1]){
+   go(9*d,-15+d*4,.73)
+   for(let i=0;i<5;i++){E(0,-5,3,5,c);Art.c.rotate(tau/5)}
+   O(0,0,3.5,'#fff9a3');end()
+ }
+ end()
+}
+function cactus(x,y,s=1,dark=false){
+ go(x,y,s)
+ const body='M-12 24L-12 10Q-30 9 -31 -4L-31 -13Q-30 -21 -24 -20Q-18 -21 -18 -13L-18 -8Q-18 -3 -12 -3V-22C-12 -36 11 -38 11 -22V1Q17 1 17 -4V-9Q18 -15 23 -15Q30 -15 30 -8V0Q30 14 11 14L11 24Z'
+ P(body,dark?'#35324d':G(-32,26,'#c1eb81','#64c28a','#279779','#146565'),dark?'#332845':ink,2.8)
+ if(!dark){
+   P('M-6 20V-21Q-5 -27 -1 -27M-24 -14V-7Q-24 3 -15 3M23 -7Q25 6 15 8',null,'#dbf282ae',2.4)
+   P('M5 22V-22M-2 7V-9',null,'#31836b',1.7)
+   for(const [a,b] of [[5,-18],[-11,-11],[25,-6],[-25,-11],[0,12],[11,1]]){
+     P('M'+a+' '+b+'l3 -3m-3 3l-3 -3',null,'#ffecae',1.6)
+   }
+   for(const d of [-1,1]){E(7,-31,4.5,8,'#ff796d',brown,1.6,d*.82);L(7,-32,7+d*4,-35,'#ffe591',1.5)}
+   E(-1,24,18,5,'#6c5146',ink,2);sprout(-9,27,.55);O(15,24,4,'#e5a85a')
+ }
+ end()
+}
+function hay(x,y,s,spin=0){
+ go(x,y,s)
+ const straw=G(-21,24,'#ffeb90','#ed9d37','#ba5c32')
+ B(-30,-17,61,42,9,straw,night,2.6)
+ for(let j=-2;j<=3;j++)L(-20,j*6,28,j*6-1,j%2?'#fff3a160':'#bd5b3377',2)
+ B(2,-17,7,41,3,'#c65a39','#7f3431',1.6)
+ L(4,-14,4,13,'#ffd76b',1.4)
+ E(20,3,12,20,null,'#ffd96a',1.6)
+ go(-12,3,1,spin)
+ O(0,0,21,straw,night,2.7)
+ P('M-18 -2C-14 -26 21 -20 18 4C13 24 -15 21 -14 0C-11 -12 8 -14 10 1C9 11 -6 11 -6 1Q-4 -6 3 0',null,'#94512d',2)
+ P('M-17 6Q-8 22 11 12M-10 -12Q1 -19 11 -10',null,'#ffe998',2);end()
+ P('M-22 -15L-26 -23M-7 -18L-3 -27M16 -16L25 -23M21 22L33 25M-17 22L-26 27',null,'#ffd475',2.7)
+ end()
+}
+function prop(k,x,y,s){
+ if(k==='N')return cactus(x,y,s)
+ if(k==='H')return hay(x,y,s)
+ go(x,y,s)
+ if(k==='Z'){
+   B(-30,-20,60,45,7,G(-20,24,'#f6a750','#97402d','#753049'),night,3.5)
+   for(let i=0;i<3;i++)B(-27,-15+i*11,54,10,3,G(-16+i*11,-6+i*11,'#f59948','#aa5034'),brown,1.5)
+   P('M-24 21L15 -14H26L-13 21Z','#ffcb78','#834033',2)
+   B(-31,-24,62,14,5,G(-24,-10,'#ffdc86','#c76531'),night,2.6)
+   for(const d of [-1,1]){
+     B(d*22-4,-24,9,47,3,G(-20,22,'#7ed8ce','#388796','#215278'),night,2)
+     O(22*d,-18,2.3,'#fff6c5');O(22*d,16,2,'#ffce62')
+   }
+   O(0,0,14,'#99422d','#ffd378',2.3);star(0,0,12);sparkle(-15,-21,6)
+ }else{
+   P('M-20 -20Q-29 -1 -20 21Q0 31 20 21Q29 0 20 -20Z',G(-24,24,'#ffc06b','#b76236','#6f3840'),night,3)
+   for(let d of [-1,1]){
+     go(d*8,0,d,0,1);P('M0 -16Q6 2 0 22',null,'#733f3f',2.5);L(-1,-9,0,7,'#ffe7838a',1.5);end()
+   }
+   for(let y of [-10,11]){
+     go(0,y)
+     P('M-23 -4Q0 2 23 -4L23 2Q0 11 -23 2Z',G(-4,6,'#b1cbca','#547387'),night,1.9)
+     for(let d of [-1,1])O(d*16,1,1.7,'#ffd37e')
+     end()
+   }
+   E(0,-20,21,7,'#d78640',night,2.5);E(0,-20,17,4,'#9c553f','#ffc372',2)
+   star(0,0,7)
+ }
+ end()
+}
+function tumble(x,y,s,t=0,coat=true,stunned=false){
+ go(x,y,s)
+ if(coat){
+   go(0,0,1,t*3.75)
+   O(0,0,25,G(-27,27,'#ffdf89','#da863a','#ac4b37'),night,2.5)
+   for(let k=0;k<12;k++){
+     Art.c.rotate(pi/6)
+     P('M-21 -8Q-19 -27 1 -28L10 -32M-11 -23L-8 -30',null,k%3?'#69363b':'#7d4e30',3.3)
+     P('M-21 -8Q-19 -27 1 -28L10 -32M-11 -23L-8 -30',null,k%2?'#ffd271':'#efad48',1.8)
+   }
+   end()
+ }else{
+   for(let i of [-1,1]){
+     E(i*10,16+2*sin(9*t+i),6,4,'#e48f4c',night,2)
+     E(i*10,-14,6,8,'#ffb162',night,2,i*.35)
+   }
+ }
+ E(0,1,coat?18:21,coat?14:18,G(-16,19,'#fff3ba','#ffc86a','#df7d58'),brown,2.4)
+ eyes(0,1,1.02,stunned?'ow':'')
+ P('M-9 -12Q-8 -20 4 -19L1 -15L10 -16L3 -9Z','#eb893d',brown,1.6)
+ if(stunned)for(let i=0;i<3;i++)star(cos(t*5+i*tau/3)*16,-24+sin(t*5+i*tau/3)*3,4,honey)
+ end()
+}
+// The bull's feet, ears, head, fringe, bell and horns have separate pivots.
+function bull(x,y,s,t=0,phase=1,carrying=false,friend=false){
+ go(x,y,s)
+ const gait=sin(t*(phase===3?15:8)),m=friend?.4:1
+ if(phase===3&&!friend){
+   glow(0,0,59,'#ff572884')
+   for(let j=0;j<4;j++)E(-27-j*4,15+sin(t*12+j)*5,5+j,3+j,'#ffdead73')
+ }
+ for(const d of [-1,1]){
+   go(d*16,22+3*d*gait*m,1,d*.06*gait)
+   B(-6,-9,12,16,5,'#b25d3a',night,2.6)
+   B(-7,1,14,8,4,'#422238',night,2);L(-4,3,3,3,'#9f6359',1.7);end()
+ }
+ E(0,9,27,19,G(-7,27,'#c6733d','#763542'),night,2.7)
+ P('M-21 10L-37 19L-30 22L-34 27L-13 20Z','#e2464a',night,1.9)
+ P('M-28 8Q0 24 28 8L21 18L0 27L-21 18Z',G(10,26,'#ff8963','#ce2845'),night,2)
+ star(0,21,5)
+ go(0,-4+(phase===3?4:0)+sin(t*4)*1.6*m,1,(phase===3?-.08:0)+.04*gait*m)
+ for(const d of [-1,1]){
+   go(24*d,-11,d,0,1)
+   P('M-6 2Q17 0 17 -19Q7 -13 7 -27Q5 -15 -7 -16Z',G(-27,0,'#fff8c4','#f7ce88','#bc7958'),night,2.4)
+   P('M1 -12L5 -9M6 -18L12 -13',null,'#ba6b3b',1.6)
+   P('M-2 1Q14 -5 16 2Q20 6 15 11Q6 15 -2 11Z','#c7734c',night,2.1)
+   P('M4 4Q13 1 12 8L4 9Z','#ffa475');end()
+ }
+ P('M-28 -7Q-29 -29 -2 -28Q29 -29 29 -5Q34 21 14 23Q0 26 -17 23Q-34 19 -28 -7Z',
+    radial(-9,-12,47,'#f3aa5f','#c46b3d','#934037','#713246'),night,2.9)
+ for(const d of [-1,1]){
+   go(14*d,1,d,0,1)
+   E(8,5,5,3,'#ff9778a8')
+   if(friend)P('M-5 0Q0 -7 5 0',null,night,2.8)
+   else{
+     E(0,-2,3.5,5.6,night);O(.8,-4,1.5,white)
+     P('M-4 -8L4 -12',null,brown,3)
+   }
+   end()
+ }
+ E(0,12,18.6,11.6,G(0,23,'#ffe7ba','#ffaf89'),brown,2.3)
+ for(const d of [-1,1]){
+   E(d*7,10,2.7,3.6,'#753642',null,0,d*.21)
+   if(phase===3&&!friend)E(d*(18+7*cos(t*10)),13,6,3,'#fff2da8f',null,0,d*.3)
+ }
+ P('M-4 16Q0 19 4 16',null,'#8a4243',1.6)
+ P('M-25 -16Q-29 -30 -16 -29Q-7 -41 5 -33Q19 -35 20 -26Q29 -24 24 -15Q18 -11 11 -16Q3 -7 -5 -13Q-11 -8 -17 -15Q-22 -11 -25 -16Z',
+    G(-35,-10,'#ffc470','#d9783d','#883632'),brown,2.3)
+ P('M-11 -25Q-5 -34 3 -27M-3 -20Q6 -15 9 -23',null,'#ffd28b',1.8)
+ if(carrying){
+    glow(31,-13,31,'#ffd954ac')
+    L(27,-24,33,-11,'#fff6ab',2)
+    bell(34,-8,.62,.29*sin(6*t))
+    sparkle(43,-20,4)
+ }
+ end();end()
+}
+function hat(skin,small,t){
+ if(skin===13){
+   go(57,-52,.92,.48)
+   L(0,4,-2,-63,'#874128',9);L(0,4,-2,-63,'#fcd36a',5)
+   for(let j=0;j<5;j++)for(const d of [-1,1])E(d*7,-17-j*10,6,11,'#ffe27d','#955428',2,d*.71)
+   E(-2,-69,6,10,honey,brown,2)
+   end()
+ }else if(skin===14){
+   P('M-97 -76Q0 -64 98 -77L99 -60Q0 -42 -100 -60Z',G(-77,-49,'#97fbdd','#258f95','#175472'),ink,3)
+   for(const d of [-1,1]){
+     L(124*d,-29,125*d,0,honey,5)
+     bell(d*125,12,small?1.14:.96,d*.12+sin(t*6)*.28)
+   }
+   O(0,-61,15,'#418d95',honey,4);sparkle(0,-62,12)
+ }else{
+   P('M-98 -78Q0 -65 96 -78L103 -56Q4 -36 -103 -55Z','#98343a',brown,3)
+   P('M-122 -75Q-85 -41 -36 -41M36 -41Q85 -41 122 -75',null,honey,5)
+   O(0,-70,32,'#783836',honey,4)
+   for(let i=0;i<6;i++)O(cos(i*pi/3)*33,sin(i*pi/3)*33-70,4,honey,brown,2)
+   star(0,-70,29);sparkle(-11,-87,10)
+ }
+}
+
+function fan(x,y,s,a=0){
+ go(x,y,s,a)
+ for(let n=0;n<12;n++){
+   Art.c.rotate(pi/6)
+   L(0,0,0,-47,'#382337',1.8)
+   P('M-3 -18L-10 -51L7 -54L4 -20Z',n%3?G(-54,-19,'#ffd792','#f58f56','#bd5754'):G(-54,-19,'#a7e1cc','#4a938a'),brown,2.4)
+   L(-6,-47,5,-49,'#fff0a8',1.9)
+ }
+ O(0,0,10,'#8d4c40',night,2);O(0,0,6,honey,brown,2);end()
+}
+function windmill(x,y,s,blades=true){
+ go(x,y,s)
+ for(const d of [-1,1]){
+   go(0,0,d,0,1)
+   P('M7 -105L31 4H21L0 -104Z',G(-108,0,'#eb9b5c','#723d3c'),night,2.5)
+   P('M21 -18L-13 -58M14 -59L-5 -94',null,'#543046',5)
+   L(14,-58,-6,-93,'#d5794b',2.6);L(21,-18,-13,-58,'#da8b5c',2.6)
+   end()
+ }
+ B(-19,-68,38,6,2,'#bc7049',night,2);B(-32,-16,64,7,2,'#c07142',night,2)
+ if(blades)fan(0,-108,1,.12)
+ end()
+}
+function barn(x,y,s){
+ go(x,y,s)
+ B(-71,-60,142,61,5,G(-63,-1,'#fd884d','#ab4140','#722f42'),night,3)
+ for(let i=-5;i<=5;i++)L(i*12,0,i*12,-56,'#782d4261',3)
+ P('M-70 -49L-49 -80L0 -98L49 -80L70 -49Z','#ad3936',brown,3)
+ P('M-83 -47L-55 -88L0 -107L55 -88L83 -47L70 -43L47 -76L0 -93L-47 -76L-70 -43Z',
+   G(-107,-49,'#7ba1a0','#48628a','#283851'),night,3.5)
+ P('M-78 -50L-53 -85L0 -103L53 -85L77 -50',null,'#ffdb93',3)
+ for(const j of [-1,1]){
+   go(47*j,-28)
+   B(-13,-13,26,25,3,'#5e2944',honey,2)
+   for(let k of [-1,1])for(let l of [-1,1])B(k*6-4,l*5-4,8,8,1,k*l===1?honey:'#ffb46a')
+   glow(0,0,30,'#ff99256e');end()
+ }
+ B(-23,-55,46,57,1,'#8a3541','#ffcc92',5)
+ P('M-21 -51L21 -2M21 -51L-21 -2M0 -53V0',null,'#ffd999',3.8)
+ O(0,-75,11,'#492b3f','#ffb166',2);star(0,-75,9)
+ P('M-68 -55V-1H69V-54',null,'#ffe9aa',3)
+ end()
+}
+function fence(x,y,count,s=1){
+ go(x,y,s)
+ for(const dy of [-26,-13]){B(0,dy,(count-1)*52,8,2,'#965039',night,2.4);L(1,dy+1,count*52-53,dy+1,'#f0a565',1.6)}
+ for(let i=0;i<count;i++){
+   go(i*52,0,1,.05*sin(i*2.3))
+   P('M-6 0V-36L-2 -41L6 -39L7 0Z',G(-38,0,'#dfa462','#9c553a','#623646'),night,2)
+   L(-2,-29,-2,-34,white,1.4);O(0,-21,2.1,brown)
+   end()
+ }
+ end()
+}
+function stringLight(x,y,span,drop,n){
+ go(x,y)
+ const c=Art.c
+ c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(span*.5,drop*2,span,0);c.strokeStyle='#271c35';c.lineWidth=3;c.stroke()
+ for(let i=1;i<n;i++){
+    const f=i/n,v=4*f*(1-f)*drop
+    go(f*span,v)
+    L(0,0,0,9,'#492635',2.3)
+    if(i%4===1){
+      P('M-11 0L10 0L0 24Z',i%8===1?'#dd7957':'#5da492',brown,1.4)
+      star(0,7,4.4,honey,brown,.7)
+    }else{
+      glow(0,9,19,i%4?'#ffbb4182':'#9dffdf86')
+      E(0,9,3.7,5.7,i%4?'#ffe48f':'#b0ffdf')
+      O(-1,8,1.7,white)
+    }
+    end()
+ }
+ end()
+}
+const tints=[
+ ['#643950','#9e5550','#5c354a','#fea34d','#ffe391'],
+ ['#533655','#8a4657','#473450','#ffa079','#ffe2a2'],
+ ['#592f54','#97444d','#5c374e','#ff9758','#ffcb81'],
+ ['#402f59','#674563','#352f55','#e68882','#e8c1cc'],
+ ['#26294f','#493b68','#242c51','#b58ee8','#c1cdfc']
+]
+// The same distant landmarks move from sunset to moonrise along the five stops.
+function horizon(ext,index=0,battle=false){
+ const left=-ext-6,right=1286+ext,r=Scenery.rand(1351)
+ const dark=index>2,nightfall=index===4
+ const horizon=nightfall?['#0d1836','#1c2956','#685389','#c77c93','#653a69']:
+   dark?['#131e40','#413266','#a25678','#ef996d','#8b485e']:['#131938','#473160','#a74b6d','#f18a58','#ffca78']
+ B(left,0,right-left,720,0,G(0,365,...horizon))
+ B(left,332,right-left,390,0,G(332,714,'#965452','#3d344b','#122342'))
+ const sx=battle?83-ext*.6:905,sy=battle?184:238
+ glow(sx,sy,282,nightfall?'#8ad9ff58':'#ffac5986')
+ for(let n=0;n<220;n++){
+   const x=left+r()*(right-left),y=r()*306,u=r()
+   if(u>.93){glow(x,y,13,'#ffdc7236');sparkle(x,y,3.4,'#ffedb4')}
+   else O(x,y,.5+u*1.2,'#feeee6a0')
+ }
+ for(let i=0;i<5;i++){
+   go(left+(right-left)*(.11+.225*i),134+(i%3)*42,.72+.15*r(),-.39)
+   P('M-58 0L34 -1.2L34 1.2Z','#ffdaad70')
+   sparkle(34,0,4,'#ffe6be');end()
+ }
+ if(nightfall)Scenery.moon(sx,sy,1.04)
+ else{
+   const rad=battle?52:91
+   glow(sx,sy,rad*1.4,'#ffb55082')
+   O(sx,sy,rad+12,null,'#ffe5ac33',2)
+   go(sx,sy,rad/86)
+   O(0,0,86,G(-86,86,'#fff5bc','#ffdf8d','#ff9251'),'#ffdf9877',1)
+   const c=Art.c
+   c.beginPath();c.arc(0,0,86,0,tau);c.clip()
+   for(let j=1;j<=6;j++)B(-88,j*11,176,j,0,'#f37c565c')
+   end()
+ }
+ for(const [x,y,s] of [[222,223,.72],[746,242,.51],[1024,209,.64],[30-ext,187,.77],[1230+ext,242,.68]]){
+   Scenery.cloud(x,y,s,dark?'#f6bac22c':'#ffd69855')
+ }
+ for(let n=0;n<2;n++){
+   const color=(dark?['#56416c','#362748']:['#aa4f58','#70354f'])[n]
+   const shade=dark?'#37305c':'#712743'
+   for(let x=left-30;x<right+245;x+=173+r()*62){
+      const s=.52+r()*(n?.4:.64)
+      go(x,357+n*44,s)
+      P('M-207 41L-170 -12L-114 -46L-92 -83L-81 -151L-50 -158L-47 -165L-7 -166L4 -159L18 -155L24 -87L52 -70L58 -102L86 -102L89 -78L110 -76L130 -19L228 45Z',color)
+      P('M-53 -151L-18 -162L0 -157L15 -151L21 -72L45 -69L64 -22L119 -4L130 35L-74 29Z',shade+'69')
+      P('M-80 -143L-85 -76L-121 -35M-60 -152L-64 -113M60 -95L56 -75',null,'#fec0903e',3)
+      end()
+   }
+ }
+ for(let i=0;i<3;i++){
+   go(0,i*35+315)
+   const c=Art.c,p=new Path2D()
+   p.moveTo(left,0)
+   for(let x=left;x<=right+4;x+=8)p.lineTo(x,Math.sin(x/140+i*4)*19+cos(x/51)*3)
+   p.lineTo(right+12,147);p.lineTo(left,147);p.closePath()
+   c.fillStyle=[dark?'#462d52':'#903e52',dark?'#353058':'#66384e','#362945'][i];c.fill(p)
+   end()
+ }
+ for(let j=0;j<(right-left)/73;j++){
+   const x=left+r()*(right-left)
+   cactus(x,338+r()*52,.45+r()*.54,true)
+ }
+ if(!battle){
+    for(const d of [-1,1]){
+      const start=d===1?801:-ext-28
+      stringLight(start,-18,508+ext,136,Math.ceil((508+ext)/46))
+    }
+ }else{
+   for(const x of [left,right-450])stringLight(x,36,450,104,12)
+   for(const d of [-1,1]){
+     const x=640+d*(549+ext*.78)
+     if(d<0)windmill(x,410,1.25)
+     else barn(x,447,1.32)
+     fence(x-156,469,7)
+   }
+ }
+}
+function field(ext){
+ const rng=Scenery.rand(534)
+ horizon(ext)
+ B(-ext-9,349,1300+2*ext,400,0,G(347,720,'#bd6e50','#994442','#56304c','#242039','#111d35'))
+ for(let i=0;i<460;i++){
+   const x=rng()*(1280+2*ext)-ext,y=360+rng()*298
+   E(x,y,rng()*14+2,rng()*2+1,i%3?'#ffe49a22':'#66284548')
+ }
+ for(let i=0;i<2;i++){
+   const x=i?1004:190
+   fence(x-208,350,11,.89)
+   for(let j=-2;j<=2;j++)sprout(x+j*57,353,.7+rng()*.33)
+ }
+ windmill(342,317,1.17,false);barn(1015,317,1.13)
+ for(const [x,y,s] of [[83,415,1.7],[393,391,.95],[550,333,.8],[717,363,.91],[886,331,1.05],[1222,403,1.56]]){
+   cactus(x,y,s);sprout(x+10,y+19,s*.73)
+ }
+ const p=new Path2D('M135 388C297 465 362 337 470 332S600 412 679 393S836 267 985 386L1144 373')
+ const c=Art.c
+ for(const [wd,col] of [[57,'#602d40'],[51,'#e78e5d'],[40,'#ffd088'],[34,'#f4ae6d']]){
+   c.lineWidth=wd;c.strokeStyle=col;c.stroke(p)
+ }
+ c.setLineDash([5,18]);c.lineWidth=6;c.strokeStyle='#fff2b5';c.stroke(p);c.setLineDash([])
+ for(const d of [-1,1]){
+   go(d>0?0:1280,0,d,0,1)
+   for(let x=-ext-24;x<425;x+=42+rng()*23){
+     const y=474+175*Math.max(0,x/430)
+     sprout(x,y,1.35+rng()*1.4,rng()>.65?'#ffc266':'#fa8367')
+   }
+   for(let x=-ext-35;x<270;x+=49+rng()*26)sprout(x,618+rng()*55,2+rng()*.8)
+   hay(264,468,1.08);prop('B',318,482,1.03);sprout(292,506,1.12)
+   end()
+ }
+ B(-ext-6,514,1292+2*ext,222,0,G(514,719,'#18213a00','#141d3ccf','#0d1731'))
+}
+function island(){
+ shadow(0,48,145)
+ E(0,23,143,52,'#6b323f',night,3)
+ E(0,4,147,48,G(-44,52,'#ffbc62','#a85547','#73394b'),'#ffdc80',3)
+ fence(-117,-14,6,.84);windmill(49,-10,.83);cactus(-97,-2,1.06);hay(76,9,.77)
+ for(let j=-3;j<=3;j++)sprout(j*36,37-Math.abs(j)*8,.68)
+}
+function actors(selected,save,t,ext,skin,pet){
+ const all=save.best.slice(15,20).every(x=>x.stars)
+ fan(342,317-108*1.17,1.17,.26+t*.34)
+ const x=158,y=325+sin(t*2.4)*3
+ shadow(x,398,82)
+ const p=new Path2D()
+ p.moveTo(x+54,y+13);p.bezierCurveTo(239,314,203,249,267,249);stitch(p)
+ loop(265,233,1.39,.4*sin(t*2),true)
+ LittleLi.draw(x,y,192,t,pet?'pet':'idle',skin,{small:false})
+ shadow(1126,408,73);bull(1127,341,2.15,t,.0,true,all)
+ tumble(700+sin(t*.95)*20,282+3*cos(t*5),.94,t*.7)
+ for(const [j,[x,y]] of Scenery.positions[4].entries()){
+   const i=15+j,v=save.best[i],active=selected===i&&i<=save.open
+   Scenery.node(x,y,i+1,active,i>save.open,{...v,...save.honors[i]},t)
+ }
+ go(640,495)
+ B(-247,-27,494,63,30,'#281e38',night,4)
+ B(-246,-32,492,64,30,G(-32,31,'#80533f','#4e2f40','#3d2139'),honey,2.1)
+ B(-240,-26,480,52,25,null,'#f9bc736e',1)
+ coil(-208,-1,.8)
+ Scenery.label('牧场手册',-141,0,20,'#ffedbb')
+ const stamps=save.honors.slice(15,20).filter(h=>h.task).length
+ Scenery.label(stamps+' / 5',-64,0,20,honey)
+ for(let i=0;i<5;i++){
+   const earned=save.honors[i+15].task
+   bell(i*43,-1,.7,earned?.16*sin(4*t+i):0,earned)
+ }
+ P('M210 -7L217 0L210 7',null,honey,3.1);end()
+ Scenery.sparks(t,ext)
+}
+function stamp(i){
+ if(i===15)coil(0,0,1.18)
+ if(i===16)bell(0,0,1.32,-.18)
+ if(i===17)cactus(0,1,.98)
+ if(i===18){bell(-12,1,.94,.19);bell(14,7,.82,-.2)}
+ if(i===19)bull(0,3,.88,.23,2,true)
+}
+function picture(i,skin,won,lost,gold){
+ for(const d of [-1,1]){
+   cactus(224*d,-25,1.54);sprout(206*d,13,1.14)
+ }
+ if(won&&i===19){parade(0,-54,3.2,skin,gold,true,2.4);return}
+ windmill(-155,-31,1.11)
+ shadow(-80,18,82)
+ LittleLi.draw(-81,-46,181,.35,lost?'ow':won?'win':'cast',skin,{look:1})
+ shadow(112,10,89)
+ if(i===19)bull(108,-49,2.09,.43,2,true)
+ else {gate(106,-5,1.87,.22,true,false);tumble(120,-13,1.55,.22)}
+ const rope=new Path2D('M-19 -44Q50 -236 161 -83')
+ stitch(rope);loop(155,-87,1.48,.5,true)
+ hay(-184,21,1.1);prop('Z',207,20,1.16)
+}
+function parade(x,y,t,skin,gold,soft=false,scale=1){
+ go(x,y,scale)
+ const f=soft?1:clamp((t-.45)/2.38),lift=ease((f-.47)*1.92),pass=ease(f*2.35)
+ const bx=61-55*lift,by=16+11*sin(pass*pi)*(1-lift)
+ shadow(0,49,105,9)
+ for(let j=0;j<3;j++)star(bx+sin(t*3+j*2.1)*44,by-45+8*cos(j*2.1+t),6*(1-pass),honey)
+ bull(bx,by,1.13,t,1,false,pass>.76)
+ const hx=-61+lift*64,hy=19-69*lift-42*sin(lift*pi)
+ LittleLi.draw(hx,hy,80,t,pass>.85?'salute':'pet',gold?5:skin)
+ bell(hx+27+(bx-hx-26)*pass,hy+8+pass*(by+19-hy)-34*sin(pi*pass),.46+.13*pass,-.17)
+ if(lift>.88)for(let j=0;j<10;j++)sparkle(-75+j*17,-78+31*cos(j),3+sin(t*4+j),honey)
+ end()
+}
+// The edge of the playing field is a leather-bound blanket. The four
+// straps and the path use different values so intersections stay legible.
+function floor(map,left,view){
+ const tint=tints[map.i-15],span=map.cols*78,r=Scenery.rand(747+map.i),c=Art.c
+ for(const d of [-1,1]){
+   go(d===1?0:1280,0,d,0,1)
+   for(let i=0;i<8;i++){
+     const x=left-42-13*r(),y=159+i*68
+     if(i===1||i===5)cactus(x-15,y,1.07+.36*r())
+     if(i===3||i===6)hay(x-7,y,1.01)
+     sprout(x+5,y+17,.8+r()*.68,i%3?'#f39070':'#ffd15f')
+   }
+   end()
+ }
+ B(left-25,78,span+50,573,47,'#432038','#18192e',4)
+ B(left-25,70,span+50,574,47,G(70,640,'#cf7653','#965046','#763044'),night,3.4)
+ B(left-22,73,span+44,565,43,null,tint[4],2)
+ c.setLineDash([7,7]);B(left-16,78,span+32,556,40,null,'#ffeeb59c',1.7);c.setLineDash([])
+ B(left-10,83,span+20,547,34,G(83,630,...tint.slice(0,3)),night,2.6)
+ go()
+ c.beginPath();c.rect(left-6,84,span+12,546);c.clip()
+ for(let i=0;i<map.cols*52;i++){
+   const x=left+r()*span,y=83+r()*551
+   E(x,y,r()*15+.7,.8+r()*2.3,i%3?'#ffefa812':'#21113624')
+   if(i%11===0)Pollen(x,y,.37)
+ }
+ end()
+ for(const d of [-1,1]){
+   go(d===1?0:1280,0,d,0,1)
+   for(const y of [122,381,594]){
+      B(left-29,y-17,22,34,7,G(y-18,y+18,'#ffd575','#cc6940','#7c3732'),brown,2.3)
+      O(left-18,y,6,'#6a3130');star(left-18,y,6,honey)
+   }
+   for(let x=left+27;x<640;x+=r()*43+81){
+     for(const y of [73,640]){
+       if(r()<.58){Pollen(x,y,.65);sparkle(x+8,y-3,3,honey)}
+       else {L(x-12,y,x+12,y,'#6d2b35',6.5);L(x-12,y-1,x+12,y-1,'#f6ad65',3.5)}
+     }
+   }
+   end()
+ }
+}
+function Pollen(x,y,s){
+ go(x,y,s)
+ for(let q=-1;q<=1;q++)E(q*4,-3,2.4,6,'#f3b687a0',null,0,q*.56)
+ end()
+}
+function gate(x,y,s=1,a=0,on=true,lit=false,back=false){
+ go(x,y,s)
+ E(0,3,32,24,lit?'#ffbd4358':'#90451d55',on?'#ffdc86':'#91abbc',2.6)
+ E(0,3,25,18,null,lit?'#fff4af':'#fff4d378',2.1)
+ P('M-11 3L0 -6L11 3L0 12Z',lit?'#fff2a2':'#ffcd7696','#a559387c',2)
+ for(const d of [-1,1]){
+   go(0,0,d,0,1)
+   B(28,-32,10,49,4,G(-32,16,'#bd6745','#7a3c36'),brown,2)
+   B(26,-6,14,8,2,'#fec564',brown,1.8)
+   P('M28 -8L16 -27',null,brown,7);P('M28 -8L16 -27',null,'#db7646',4)
+   end()
+ }
+ P('M-39 -24L-41 -33Q0 -42 41 -33L39 -24Q0 -31 -39 -24Z',G(-37,-22,'#ffcd67','#cf673c'),brown,2.3)
+ for(const d of [-1,1])O(33*d,-30,2,'#ffeca2')
+ if(on){
+   if(back){end();return}
+   if(lit){glow(0,-31,43,'#ffef56bc');sparkle(25,-37,7,'#fffbb6')}
+   bell(0,-29,.72,a,lit)
+ }else{
+   P('M-9 -33Q-7 -16 3 -21L10 -26',null,'#623039',4)
+   P('M-9 -33Q-7 -16 3 -21L10 -26',null,'#ead099',2)
+ }
+ end()
+}
+function gates(g,t,soft,X,Y){
+ const q=g.ranch,m=R.target(g),idx=R.opportunity(g,m)
+ for(const [i,p] of g.map.ranch.gates.entries()){
+    const h=q.gates[i],age=t-h.last
+    const active=i===idx&&m&&!m.boss
+    const lit=!q.stolen&&(!h.rang||active||age<.73)
+    if(active)glow(X(p),Y(p),56,'#ffb43397')
+    gate(X(p),Y(p),1,soft?0:age<1.1?sin(age*21)*.85*(1-age/1.1):sin(t*2.4+i)*.12,!q.stolen,lit,true)
+    if(active&&!soft){
+      const r=31+7*sin(t*4)**2
+      E(X(p),Y(p)+3,r,r*.7,null,'#ffed82e0',2.5)
+    }
+ }
+ for(const tower of g.towers){
+   const age=t-tower.chimed
+   if(!(age>=0&&age<.61))continue
+   go(X(tower),Y(tower));alpha(1-age/.61)
+   E(0,15,29+age*21,19+age*14,null,'#fff4b9',3.4)
+   for(let j=0;j<4;j++)sparkle(sin(1.57*j+.28)*33,-age*24+cos(1.57*j+.28)*26,5,honey)
+   end()
+ }
+}
+// A rope crosses the road, never the cow's eyes. Put each bell back
+// above the crowd after projectile effects have cleared the ground.
+function ornaments(g,t,soft,X,Y){
+ const q=g.ranch
+ if(q.stolen)return
+ const cross=R.opportunity(g,R.target(g))
+ for(const [i,p] of g.map.ranch.gates.entries()){
+   const h=q.gates[i],age=t-h.last,x=X(p),y=Y(p)
+   if(g.mobs.some(m=>m.boss&&Math.abs(Y(m)-y+32)<56&&Math.abs(X(m)-x)<68))continue
+   const bright=!h.rang||cross===i||age<.82
+   const a=soft?0:age<1.13?sin(age*20)*.77*(1-age/1.13):sin(t*2.4+i)*.11
+   go(x,y-37)
+   if(age<1.14||cross===i){
+      glow(0,0,39,'#ffdb3fb6')
+      for(const d of [-1,1]){
+         go(0,0,d,0,1)
+         const offset=soft?0:2*sin(t*13)
+         L(21+offset,-6,27+offset,-10,'#ffed9b',2.4)
+         L(23+offset,3,30+offset,3,'#ffed9b',2.4)
+         end()
+      }
+   }
+   bell(0,0,.84,a,bright)
+   end()
+ }
+}
+function destination(g,m,alt,d,X,Y,bright){
+ const c=Art.c,points=[m]
+ for(let v=Math.ceil(d)-1;v>d-2;v--)points.push(R.point(g,alt,v))
+ const last=R.point(g,alt,d-2)
+ points.push(last)
+ const p=new Path2D()
+ for(const v of points)p.lineTo(X(v),Y(v))
+ c.setLineDash([7,9]);c.strokeStyle='#50212fb0';c.lineWidth=6;c.stroke(p)
+ c.strokeStyle=bright?'#fff899':'#ffca66';c.lineWidth=3.8;c.stroke(p);c.setLineDash([])
+ const b=points[points.length-2]
+ go(X(last),Y(last),1,Math.atan2(last.y-b.y,last.x-b.x))
+ P('M-10 -10L2 0L-10 10',null,brown,8);P('M-10 -10L2 0L-10 10',null,bright?'#fcffad':'#ffcb79',4.7)
+ end()
+}
+function lariat(g,t,soft,X,Y,compact){
+ const q=g.ranch,a=q.pull
+ if(!a){
+   const m=R.target(g)
+   if(!m)return
+   const bright=R.opportunity(g,m)>=0||m.boss
+   if(!bright&&!q.queued&&!g.paused&&!q.lesson&&m!==g.focus){
+     E(X(m),Y(m)+20,25,8,null,'#fce475bb',2.6)
+     sparkle(X(m)+25,Y(m)+18,4,honey);return
+   }
+   go()
+   const freq=soft?0:sin(t*5)
+   if(!m.boss&&(q.queued||g.paused||q.lesson))destination(g,m,m.alt,m.d,X,Y,bright)
+   if(m.boss){
+     const x=X(m)+(compact?40:47),y=Y(m)+(compact?-2:-17)
+     // Only mark the stolen bell. The gold ring mustn't hide the muzzle.
+     const r=(compact?19:22)+freq
+     O(x,y,r,null,'#7a361cc5',5)
+     O(x,y,r,null,q.queued?'#8effdf':'#ffed7d',2.6)
+     sparkle(x+r-3,y-9,6,honey)
+     if(q.queued)coil(x+r+3,y+10,.65)
+     end();return
+   }
+   const x=X(m),y=Y(m)+21,sz=1
+   if(q.queued||bright||q.lesson)glow(x,y,sz*45,'#ffde525a')
+   E(x,y,sz*(32+freq),sz*(13+freq),null,'#80311fc7',5.6)
+   E(x,y,sz*(32+freq),sz*(13+freq),null,q.queued?'#a0ffe7':bright?'#fff586':'#ffc574',3.1)
+   sparkle(x+sz*31,y-4,6+freq,'#fff3a9')
+   if(q.queued)coil(x-sz*26,y+10,.56)
+   end()
+   return
+ }
+ const m=g.mobs.find(o=>o.id===a.id)
+ if(!m)return
+ const home=g.map.path.at(-1),sx=X(home),sy=Y(home)
+ const x=X(m)+(a.horn?(compact?40:47):0),y=Y(m)+(a.horn?(compact?-2:-17):6),age=a.elapsed
+ const hand=sx+(X(m)<sx?-28:28)
+ const fly=ease(age/.16),slack=1-ease((age-.72)/.12)
+ const lift=soft?0:Math.min(Math.abs(x-hand)*.14+22,y-80,sy-78,172)
+ const px=hand+(x-hand)*fly,py=sy+(y-sy)*fly-lift*.89*sin(pi*fly)
+ const tip=px+(hand-px)*(1-slack),ty=py+(sy-py)*(1-slack)
+ const curve=lift*(a.horn?.7:.49)*slack
+ const r=new Path2D()
+ r.moveTo(hand,sy-3)
+ r.quadraticCurveTo((tip+hand)/2,(sy+ty)/2-curve,tip,ty)
+ go()
+ alpha(.68+slack*.32)
+ stitch(r)
+ if(!soft)for(let k=0;k<6;k++){
+   const f=(age*2+k/6)%1
+   sparkle(hand+(tip-hand)*f,sy+(ty-sy)*f-curve*2*f*(1-f),4.8,honey)
+ }
+ loop(tip,ty,(a.horn?.92:1.32)*(.43+.57*slack),.18+.4*(1-fly),true)
+ if(a.horn&&age>=.33){
+    const k=ease((age-.33)/.45)
+    bell(x+(hand-x)*k,y+(sy-y)*k-curve*2.8*k*(1-k),.87,-k*.6)
+ }
+ end()
+}
+function effect(v,t,soft){
+ const {type,x,y,data}=v,u=(t-v.start)/v.life
+ if(u<0||u>=1)return
+ if(type==='rope'||type==='refill')return
+ go(x,y)
+ alpha(Math.min(1,(1-u)*2.75))
+ const h=y<176?1:-1
+ let msg='',color=honey
+ if(type==='chime'||type==='encore'){
+   const again=type==='encore'
+   if(!soft){
+      const r=(.14+.86*Math.sqrt(u))*78*2.55
+      O(0,0,r,radial(0,0,r,'#ffd84d00','#ffcf3d09','#ffd84d2f'),again?'#fff79b8f':'#ffdf866d',3)
+      for(let k=0;k<12;k++)sparkle(r*cos(tau*k/12),r*sin(tau*k/12),7*(1-u),honey)
+   }
+   // Exact number of additional shots appears in the side meter.
+   // Keeping it off the road leaves the next runner selectable.
+   if(again&&!soft)for(let i=0;i<6;i++){
+     const a=i*tau/6,r=23+u*58
+     sparkle(r*cos(a),-27+r*sin(a),6,sea)
+   }
+ }else if(['blaze','needles','unroll'].includes(type)){
+   if(!soft)for(let i=0;i<12;i++){
+     const turns=tau*i/12,r=8+Math.sqrt(u)*(type==='needles'?139:85)
+     go(0,0,1,turns)
+     if(type==='needles')P('M-3 '+(-r)+'l3 -18 3 18Z','#c4f271','#2d6055',1.6)
+     else if(type==='unroll')L(-4,-r,10,-r-18,'#ffcf75',3.7)
+     else{O(0,-r,10*(1-u),'#ff8531b5');E(0,-r-4,4,9*(1-u),'#ffe65e')}
+     end()
+   }
+   if(type==='unroll')msg='破壳'
+ }else if(type==='theft')msg='铜铃被抢！'
+ else if(type==='recoverBell'){msg='夺回铜铃！';color='#8bffe7'}
+ if(msg){
+   const w=msg.length*10+25
+   go(0,h*(type==='theft'||type==='recoverBell'?94:56)+h*12*u)
+   B(-w/2,-16,w,32,16,'#301a31eb',color,1.7)
+   Scenery.label(msg,0,0,17,color)
+   end()
+ }
+ end()
+}
+return {prop,hat,tumble,bull,field,actors,island,picture,stamp,parade,coil,bell,horizon,floor,gates,ornaments,lariat,effect,windmill,loop}
 })()
 
 </script>
@@ -3132,7 +4325,7 @@ function station(x,y,n,active,locked,b,t){
   end()
 }
 function pass(save,t){
-  const b=save.best.slice(10),lit=b.filter(v=>v.stars).length
+  const b=save.best.slice(10,15),lit=b.filter(v=>v.stars).length
   go(640,495)
   B(-247,-30,494,67,27,night,night,3)
   B(-246,-32,492,64,27,G(-34,32,'#673d56','#3b2a47'),gold,2.3)
@@ -3157,7 +4350,7 @@ function pass(save,t){
   end()
 }
 function mapActors(selected,save,t,ext,skin,pet){
-  const all=save.best.slice(10).every(b=>b.stars)
+  const all=save.best.slice(10,15).every(b=>b.stars)
   if(all)for(let j=0;j<6;j++)sparkle(340+j*121,280+10*Math.sin(j+t*2),5+3*Math.sin(t*4+j),gold)
   for(const [j,[x,y]] of Scenery.positions[3].entries()){
     const i=10+j
@@ -3404,6 +4597,7 @@ function crown(x,y,s){
   end()
 }
 function boss(k,x,y,s,t=0,phase=1,guard=false){
+  if(k==='bull')return RanchArt.bull(x,y,s,t,phase,true)
   if(k==='mole')return RailArt.mole(x,y,s,t,phase)
   if(k==='stag'){monster('b',x,y,s,t,-1);return}
   go(x,y,s)
@@ -3674,10 +4868,11 @@ const themes=[
   {sky:['#101937','#1e4374','#47869b','#315577','#182343'],haze:'#81ecd0',fir:['#1a7073','#124b57','#12324b'],grass:['#60b580','#3a9c70','#24866d'],floor:['#235457','#347361','#265653'],rim:'#95e37c'},
   {sky:['#141536','#223b71','#5573a4','#d48695','#513167'],haze:'#fcb9b3',fir:['#41648b','#283c69','#202750'],grass:['#79d2d4','#54a6b7','#337e9d'],floor:['#204567','#336889','#234666'],rim:'#ffcd99'},
   {sky:['#18103c','#393977','#537f9a','#5665a0','#221c52'],haze:'#8bfad4',fir:['#447c9b','#314c81','#222955'],grass:['#d0f8ff','#a4d8ff','#8daae8'],floor:['#344e78','#5475a3','#334a73'],rim:'#e9ffff'},
-  {sky:['#121330','#333068','#735281','#b76674','#252049'],haze:'#ffb172',fir:['#644e83','#493764','#29264d'],grass:['#fbac77','#9c546a','#743c59'],floor:['#313454','#554769','#3d3456'],rim:'#f3cc76'}
+  {sky:['#121330','#333068','#735281','#b76674','#252049'],haze:'#ffb172',fir:['#644e83','#493764','#29264d'],grass:['#fbac77','#9c546a','#743c59'],floor:['#313454','#554769','#3d3456'],rim:'#f3cc76'},
+  {sky:['#161a37','#442d5f','#bc6061','#d2805c','#31213c'],haze:'#ef986e',fir:['#dd695a','#84394b','#432239'],grass:['#ffdb87','#ef7a48','#71394c'],floor:['#653750','#984e4b','#532f44'],rim:'#ffc371'}
 ]
-const positions=[[[335,369],[533,310],[751,389],[941,321]],[[325,410],[632,321],[937,395]],[[337,441],[610,369],[904,303]],[[304,394],[471,366],[640,392],[809,366],[976,394]]]
-const first=w=>[0,4,7,10,15][w]
+const positions=[[[335,369],[533,310],[751,389],[941,321]],[[325,410],[632,321],[937,395]],[[337,441],[610,369],[904,303]],[[304,394],[471,366],[640,392],[809,366],[976,394]],[[307,379],[470,333],[640,395],[816,343],[972,382]]]
+const first=w=>[0,4,7,10,15,20][w]
 function rand(seed){return ()=>{seed=(seed*16807)%2147483647;return seed/2147483647}}
 function label(text,x,y,sz,f=white,border=null,lw=4,weight=900){
   const c=Art.c
@@ -3866,6 +5061,7 @@ function track(w){
   c.setLineDash([2,16]);c.lineWidth=7;c.strokeStyle='#ffe0a0';c.stroke(p);c.setLineDash([])
 }
 function landscape(w,ext){
+  if(w===4)return RanchArt.field(ext)
   if(w===3)return RailArt.town(ext)
   if(w===1)return Story.bay(ext)
   if(w===2)return Story.snow(ext)
@@ -3908,7 +5104,7 @@ function landscape(w,ext){
 function neighbours(w,v,endless){
   const r=rand(w+1504)
   for(const d of [-1,1]){
-    const n=endless?(3+w+d)%3:(4+w+d)%4,x=640+d*(v.paneX-640)
+    const n=endless?(3+w+d)%3:(5+w+d)%5,x=640+d*(v.paneX-640)
     const depth=Math.min(1.22,(Math.abs(x-640)-484)/239)
     const a=640+d*472,b=x-d*112*depth
     for(let j=0;j<19;j++){
@@ -3918,8 +5114,9 @@ function neighbours(w,v,endless){
       if(j===8){glow(u,h,22,'#ffe65d70');star(u,h,10)}
     }
     go(x,351,depth)
-    glow(0,-33,208,['#78fc9c42','#9ce9ff5c','#93dfff57','#ffbf6747'][n])
-    if(n===3)RailArt.island()
+    glow(0,-33,208,['#78fc9c42','#9ce9ff5c','#93dfff57','#ffbf6747','#ffbb704a'][n])
+    if(n===4)RanchArt.island()
+    else if(n===3)RailArt.island()
     else if(n===1){
       Story.island(0,0,1.02)
       beacon(74,-15,1.29)
@@ -3943,7 +5140,7 @@ function neighbours(w,v,endless){
       }
     }
     shadow(-18,12,47)
-    Story.boss(['pine','crab','snow','mole'][n],-18,-25,1.48,.2)
+    Story.boss(['pine','crab','snow','mole','bull'][n],-18,-25,1.48,.2)
     star(-97,-128,11);sparkle(118,-89,7);sparkle(145,-110,4)
     if(endless)label(Orchard.bosses[['pine','crab','snow'][n]][0],0,107,23,white,ink)
     end()
@@ -3974,9 +5171,10 @@ function logo(chapter=3){
   go(0,64)
   P('M-104 16 L-104 -9 Q-104 -13 -99 -13 Q0 -22 99 -13 Q104 -13 104 -9 L104 16 Q0 7 -104 16Z',G(-16,16,'#ff8577','#d55458','#ac364b'),ink,3.2)
   P('M-99 -9 Q0 -18 99 -9 M-98 11 Q0 3 98 11',null,'#ffd987',1.8)
-  const badge=['森林露营记','海湾寻贝记','雪原追光记','星灯小火车'][chapter]
+  const badge=['森林露营记','海湾寻贝记','雪原追光记','星灯小火车','风铃牛仔记'][chapter]
   for(const [i,v] of [...badge].entries())label(v,(i-2)*29,-1+(i-2)**2*.45,20,'#fff3b4','#a2453d',2,900)
-  if(chapter===3)RailArt.engine(-90,0,.44,.32)
+  if(chapter===4)RanchArt.bell(-88,0,.5,.15)
+  else if(chapter===3)RailArt.engine(-90,0,.44,.32)
   else if(chapter===0)prop('T',-89,-1,.45)
   else if(chapter===1)star(-87,0,9)
   else crystal(-88,6,.32)
@@ -4027,7 +5225,7 @@ function sparks(t,ext,small=false,edge=172){
     glow(0,0,16,'#fcf0705f');if(i%4)sparkle(0,0,2+i%4,'#fffab2');else O(0,0,2.3,'#ffef90');end()
   }
 }
-const buddies=[[188,332],[174,320],[190,391],[125,301]]
+const buddies=[[188,332],[174,320],[190,391],[125,301],[158,325]]
 function trip(w,x,y,t,pet,skin){
   // Each chapter gets its own travel souvenir without changing the worn hat.
   const beat=Math.sin(t*2.3)
@@ -4077,6 +5275,7 @@ function trip(w,x,y,t,pet,skin){
 }
 function actors(w,selected,save,t,ext,skin=0,pet=false,endless=false){
   const bob=Math.sin(t*3)
+  if(w===4)return RanchArt.actors(selected,save,t,ext,skin,pet)
   if(w===3){RailArt.mapActors(selected,save,t,ext,skin,pet);sparks(t,ext);return}
   Story.floating(w,t,ext)
   const [x,y]=buddies[w],[bx,by]=[[1019,288],[1051,401],[1015,312]][w]
@@ -4101,7 +5300,7 @@ function actors(w,selected,save,t,ext,skin=0,pet=false,endless=false){
   })
   sparks(t,ext)
 }
-return {themes,buddies,first,positions,logo,neighbours,actors,landscape,sky,pine,bush,flower,sprig,lamp,beacon,crystal,rand,label,sparks}
+return {themes,node,moon,cloud,buddies,first,positions,logo,neighbours,actors,landscape,sky,pine,bush,flower,sprig,lamp,beacon,crystal,rand,label,sparks}
 })()
 
 </script>
@@ -4516,6 +5715,12 @@ function beginBoard(){
 const X=p=>left+tile*(p.x+.5),Y=p=>top+tile*(p.y+.5)
 function floor(map,ext){
   const w=map.world,h=themes[w],r=rand(207+map.i),edge=1280-left
+  const span=map.cols*tile,trim=map.rail?Stations.palette(map.i):null
+  if(w===4){
+    RanchArt.horizon(ext,map.i-15,true)
+    beginBoard()
+    RanchArt.floor(map,left,view)
+  }else{
   if(w===3)RailArt.horizon(ext,true)
   else sky(w,ext)
   // Forest edges sit outside the playable rectangle. Every motif is authored
@@ -4536,7 +5741,6 @@ function floor(map,ext){
     end()
   }
   beginBoard()
-  const span=map.cols*tile,trim=map.rail?Stations.palette(map.i):null
   B(left-25,81,span+50,571,56,'#122638',ink,4)
   B(left-25,71,span+50,571,56,G(70,635,...(trim?trim.slice(0,3):h.floor)),'#152f42',4)
   B(left-20,76,span+40,560,49,null,['#98edb14d','#89e0ff63','#c9eaff8a','#ffd26d99'][w],3.6)
@@ -4581,6 +5785,7 @@ function floor(map,ext){
       if(i%3===1){glow(x,y-8,16,'#ffe5946d');sparkle(x,y-8,4.3,'#fff4bb')}
     }
   }
+  }
   end()
   const bottom=view.cy+view.pitch*3.5
   B(-ext,bottom-28,1280+2*ext,765-bottom,0,G(bottom-28,711,'#07162e00','#0b1936cb','#0e1b33'))
@@ -4592,24 +5797,24 @@ function floor(map,ext){
     if(map.road.has(key(i,j))||map.rail?.cells.has(key(i,j)))continue
     const x=X({x:i}),y=Y({y:j})
     go(x,y)
-    glow(0,0,50,w===3?trim[3]+'3f':w===0?'#aeee6261':w===1?'#4cebc55a':'#aadaff65')
+    glow(0,0,50,w===4?'#ffc06945':w===3?trim[3]+'3f':w===0?'#aeee6261':w===1?'#4cebc55a':'#aadaff65')
     E(0,2,27,19,'#15344223')
     E(0,0,26,18,'#93eeca12')
     const ring=new Path2D()
     ring.ellipse(0,0,26,19,0,.25,2.57)
     ring.moveTo(-24,-8);ring.ellipse(0,0,26,19,0,3.55,5.93)
-    c.strokeStyle=w===3?trim[4]+'84':w===2?'#d2edffc0':'#b6ebb673';c.lineWidth=1.7;c.stroke(ring)
+    c.strokeStyle=w===4?'#ffe5a591':w===3?trim[4]+'84':w===2?'#d2edffc0':'#b6ebb673';c.lineWidth=1.7;c.stroke(ring)
     for(let n=0;n<6;n++){
       const a=r()*tau,u=Math.cos(a)*(26+r()*9),v=Math.sin(a)*(20+r()*10)
       E(u,v,1.3+r()*2.8,1.3+r(),n%2?'#0a33464e':'#fdffd248',null,0,a)
       if(n===0||n===2)sprig(u,v,.32+r()*.23,w)
-      if(n===3&&r()<.35)flower(u,v,.35,['#ffe98d','#ffa89c','#c3eaff','#ffcb7a'][w])
+      if(n===3&&r()<.35)flower(u,v,.35,['#ffe98d','#ffa89c','#c3eaff','#ffcb7a','#ffd98a'][w])
     }
     L(-6,0,6,0,'#cdffe889',3.4);L(0,-6,0,6,'#cdffe889',3.4)
     end()
   }
   const paths=map.alt?[map.path,map.alt]:[map.path]
-  for(const [dy,size,color] of [[5,83,'#07273d88'],[2,81,'#233f42'],[0,77,w===3?'#cb7d5b':w===2?'#90a5c7':'#78965c'],[0,71,w===2?'#726a88':'#82614e']]){
+  for(const [dy,size,color] of [[5,83,'#07273d88'],[2,81,'#233f42'],[0,77,w===4?'#dc8865':w===3?'#cb7d5b':w===2?'#90a5c7':'#78965c'],[0,71,w===2?'#726a88':'#82614e']]){
     for(const path of paths){
       c.beginPath()
       for(const p of path)c.lineTo(X(p),Y(p)+dy)
@@ -4625,7 +5830,7 @@ function floor(map,ext){
     const a=17+r()*11,b=16+r()*12,d=18+r()*11,h=18+r()*11
     const edge='M-'+a+' -35 Q-34 -34 -35 -'+d+' L-36 16 Q-33 32 -'+b+' 32 L'+h+' 33 Q36 31 35 17 L36 -'+a+' Q33 -34 15 -35Z'
     go(0,4);P(edge,w===2?'#7782a2':'#926448','#5f4a49',2);end()
-    const fill=w===3?G(-34,33,'#ffdda7','#e7b184','#c78268'):w===2?G(-32,32,'#e8e4dd','#d2c7be','#a59caf'):w===1?G(-35,32,'#fddda3','#e5b776','#cb8d5b'):G(-34,30,'#f0d899','#deba7e','#c89662')
+    const fill=w===4?G(-34,33,'#ffdfa5','#efb974','#cd8965'):w===3?G(-34,33,'#ffdda7','#e7b184','#c78268'):w===2?G(-32,32,'#e8e4dd','#d2c7be','#a59caf'):w===1?G(-35,32,'#fddda3','#e5b776','#cb8d5b'):G(-34,30,'#f0d899','#deba7e','#c89662')
     P(edge,fill,w===2?'#7c859b':'#a07250',1.5)
     P('M-31 -15 Q-31 -29 -18 -30 L14 -31',null,'#fff6cb99',3)
     P('M27 23 L21 26 -4 28',null,'#82514333',2.6)
@@ -4772,8 +5977,20 @@ function health(p,w,y,color){
   B(x-w/2-1,y-1,w+2,8,4,ink)
   if(f>0)B(x-w/2,y,Math.max(4,w*f),5.5,2.7,color)
 }
-function crosshair(p,t){
+function crosshair(p,t,compact=false){
   go(X(p),Y(p),1)
+  if(p.boss==='bull'){
+    // Frame the horns without painting red over the bell, eyes or health bars.
+    const pulse=Math.sin(t*4)*2
+    for(const d of [-1,1])for(const v of [-1,1]){
+      go(d*((compact?57:66)+pulse),v*(compact?31:42)+(compact?10:0),d,0,v)
+      P('M-10 0L-4 0Q0 0 0 -4L0 -11',null,'#891f3b',8)
+      P('M-10 0L-4 0Q0 0 0 -4L0 -11',null,'#ff5f6b',5)
+      P('M-9 0L-4 0Q0 0 0 -4L0 -9',null,'#ffe7ad',1.6)
+      end()
+    }
+    end();return
+  }
   if(p.boss||p.scout){
     // Four open brackets leave the crown, face and charge timer readable.
     const size=p.boss?1.16:.95
@@ -4871,6 +6088,7 @@ function draw(g,events,choice,ext,uiTime,settings,armed=-1,look=settings.skin){
     if(o.tidal&&g.highTide)Signals.surge(x,y,t,soft)
     if(o.bubble>t)Signals.bubble(o,x,y,t,soft)
   }
+  if(g.ranch)RanchArt.gates(g,t,soft,X,Y)
   if(g.train){
     RailArt.locomotive(g,t,soft,X,Y)
     for(const p of g.map.rail.stops)if(g.at(p.x,p.y)?.kind==='X'){
@@ -4881,18 +6099,20 @@ function draw(g,events,choice,ext,uiTime,settings,armed=-1,look=settings.skin){
   // Put wide blast effects behind the boss so a parked player can read its
   // face and the countdown even when pausing exactly on a rocket impact.
   const leader=g.mobs.some(m=>m.boss||m.scout)
-  const behind=v=>leader&&(v.type==='boom'||v.type==='ring'||v.type==='meteor'||v.type==='freeze'||v.type==='shatter'||v.type==='ice')
+  const bull=g.ranch&&g.mobs.find(m=>m.boss==='bull')
+  const caught=g.ranch?.pull&&g.mobs.find(o=>o.id===g.ranch.pull.id)
+  const behind=v=>(leader||!!caught)&&(v.type==='boom'||v.type==='ring'||v.type==='meteor'||v.type==='freeze'||v.type==='shatter'||v.type==='ice')
   for(const v of events)if(v.type==='frost')Signals.effect(v,t,soft,X,Y)
-  if(leader)for(const v of events)if(behind(v)){
+  if(leader||caught)for(const v of events)if(behind(v)){
     go();if(soft)alpha(.75);fx(v,t);burst(v,t,soft);end()
   }
   if(leader&&g.train)RailArt.links(g,t,soft,X,Y)
   // Keep the large boss and the selected enemy visible in a frozen crowd.
-  const depth=m=>m===g.focus?3:m.boss||m.scout?2:m.kind==='v'?1:0
+  const depth=m=>m===bull?5:g.ranch?.pull?.id===m.id?4:m===g.focus?3:m.boss||m.scout?2:m.kind==='v'?1:0
   for(const m of g.mobs.slice().sort((a,b)=>depth(a)-depth(b))){
     const x=X(m),y=Y(m),boss=m.kind==='b'
-    const compact=m.boss==='mole'&&!view.wings?Math.max(0,Math.min(1,(165-y)/39)):0
-    const s=boss?1.43-.35*compact:m.kind==='m'?.62:.95
+    const compact=(m.boss==='mole'||m.boss==='bull')&&!view.wings?Math.max(0,Math.min(1,(165-y)/39)):0
+    const s=m===bull?1.40-.22*compact:boss?1.43-.35*compact:m.kind==='m'?.62:.95
     const u=t*m.speed+m.id*3
     shadow(x,y+22*s,25*s)
     if(m.slowEnd>t||g.iceUntil>t)E(x,y+17*s,28*s,11*s,'#79f3ffa0','#9af8ff',2)
@@ -4900,8 +6120,10 @@ function draw(g,events,choice,ext,uiTime,settings,armed=-1,look=settings.skin){
       E(x,y+19*s,27*s,10*s,'#ffcd5d83','#ffe784',2)
       sparkle(x+21*s,y+12*s,soft?5:6+Math.sin(u*6)*2,'#fff9c1')
     }
-    const bob=y-2*s+Math.sin(u*8)*3+9*compact
-    if(boss)Story.boss(m.boss,x,bob,s*(m.flash>t?.96:1),u,m.phase,m.guard>t)
+    const bob=y-2*s+Math.sin(u*8)*3+(m===bull?15:9)*compact
+    if(m.boss==='bull')RanchArt.bull(x,bob,s*(m.flash>t?.96:1),u,m.phase,g.ranch.stolen)
+    else if(m.kind==='t')RanchArt.tumble(x,bob,s*(m.flash>t?.92:1),u,m.coat>0,m.stunned>t)
+    else if(boss)Story.boss(m.boss,x,bob,s*(m.flash>t?.96:1),u,m.phase,m.guard>t)
     else if(m.kind==='v')RailArt.wagon(x,bob,s*(m.flash>t?.92:1),u,m.charged)
     else if(m.scout){
       Story.scout(m.scout,x,bob,m.flash>t?.96:1.04,u,m.phase)
@@ -4912,37 +6134,48 @@ function draw(g,events,choice,ext,uiTime,settings,armed=-1,look=settings.skin){
       if(m.minion==='pine')Art.leaf(x,bob-12,.35,.4)
     }
     if(m.slowEnd>t||g.iceUntil>t){
-      go(x,y+(boss?17:m.scout?8:0),boss ? .90 : 1)
+      go(x,y+(m===bull?32:boss?17:m.scout?8:0),m===bull?.67:boss ? .90 : 1)
       P('M-25 14 L-20 -3 -11 10 -6 2 3 12 14 5 21 -8 25 11 9 23 -15 21Z','#88efff9a','#dbffff',1.5)
       sparkle(17,-10,5);end()
     }
-    if(m.poisonEnd>t)for(let i=0;i<3;i++)O(x+21-i*7,y-8-((u*22+i*14)%24),3.2,'#cb8bff',white,1)
+    if(m.poisonEnd>t)for(let i=0;i<3;i++)O(x+(m===bull?-40:21)-i*7,y-8-((u*22+i*14)%24),3.2,'#cb8bff',white,1)
     // In single-panel mode the first row sits immediately below the HUD.
     // Put both boss bars under the sprite when a top bar would be covered.
-    const barsBelow=!view.wings&&boss&&y<156
+    const barsBelow=(!view.wings||m===bull)&&boss&&y<164
+    if(m.horn>0)health({...m,hp:m.horn,max:Math.ceil(m.max*.095)},75,barsBelow?y+42:y-69,'#ffdc59')
+    if(m.coat>0)health({...m,hp:m.coat,max:Math.ceil(m.max*.34)},41,y-37,'#ffbb52')
+    if(m.boss==='bull'&&m.stunned>t)for(let j=0;j<3;j++)star(x+Math.sin(t*7+2.1*j)*31,y-39+j%2*7,7)
     if(m.barrier>0)health({...m,hp:m.barrier,max:m.max*.22},73,barsBelow?y+42:y-69,'#9ffff8')
     if(m.shell>0)health({...m,hp:m.shell,max:m.max*.16},73,barsBelow?y+42:y-69,'#9ffff8')
-    if(m.hp<m.max||boss)health(m,boss?74:41,barsBelow?y+52:y-(boss?59:37),m.poisonEnd>t?'#d38dff':m.slowEnd>t?'#79f6ff':'#ff7a74')
+    if(!m.landed&&(m.hp<m.max||boss))health(m,boss?74:41,barsBelow?y+52:y-(boss?59:37),m.poisonEnd>t?'#d38dff':m.slowEnd>t?'#79f6ff':'#ff7a74')
   }
-  for(const b of g.bullets)bullet(b)
+  for(const b of g.bullets){
+    if(bull&&Math.hypot(b.x-bull.x,b.y-bull.y)<.58||caught&&Math.hypot(b.x-caught.x,b.y-caught.y)<.32)continue
+    bullet(b)
+  }
   for(const v of events){
     if(behind(v)||v.type==='frost')continue
+    if(g.ranch&&v.type==='theft'&&(!g.ranch.stolen||g.ranch.pull?.horn))continue
+    if(g.ranch&&/^(rope|refill|theft|recoverBell|chime|encore|blaze|needles|unroll)$/.test(v.type)){RanchArt.effect(v,t,soft);continue}
     if(g.train&&/^(arrive|blast|sever|derail|repair|light|couple|prime|rebound)$/.test(v.type)){RailArt.effect(v,t,soft);continue}
     if(v.type==='reflect'||v.type==='stagger'||v.type==='thaw'||v.type==='crown'||v.type==='whistle'||v.type==='cancelCall'){
       Signals.effect(v,t,soft,X,Y);continue
     }
+    if((v.type==='hit'||v.type==='slice')&&(bull&&Math.hypot(v.x-X(bull),v.y-Y(bull))<55||caught&&Math.hypot(v.x-X(caught),v.y-Y(caught))<32))continue
     go();if(soft)alpha(.75)
     if(!v.payout&&(!soft||v.type!=='slice'))fx(v,t)
     burst(v,t,soft);end()
   }
-  if(g.train)for(const v of events)if(v.payout)fx(v,t)
+  if(g.train||g.ranch)for(const v of events)if(v.payout)fx(v,t)
   if(leader)for(const m of g.mobs){
     if(m.marked)Signals.crab(g,m,t,soft,X,Y)
     if(m.boss==='pine')Signals.pine(m,X(m),Y(m),t,soft)
     if(m.boss==='snow'||m.scout==='snow')Signals.snow(m,X(m),Y(m),t,soft)
   }
   if(g.train&&leader)RailArt.accents(g,t,soft,X,Y)
-  if(g.focus)crosshair(g.focus,g.paused?uiTime:t)
+  if(g.ranch)RanchArt.ornaments(g,t,soft,X,Y)
+  if(g.ranch&&!choice)RanchArt.lariat(g,t,soft,X,Y,!!bull&&!view.wings&&Y(bull)<164)
+  if(g.focus)crosshair(g.focus,g.paused?uiTime:t,!!bull&&!view.wings&&Y(bull)<164)
   if(choice){
     const x=X(choice),y=Y(choice),o=choice.tower
     B(left-12,78,1280-2*left+24,560,19,'#07123152')
@@ -5007,6 +6240,25 @@ const Sounds=(()=>{
     if(t-(last[k]??-1)<.085)return
     last[k]=t
     switch(k){
+      case 'rope':
+        voice(450,3400,.13,.19,'wind');voice(3100,310,.21,.18,'wind',.08)
+        voice(480,135,.13,.067,'triangle',.155);voice(133,58,.19,.05,'sine',.23);break
+      case 'chime':case 'encore':case 'recoverBell':case 'refill':case 'sunset':{
+        const high=k==='encore'||k==='recoverBell',base=high?1075:k==='refill'?820:912
+        for(const delay of k==='sunset'?[.64,1.3,1.9]:high?[0,.17]:[0]){
+          const gain=(delay===0?1:.69)*(k==='refill'?.68:1)
+          voice(base,base*.993,.48,.076*gain,'sine',delay)
+          voice(base*2.64,base*2.59,.29,.022*gain,'sine',delay)
+          voice(base*.64,base*.62,.27,.031*gain,'sine',delay+.01)
+          voice(3400,560,.059,.048*gain,'wind',delay)
+        }
+        break
+      }
+      case 'theft':
+        voice(194,83,.54,.087,'triangle');voice(169,71,.63,.06,'sine',.057);voice(560,105,.34,.125,'wind');break
+      case 'unroll':voice(430,107,.134,.045);voice(3690,320,.22,.15,'wind');break
+      case 'needles':voice(340,1730,.21,.073,'triangle');voice(1630,750,.19,.11,'wind');break
+      case 'blaze':voice(2900,450,.32,.25,'wind');voice(119,80,.18,.05);break
       case 'journey':
         voice(527,751,.37,.044,'sine',.68);voice(1049,1300,.36,.018,'sine',.69)
         voice(682,480,.49,.042,'sine',.91);voice(1800,270,.38,.067,'wind',1.24);break
@@ -5074,8 +6326,8 @@ const Sounds=(()=>{
 const Journal=(()=>{
   const modes=['经典闯关','闪电守卫','亲子合作','无尽守卫']
   const ids=['classic','blitz','family','endless']
-  const costumes=['经典牛仔','森林探险家','海湾船长','极光旅人','熊猫小理子','黄金小理子','星光守卫','泡泡船长','极光骑士','小小列车长','星光矿工','黄金站长']
-  const monsters=['n','f','a','s','m','stag','pine','crab','snow','mole']
+  const costumes=['经典牛仔','森林探险家','海湾船长','极光旅人','熊猫小理子','黄金小理子','星光守卫','泡泡船长','极光骑士','小小列车长','星光矿工','黄金站长',null,'牧场小牛仔','风铃守卫','黄金小警长']
+  const monsters=['n','f','a','s','m','stag','pine','crab','snow','mole','t','bull']
   const notes=['喜欢排队散步，太阳花能同时照顾一整群。','自称跑得比风快，直到遇见第一座冰星塔。','把锅盖当盔甲。毒菇能削弱它的防御。','一紧张就分成两只，别让它走到最后一个弯。','个头小，脾气急。用风刃扫过它们整排。']
   const glyphs={
     wardrobe:'M8 4Q12 9 16 4L22 7 19 12 17 11V21H7V11L5 12 2 7Z',
@@ -5088,7 +6340,8 @@ const Journal=(()=>{
   const eligible=save=>[true,...[3,6,9].map(i=>!!save.best[i].stars),save.best.slice(0,10).every(v=>v.clear),save.best.slice(0,10).every(v=>v.stars===3),
     save.honors.slice(0,10).filter(v=>v.task).length>=3,save.honors.slice(0,10).filter(v=>v.hunt).length>=5,
     save.honors.slice(0,10).every(v=>v.hunt&&v.task),!!save.best[14].stars,
-    save.honors.slice(10).every(v=>v.task),save.best.slice(10).every(v=>v.gold)]
+    save.honors.slice(10,15).every(v=>v.task),save.best.slice(10,15).every(v=>v.gold),false,
+    !!save.best[15].stars,save.honors.slice(15,20).every(v=>v.task),save.best.slice(15,20).every(v=>v.stars===3)]
   function init({$,pic,read,write,save,modal,close,notify,guide,changed,muted,profile}){
     const pref=read('settings',{})
     const settings={suggest:pref.suggest!==false,soft:!!pref.soft,night:!!pref.night,skin:Number.isInteger(pref.skin)&&eligible(save)[pref.skin]?pref.skin:0,volume:[.2,.42,.68,.92].includes(pref.volume)?pref.volume:.68}
@@ -5096,21 +6349,28 @@ const Journal=(()=>{
     const prior=read('hat30',null)
     const legacy=prior===null?save.best[0].stars>0:prior?.v===1&&prior.legacy===true
     let keepsake=legacy&&prior?.wear===true
-    const outfit=()=>keepsake?12:settings.skin
+    // Store a ranch outfit separately. A previous version continues to
+    // read its own active skin and never sees an unknown index.
+    const hat=read('hat31',null)
+    let ranchHat=hat?.v===1&&hat.base===settings.skin&&Number.isInteger(hat.id)&&hat.id>=13&&eligible(save)[hat.id]?hat.id:0
+    const outfit=()=>keepsake?12:ranchHat||settings.skin
     function arrive(){
       if(read('hat30',null)===null)write('hat30',{v:1,legacy,wear:keepsake})
     }
-    const raw=read('seen',[])
+    const sightings=()=>['seen','seen31'].flatMap(key=>{const a=read(key,[]);return Array.isArray(a)?a:[]})
+    const raw=sightings()
     const found=new Set(Array.isArray(raw)?raw.filter(k=>monsters.includes(k)):[])
     let mode='classic',record=Math.max(0,Math.floor(Number(read('record',0))||0))
     function sync(){
-      const ids=read('seen',[])
+      const ids=sightings()
       if(Array.isArray(ids))for(const id of ids)if(monsters.includes(id))found.add(id)
       record=Math.max(record,Math.floor(Number(read('record',0))||0))
     }
     function meet(k){
       if(!monsters.includes(k)||found.has(k))return
-      sync();found.add(k);write('seen',[...found])
+      sync();found.add(k)
+      const ranch=monsters.indexOf(k)>=10
+      write(ranch?'seen31':'seen',[...found].filter(v=>(monsters.indexOf(v)>=10)===ranch))
     }
     function best(w){
       if(w<=record)return
@@ -5151,12 +6411,13 @@ const Journal=(()=>{
         hat.onclick=()=>{
           keepsake=!keepsake
           write('hat30',{v:1,legacy:true,wear:keepsake})
-          close();Sounds.play('pet');notify('穿上了「'+(keepsake?'初代萝卜纪念帽':costumes[settings.skin])+'」')
+          close();Sounds.play('pet');notify('穿上了「'+(keepsake?'初代萝卜纪念帽':costumes[outfit()])+'」')
         }
       }
-      const locks=['自带装扮','通过第 4 关','通过第 7 关','通过第 10 关','前十关全清道具','前十关集齐 30 星','前十关完成 3 项挑战','前十关 5 枚守护章','前十关挑战及守护章','通过第 15 关','完成山城 5 项挑战','山城 5 顶黄金帽']
+      const locks=['自带装扮','通过第 4 关','通过第 7 关','通过第 10 关','前十关全清道具','前十关集齐 30 星','前十关完成 3 项挑战','前十关 5 枚守护章','前十关挑战及守护章','通过第 15 关','完成山城 5 项挑战','山城 5 顶黄金帽',null,'通过第 16 关','完成牧场 5 项挑战','牧场集齐 15 星']
       const ok=eligible(save)
       costumes.forEach((name,i)=>{
+        if(!name)return
         const b=document.createElement('button')
         b.className='costume'+(outfit()===i?' picked':'');b.dataset.skin=i
         b.innerHTML='<b>'+name+'</b><small>'+(outfit()===i?'正在穿戴 ✓':ok[i]?'点击穿戴':locks[i])+'</small>'
@@ -5164,25 +6425,32 @@ const Journal=(()=>{
         b.disabled=!ok[i]
         b.onclick=()=>{
           if(keepsake){keepsake=false;write('hat30',{v:1,legacy:true,wear:false})}
-          settings.skin=i;write('settings',settings);close();Sounds.play('pet');notify('穿上了「'+name+'」')
+          if(i>=13){
+            ranchHat=i
+            write('hat31',{v:1,base:settings.skin,id:i})
+          }else{
+            if(ranchHat||hat)write('hat31',{v:1,base:i,id:0})
+            ranchHat=0;settings.skin=i;write('settings',settings)
+          }
+          close();Sounds.play('pet');notify('穿上了「'+name+'」')
         }
         $('outfits').append(b)
       })
     }
     function collection(){
-      modal('collection','怪物手册　'+found.size+' / 10','<div class="cards triple" id="dex"></div><button id="towerBook" class="nav">炮塔与玩法</button>')
+      modal('collection','怪物手册　'+found.size+' / 12','<div class="cards triple" id="dex"></div><button id="towerBook" class="nav">炮塔与玩法</button>')
       monsters.forEach((id,i)=>{
         const f=found.has(id),item=document.createElement('div')
-        const [name,desc]=i<5?[Orchard.foes[id][0],notes[i]]:Orchard.bosses[id]
+        const [name,desc]=id==='t'?[Orchard.foes.t[0],'草壳滚得快，打散它就会停下。']:i<5?[Orchard.foes[id][0],notes[i]]:Orchard.bosses[id]
         item.className='entry'+(f?'':' unseen')
-        item.innerHTML='<span><b>'+(f?name:'尚未遇见')+'</b><small>'+(f?desc:i>5?'在第 '+[4,7,10,15][i-6]+' 关的终波出现。':'遇到它就会留下记录。')+'</small></span>'
-        item.prepend(pic(70,80,(x,y)=>i<5?Art.monster(id,x,y,.98):Story.boss(id,x,y+6,.88)))
+        item.innerHTML='<span><b>'+(f?name:'尚未遇见')+'</b><small>'+(f?desc:id==='t'?'在第 19 关随风滚来。':i>5?'在第 '+[4,7,10,15,19,20][i-6]+' 关的终波出现。':'遇到它就会留下记录。')+'</small></span>'
+        item.prepend(pic(70,80,(x,y)=>i<5||id==='t'?Art.monster(id,x,y,.98):Story.boss(id,x,y+6,.88)))
         $('dex').append(item)
       })
       $('towerBook').onclick=guide
     }
     function preferences(){
-      modal('settings','座舱设置 · V3.0','<div id="prefList"></div><div id="autoView"></div><p>独立打开时尝试保持常亮，在大厅内由大厅管理。</p>')
+      modal('settings','座舱设置 · V3.1','<div id="prefList"></div><div id="autoView"></div><p>独立打开时尝试保持常亮，在大厅内由大厅管理。</p>')
       $('autoView').textContent=profile()
       const rows=[
         ['画面亮度','night',[false,true],['标准','柔光']],
@@ -5279,7 +6547,7 @@ function init({$,pic,arm,order,dispatch}){
     if($('portrait').parentNode!==dock)dock.prepend($('portrait'))
     game=g;was='';faces=[]
     if(wings&&!cards.length)workshop()
-    const hue=['#237575','#3369a3','#545299','#774682'][g.map.world]
+    const hue=['#237575','#3369a3','#545299','#774682','#994e59'][g.map.world]
     document.body.style.setProperty('--world',hue)
     canvas=pic(134,130,()=>{})
     $('portrait').replaceChildren(canvas)
@@ -5291,7 +6559,7 @@ function init({$,pic,arm,order,dispatch}){
     const cue=LittleLi.feeling(g),key=cue.pose+':'+g.hp+':'+skin
     if(!force&&face===key&&g.time-lastTime<(soft?.4:.085))return
     lastTime=g.time;face=key;canvas.dataset.emotion=cue.pose
-    const old=Art.c,ctx=canvas.getContext('2d'),hue=['#237575','#3369a3','#545299','#774682'][g.map.world]
+    const old=Art.c,ctx=canvas.getContext('2d'),hue=['#237575','#3369a3','#545299','#774682','#994e59'][g.map.world]
     Art.use(ctx);ctx.clearRect(0,0,134,130)
     {
       const {go,end,O,E,G,glow,star,sparkle,shadow,ink}=Art
@@ -5306,7 +6574,7 @@ function init({$,pic,arm,order,dispatch}){
   }
   function buildOrders(g){
     $('health').innerHTML='<i></i>'.repeat(10)
-    $('callTitle').textContent=g.family?'伙伴魔法':g.train?'列车调度':'集火指令'
+    $('callTitle').textContent=g.family?'伙伴魔法':g.train?'列车调度':g.ranch?'牛仔指令':'集火指令'
     $('dispatch').hidden=!g.train||g.family
     $('dispatch').replaceChildren()
     if(g.train&&!g.family)g.map.rail.stops.forEach((_,i)=>{
@@ -5331,9 +6599,9 @@ function init({$,pic,arm,order,dispatch}){
   }
   function targets(){
     const g=game
-    const front=g.mobs.reduce((a,b)=>!a||b.d>a.d?b:a,null)
+    const front=g.mobs.reduce((a,b)=>!a||(g.ranch?Orchard.Ranch.remaining(g,b)<Orchard.Ranch.remaining(g,a):b.d>a.d)?b:a,null)
     const boss=g.mobs.find(m=>m.boss||m.scout)
-    const loot=g.items.filter(o=>o.kind==='C'||o.kind==='W')
+    const loot=g.items.filter(o=>o.kind==='C'||o.kind==='W'||o.kind==='Z')
     const repair=g.items.find(o=>o.kind==='X')
     let best=-1,prop=null
     for(const o of (loot.length?loot:g.items)){
@@ -5375,8 +6643,8 @@ function init({$,pic,arm,order,dispatch}){
       const sub=m?(on?'再点取消':i===1?props[m.kind][0]+'  +'+m.gold+' 金币':Orchard.scouts[m.scout]||(Orchard.bosses[m.boss]||Orchard.foes[m.kind])[0]):
         ['等待出怪','已全清',g.endless?'每五波出现':g.wave===g.map.waves.length&&g.spawned===g.map.waves.at(-1).units.length?'已击退':'终波登场'][i]
       const trapped=i===2&&g.towers.some(t=>t.bubble>g.time)
-      if(i===2)put(b.querySelector('b'),trapped?'解救炮塔':m?.kind==='v'?'截断补给':m?.scout?'锁定先锋':'锁定首领')
-      if(i===1)put(b.querySelector('b'),m?.kind==='C'?'瞄准宝箱':m?.kind==='X'?'修复断轨':m?.kind==='W'?'拆旧车厢':'清理障碍')
+      if(i===2)put(b.querySelector('b'),trapped?'解救炮塔':g.ranch?.stolen?(on?'锁定牛角':'集火夺铃'):m?.kind==='v'?'截断补给':m?.scout?'锁定先锋':'锁定首领')
+      if(i===1)put(b.querySelector('b'),m?.kind==='Z'?'开补给箱':m?.kind==='C'?'瞄准宝箱':m?.kind==='X'?'修复断轨':m?.kind==='W'?'拆旧车厢':'清理障碍')
       put(b.querySelector('small'),trapped?'点此破泡反击':sub)
       b.classList.toggle('rescue',trapped)
       b.disabled=!m||g.status!=='play'
@@ -5386,7 +6654,7 @@ function init({$,pic,arm,order,dispatch}){
   }
   function refresh(g,choice,armed,rec){
     const progress=g.mode==='classic'?Adventure.questLine(g):''
-    const id=[g.train?.at,g.train?.to,g.train?.used,g.prep>0,rec?.type,progress,g.towers.some(t=>t.bubble>g.time),g.hp,g.cash,g.kills,g.items.length,g.focus?.id,g.wave,g.spawned,g.mobs.length,
+    const id=[g.ranch?.stolen,g.train?.at,g.train?.to,g.train?.used,g.prep>0,rec?.type,progress,g.towers.some(t=>t.bubble>g.time),g.hp,g.cash,g.kills,g.items.length,g.focus?.id,g.wave,g.spawned,g.mobs.length,
       g.towers.length,armed,choice?.tower?.id,!!choice,g.status,g.paused].join('.')
     if(id===was)return
     was=id
@@ -5417,7 +6685,7 @@ const Adventure=(()=>{
 const {missions,levels,worlds,objective,bosses}=Orchard
 const {go,end,alpha,P,O,E,B,L,G,glow,shadow,star,sparkle,ink,white,coin}=Art
 const num=i=>String(i+1).padStart(2,'0')
-const bright=['#69edb5','#78e4ff','#bdb4ff','#ffc769']
+const bright=['#69edb5','#78e4ff','#bdb4ff','#ffc769','#ffa373']
 function token(x,y,s=1,hunt=false){
   go(x,y,s)
   for(const d of [-1,1]){
@@ -5435,7 +6703,8 @@ function token(x,y,s=1,hunt=false){
 function stamp(i,x,y,s=1){
   go(x,y,s)
   glow(0,0,46,bright[levels[i].world]+'4f');shadow(0,27,28)
-  if(i>=10)RailArt.stamp(i)
+  if(i>=15)RanchArt.stamp(i)
+  else if(i>=10)RailArt.stamp(i)
   else if(!i)Art.prop('C',0,1,.97)
   else if(i===1){coin(-6,2,21);coin(13,9,14);sparkle(9,-17,6)}
   else if(i===7)Story.ice(0,0,1.02)
@@ -5453,7 +6722,7 @@ function reason(g,won){
   const loss=s.causes,peak=Object.entries(loss).sort((a,b)=>b[1]-a[1])[0]
   const who=g.endless?s.lastBite:map.boss
   if(s.escaped&&(peak[0]==='b'||s.lastBite===who)){
-    const tip={mole:'先集火发光车厢，护盾消失后，用冰星和毒菇留住站长。',pine:'松果王吹哨时点它，集火 1 秒能阻止援军。',
+    const tip={bull:'牛角挂上铜铃时，点野牛王集火，或留一根套索夺铃。',mole:'先集火发光车厢，护盾消失后，用冰星和毒菇留住站长。',pine:'松果王吹哨时点它，集火 1 秒能阻止援军。',
       crab:'泡泡困住炮塔时点破它，能破壳并反击。',
       snow:h.finalStop?'已经打断冲刺。在最后一弯补毒菇和火箭。':'雪团王亮橙圈时点它，持续集火打断冲刺。',
       stag:'提前在拐角放毒菇和火箭，点巨角王集中火力。'}
@@ -5464,7 +6733,7 @@ function reason(g,won){
     return (p?'下路':'上路')+'漏怪损失 '+s.leaks[p]+' 点生命 · 在汇合处补冰星和火箭。'
   }
   if(peak[1]){
-    const note={f:'在前两个弯道补冰星，留住飞毛腿。',n:'把太阳花放进内弯，让它同时照顾两段路。',a:'用毒菇削弱铁甲，火箭在后方接力。',m:'在出口前补太阳花，接住分裂的小团子。',s:'在直道用风刃穿透分裂怪，弯道补太阳花。',b:map.tip}
+    const note={t:'用瓶子炮先打掉草壳，再用冰星减速。',f:'在前两个弯道补冰星，留住飞毛腿。',n:'把太阳花放进内弯，让它同时照顾两段路。',a:'用毒菇削弱铁甲，火箭在后方接力。',m:'在出口前补太阳花，接住分裂的小团子。',s:'在直道用风刃穿透分裂怪，弯道补太阳花。',b:map.tip}
     return Orchard.foes[peak[0]][0]+'造成 '+peak[1]+' 点伤害 · '+note[peak[0]]
   }
   return won?'':map.tip
@@ -5492,9 +6761,11 @@ function diorama(i,skin,kind,mode,gold=false){
   E(0,24,276,53,G(-15,90,'#4899a9','#274b75','#112951'),ink,4)
   E(0,9,274,52,G(-48,55,'#e6ffea',hue,'#39868f'),white,3)
   for(const d of [-1,1]){
-    for(let j=0;j<3;j++)Scenery.pine(d*(163+j*31),2+j*3,1.07-.2*j,w)
+    if(w!==4)for(let j=0;j<3;j++)Scenery.pine(d*(163+j*31),2+j*3,1.07-.2*j,w)
   }
-  if(w===3&&!closet&&mode!=='endless'){
+  if(w===4&&!closet&&mode!=='endless'){
+    RanchArt.picture(i,skin,won,lost,gold)
+  }else if(w===3&&!closet&&mode!=='endless'){
     RailArt.picture(i,skin,won,lost,gold)
   }else if(won||closet){
     for(const d of [-1,1]){
@@ -5515,7 +6786,7 @@ function diorama(i,skin,kind,mode,gold=false){
   end()
   const title=closet?'小理子的衣帽间':won?'守卫成功':lost?'再试一次吧':mode==='endless'?'永夜花园':worlds[w]+'  ·  '+levels[i].name
   label(title,0,196,39,'#fff2ba',ink,9)
-  const desc=closet?'完成经典挑战，收集专属装扮':won?i===14?'终点站到了，下一次旅行见！':gold?'小理子戴上了黄金牛仔帽！':'小理子向你抬帽致谢':lost?'调整塔位，重新出发':kind==='quests'?'小理子守护者  ·  击退首领并通关':bosses[boss][0]+'  ·  '+bosses[boss][1]
+  const desc=closet?'完成经典挑战，收集专属装扮':won?i===19?'谢谢你，教会了我勇敢。':i===14?'终点站到了，前面就是风铃牧场。':gold?'小理子戴上了黄金牛仔帽！':'小理子向你抬帽致谢':lost?'调整塔位，重新出发':kind==='quests'?'小理子守护者  ·  击退首领并通关':bosses[boss][0]+'  ·  '+bosses[boss][1]
   label(desc,0,248,desc.length>32?20:23,'#cef6ff',ink,6,700)
   end()
 }
@@ -5538,7 +6809,7 @@ function init({$,pic,icon,save,modal,showArt,begin,start,travelRows,notify,look}
   function quests(world){
     const total=save.honors.filter(v=>v.hunt).length,done=save.honors.filter(v=>v.task).length
     modal('quests','挑战手册','<div id="regions" class="row"></div><div id="goals"></div>'+
-      '<p>经典模式完成目标并通关可点亮挑战，击退首领并通关可得守护章。<br><b>挑战 '+done+' / 15　·　小理子守护者 '+total+' / 15</b>　一星即可解锁下一关。</p>')
+      '<p>经典模式完成目标并通关可点亮挑战，击退首领并通关可得守护章。<br><b>挑战 '+done+' / 20　·　小理子守护者 '+total+' / 20</b>　一星即可解锁下一关。</p>')
     const a=Scenery.first(world),b=Scenery.first(world+1)
     showArt(Math.max(a,Math.min(b-1,save.open)),'quests','classic')
     worlds.forEach((w,i)=>{
@@ -5615,10 +6886,10 @@ function init({$,pic,icon,save,modal,showArt,begin,start,travelRows,notify,look}
     if(!b.hidden){
       boss=Orchard.Rail.priority(g,boss)
       const trapped=g.towers.some(t=>t.bubble>g.time)
-      const id=[boss.scout,boss.boss,boss.id,g.focus===boss,trapped].join('/')
+      const id=[boss.scout,boss.boss,boss.id,g.focus===boss,g.ranch?.stolen,trapped].join('/')
       if(key!==id){
         key=id
-        const text=trapped?'救出炮塔':g.focus===boss?'取消集火':boss.kind==='v'?'截断补给':boss.scout?'锁定先锋':'锁定首领'
+        const text=trapped?'救出炮塔':g.focus===boss?'取消集火':g.ranch?.stolen?'集火夺铃':boss.kind==='v'?'截断补给':boss.scout?'锁定先锋':'锁定首领'
         b.classList.toggle('rescue',trapped)
         b.classList.toggle('active',!trapped&&g.focus===boss)
         b.textContent=text
@@ -5634,12 +6905,136 @@ return {init,diorama,stamp,questLine,token,reason}
 
 </script>
 <script>
+/* Windbell Ranch. The button previews exactly the target that the model
+   will select. Tutorial, menu, keyboard pause and resume share one queue. */
+const RanchUI=(()=>{
+'use strict'
+const R=Orchard.Ranch,RA=RanchArt
+function cooldown(g){
+ if(g.map.i===15&&g.wave<3)return '第 3 波解锁'
+ if(g.wave<5)return '第 5 波补充'
+ if(g.wave<9&&g.map.waves.length>=9)return '第 9 波补充'
+ return '本局已用完'
+}
+function info(g){
+ const q=g.ranch,m=R.target(g)
+ if(q.queued)return g.paused?['取消套索',m?.boss?'继续夺铃':'继续出手','queue']:['已瞄准','正在出手','queue']
+ if(q.pull)return [q.pull.horn?'夺铃中':'拉回中','小理子出手','cast']
+ if(!q.stock)return ['牛仔套索',cooldown(g),'empty']
+ if(!m)return ['套索 × 1',g.prep?'开战后可用':q.stolen?'等待机会':'等怪走两格','wait']
+ if(R.free(g))return ['免费套索','拉回两格','free']
+ if(m.boss)return ['套索夺铃','让牛王停下','horn']
+ if(R.opportunity(g,m)>=0)return ['套索回响',m.alt?'拉回下路':'拉过铃门','ring']
+ const name=Orchard.foes[m.kind][0]
+ return ['套索 × 1',g.map.alt?(m.alt?'下路':'上路')+'拉回两格':'拉回'+name,'ready']
+}
+function refresh(g,btn,choice,pic,view){
+ const q=g.ranch
+ if(!q||g.status!=='play'||choice&&!view.wings){
+    if(!btn.hidden)btn.hidden=true
+    return
+ }
+ if(btn.hidden)btn.hidden=false
+ const [action,caption,state]=info(g),id=[action,caption,state,!!choice].join('/')
+ if(btn.dataset.value===id)return
+ btn.dataset.value=id
+ btn.dataset.state=state
+ btn.disabled=!!choice||['empty','wait','cast'].includes(state)
+ btn.setAttribute('aria-pressed',String(!!q.queued))
+ btn.setAttribute('aria-label','牛仔套索 · '+action+' · '+caption)
+ if(!btn.firstChild){
+   btn.append(pic(78,67,(x,y)=>RA.coil(x-2,y+2,1.17)))
+   const words=document.createElement('span')
+   words.innerHTML='<b></b><small></small>'
+   btn.append(words)
+ }
+ btn.lastChild.firstChild.textContent=action
+ btn.lastChild.lastChild.textContent=caption
+}
+function guide(g){
+ return g?.ranch?.lesson&&!g.ranch.guided&&g.mode==='classic'&&R.target(g)
+}
+function meter(g){
+ const q=g.ranch,m=R.target(g)
+ if(q.queued)return '蓄势待发<span>'+(g.paused?'继续后出手':'已瞄准')+'</span>'
+ const chime=q.gates.find(h=>h.rang&&h.hits&&g.time-h.last<1.35)
+ if(chime&&(!m||R.crossing(g,m)<0))return (chime.again?'回响成功':'叮咚！')+'<span>'+chime.hits+' 塔齐射</span>'
+ if(g.map.i===15)return (q.roped?'已击退 '+q.roped+' 只':q.lesson?'免费练习':'牛仔套索')+'<span>'+(g.wave<3?'第 3 波解锁':m?'可拉回两格':'点怪选目标')+'</span>'
+ if(g.map.alt){
+    const lane=Orchard.Rail.direction(g)
+    return (lane||'双路')+'牧道<span>上 '+(q.sides&1?'✓':'○')+'　下 '+(q.sides&2?'✓':'○')+'</span>'
+ }
+ if(g.map.i===17)return '风刃穿透<span>最多 '+g.stats.pierce+' 个</span>'
+ return '风铃齐射<span>'+(R.opportunity(g,m)>=0?'可以回响':q.echoes?'回响 '+q.echoes+' 次':q.bursts?'加射 '+q.bursts+' 发':'铃边建塔')+'</span>'
+}
+function hint(g,b){
+ const q=g.ranch,m=R.target(g)
+ if(q.queued)return g.paused?'<b>已瞄准</b>　点「继续」出手，再点套索可取消':'<b>已瞄准</b>　小理子出手！'
+ if(q.pull)return q.pull.horn?'<b>套索夺铃</b>　趁牛王停下，集中火力！':R.armedBell(g,q.pull.gate)?'<b>倒穿铃门</b>　附近有目标的炮塔会再开一炮':'<b>拉回两格</b>　小理子帮你多争取了一点时间'
+ if(b?.boss==='bull'){
+   if(q.stolen)return '<b>牛角上有铜铃</b>　'+(g.focus===b?(m?.boss?'套索立刻夺回，或集火打掉黄条':'集火打掉黄条，夺回铜铃'):m?.boss?'点套索夺铃，或集火野牛王':'点野牛王集火，打掉黄条')
+   if(b.stunned>g.time)return '<b>夺铃成功</b>　趁它停下，集中火力！'
+   if(b.phase===3)return '<b>野牛王冲锋</b>　冰星减速，火箭收尾'
+   return b.phase===1?'<b>野牛王来了</b>　毒菇削甲，等它偷铃再甩绳':'<b>守住铜铃</b>　野牛王还会最后冲锋'
+ }
+ if(m&&R.free(g))return g.paused?'<b>免费练习</b>　先点「免费套索」，再点「继续」':'<b>这次免费</b>　点套索，把金圈里的怪拉回来'
+ if(m&&R.crossing(g,m)>=0)return R.opportunity(g,m)>=0?'<b>现在甩绳</b>　拉过铃门，能打到的塔会再射一次':'<b>铃旁缺塔</b>　在铃门旁建塔，拉回时才能追加齐射'
+ if(g.focus?.prop){
+   const tip={N:'打破后飞刺会打到周围两格',H:'用太阳花或火箭点燃相邻草垛',Z:'打破有机会开出免费二级塔',B:'清掉木桶，腾出塔位'}
+   if(tip[g.focus.kind])return '<b>'+Orchard.props[g.focus.kind][0]+'</b>　'+(g.towers.some(t=>Orchard.dist(t,g.focus)<=Orchard.range(t))?tip[g.focus.kind]:'射程不够，在旁边再建一座塔')
+ }
+ if(g.paused)return m?'<b>暂停布阵</b>　点怪选目标，点套索预先瞄准':'<b>暂停布阵</b>　可以建塔、升级或点选集火'
+ return ''
+}
+function lesson(g,suggestion){
+ const q=g.ranch
+ if(suggestion&&g.wave<2)return '<b>金星格 · '+Orchard.towers[suggestion.type].name+'</b>　'+
+   ['先用太阳花清障，把金币留给弯道','铃门旁放塔，怪过门时多打一发','向长队发射风刃，留意成排的干草','上路挡快怪，下路打铁甲','内弯放毒菇，冰星留住冲锋的野牛'][g.map.i-15]
+ if(g.family&&g.prep)return '分工建塔和施法，点「准备好了」一起开战'
+ if(g.map.i===15){
+   if(g.wave<3)return '<b>第 3 波</b>　小理子会捡到一根牛仔套索'
+   if(q.lesson&&!g.prep)return '怪物走过两格后，试试小理子的套索'
+   if(q.stock)return '点怪选目标，点套索拉回两格。留着救急也行'
+ }
+ if(g.map.i===17)return q.chains?'草垛被点燃啦！集火仙人掌还能飞刺清场':'用火箭或太阳花点燃草垛，风刃穿透长队'
+ if(g.map.i===18){
+   const next=Orchard.Rail.direction(g)
+   return '<b>'+next+'来怪</b>　'+(q.sides===1?'下路过铃后，点怪再点套索':q.sides===2?'上路过铃后，点怪再点套索':'上路防快怪，下路用毒菇削甲')
+ }
+ if(g.map.i===19&&g.wave>=8)return q.stock?'可以留一根套索给野牛王，也能点它集火夺铃':'牛角挂上铃铛时，点野牛王集火夺铃'
+ if(q.stock&&g.map.ranch.gates.length)return '等怪物刚过铃门，点套索就能听见第二声铃响'
+ if(!q.stock)return '<b>'+cooldown(g)+'</b>　用冰星和风扇守住长道'
+ return g.map.tip
+}
+function handbook({$,modal,guide,closeModal,pic,save}){
+ const stamps=save.honors.slice(15,20).filter(h=>h.task).length
+ modal('pastureBook','小理子的牧场手册','<div id="railManual"></div><p>经典第 15 关通关后出发。已点亮 <b>'+stamps+' / 5</b> 盏牧场铃，集齐可戴上风铃守卫帽。</p><div class="row books"><button class="nav" id="backBook">炮塔与玩法</button><button class="honey" id="gotIt">知道了</button></div>')
+ const rows=[
+   ['牛仔套索','点怪选定目标，再点套索拉回两格。没选时优先救急。暂停时可瞄准和取消。',(x,y)=>RA.coil(x,y,1.26)],
+   ['第 5、9 波补充','最多带一根。第 16 关第 3 波免费练一次。每只小怪只可拉一次。',(x,y)=>LittleLi.draw(x,y+3,81,.42,'cast',13)],
+   ['一铃双响','每波首次过门，附近炮塔多打一发。刚过门时拉回来，每波可再响一次。',(x,y)=>RA.bell(x,y,1.43,-.17)],
+   ['飞刺和火花','打爆仙人掌，飞刺清场。太阳花或火箭能点燃草垛，烧到旁边的草垛。',(x,y)=>{RA.prop('H',x-8,y+5,.85);RA.prop('N',x+15,y+2,.81)}],
+   ['风滚团团','草壳让它滚得很快。用瓶子炮打散外壳，它会原地晕一小会儿。',(x,y)=>RA.tumble(x,y,1.11,.2)],
+   ['从牛角夺铃','野牛王偷铃后，点它集火打掉黄条，或用套索直接夺铃。最后留心冲锋！',(x,y)=>RA.bull(x,y+5,1.09,.2,2,true)]
+ ]
+ for(const [title,line,draw] of rows){
+    const item=document.createElement('div')
+    item.innerHTML='<div><b>'+title+'</b><small>'+line+'</small></div>'
+    item.prepend(pic(92,86,draw));$('railManual').append(item)
+ }
+ $('backBook').onclick=guide;$('gotIt').onclick=closeModal
+}
+return {refresh,guide,lesson,hint,meter,handbook}
+})()
+
+</script>
+<script>
 (()=>{
 'use strict'
 const $=id=>document.getElementById(id)
 const {towers,foes,levels,worlds,props,Battle,step,range,price,refund,dist}=Orchard
 const {positions,first}=Scenery
-const Rail=Orchard.Rail
+const Rail=Orchard.Rail,R=Orchard.Ranch
 const embedded=window.parent!==window, prefix='li_box_carrot_guard_'
 const icons={
   back:'<path d="m15 5-7 7 7 7"/>',
@@ -5667,21 +7062,27 @@ function read(name,fallback){
   try{return JSON.parse(localStorage.getItem(prefix+name))??fallback}catch{unavailable=true;unreadable.add(name);return fallback}
 }
 function write(name,value){
-  if(unreadable.has(name))return
-  try{localStorage.setItem(prefix+name,JSON.stringify(value))}catch{unavailable=true}
+  if(unreadable.has(name))return false
+  try{
+    const raw=JSON.stringify(value)
+    localStorage.setItem(prefix+name,raw)
+    if(localStorage.getItem(prefix+name)===raw)return true
+  }catch{}
+  unavailable=true
+  return false
 }
 const {save,sync:syncProgress,award,keys:ledgers}=Journey(levels,read,write,key=>{unavailable=true;unreadable.add(key)})
 const gardenOpen=()=>save.best.slice(0,10).every(b=>b.stars)
 let storage
 try{storage=window.localStorage}catch{}
 const vault=Camp.vault(storage,prefix)
-let saving='',hasRun=false,requestedSave=false,goalNoted=false
+let saving='',hasRun=false,requestedSave=false,goalNoted=false,unsavedWin=false
 const travelRows=()=>vault.listAll(save)
 function checkpoint(force=false){
   requestedSave=false
   if(!g||g.status!=='play'||(!force&&!hasRun&&!g.wave&&!g.towers.length&&g.cash===g.map.cash&&!g.focus&&!g.train?.rides&&speed===1))return
   const flag=vault.commit(g,speed)
-  if(flag==='saved'){hasRun=true;return}
+  if(flag==='saved'){hasRun=true;saving='';return}
   if(saving!==flag){
     saving=flag
     notify(flag==='stale'?'另一窗口已接管续玩，本局不覆盖它的进度':'当前浏览器无法保存续玩进度',2.6)
@@ -5811,7 +7212,7 @@ async function awake(){
 document.addEventListener('pointerdown',()=>{Sounds.unlock();awake()},{capture:true,passive:true})
 addEventListener('storage',e=>{
   if(!e.key?.startsWith(prefix))return
-  if(e.key.startsWith(prefix+'trip23_')||e.key.startsWith(prefix+'trip24_')){
+  if(e.key.startsWith(prefix+'trip23_')||e.key.startsWith(prefix+'trip24_')||e.key.startsWith(prefix+'trip31_')){
     if(!g&&!dialog)adventure.tickets()
     return
   }
@@ -5822,7 +7223,7 @@ addEventListener('storage',e=>{
     try{remote=JSON.parse(e.newValue)}catch{return}
     syncProgress(key,remote)
     if(!g&&!dialog)mapUI()
-  }else if(e.key===prefix+'record'||e.key===prefix+'seen'){
+  }else if(e.key===prefix+'record'||e.key===prefix+'seen'||e.key===prefix+'seen31'){
     book.sync()
     if(!g&&!dialog&&book.mode==='endless')mapUI()
   }
@@ -5846,16 +7247,18 @@ function exitGame(){
 }
 function mapUI(){
   document.body.classList.toggle('mountain',world===3)
-  display('pass',world===3)
-  if(world===3)$('pass').setAttribute('aria-label','星灯车票，已到达 '+save.best.slice(10).filter(v=>v.stars).length+' 站。打开列车手册')
+  document.body.classList.toggle('pasture',world===4)
+  display('pass',world>=3)
+  if(world===4)$('pass').setAttribute('aria-label','打开牧场手册，已点亮 '+save.honors.slice(15,20).filter(h=>h.task).length+' 盏牧场铃')
+  if(world===3)$('pass').setAttribute('aria-label','星灯车票，已到达 '+save.best.slice(10,15).filter(v=>v.stars).length+' 站。打开列车手册')
   adventure.tickets()
   Cockpit.chapters(view,world,save,icon)
   const locked=selected>save.open&&book.mode!=='endless'
-  const section=world===3?save.best.slice(10):save.best.slice(0,10)
+  const section=world===4?save.best.slice(15,20):world===3?save.best.slice(10,15):save.best.slice(0,10)
   $('score').innerHTML='<span>'+section.reduce((s,b)=>s+b.stars,0)+' <small>/ '+section.length*3+'</small></span><i></i><span>'+section.filter(b=>b.gold).length+' <small>/ '+section.length+'</small></span>'
   $('score').firstChild.prepend(pic(32,32,(x,y)=>Art.star(x,y,14)))
   $('score').lastChild.prepend(pic(36,40,(x,y)=>LittleLi.medal(x,y,35)))
-  $('chapter').innerHTML='<b>✦</b><span>第'+['一','二','三','四'][world]+'章</span> '+worlds[world]+'<b>✦</b>'
+  $('chapter').innerHTML='<b>✦</b><span>第'+['一','二','三','四','五'][world]+'章</span> '+worlds[world]+'<b>✦</b>'
   if(book.mode==='endless')$('chapter').innerHTML='<b>✦</b>永夜花园<span>最佳 '+book.record+' 波</span><b>✦</b>'
   $('levels').replaceChildren()
   if(book.mode!=='endless')positions[world].forEach(([x,y],j)=>{
@@ -5879,7 +7282,7 @@ function mapUI(){
 function showMap(){
   if(g)g.paused=true
   $('tip').style.visibility='visible'
-  cockpit.leave();document.body.classList.remove('family','railway')
+  cockpit.leave();document.body.classList.remove('family','railway','ranch')
   g=null;armed=-1;choice=null;events=[];dialog='';bank=0
   for(const id of ['play','wheel','notice','veil','panel'])display(id,false)
   display('map',true);world=book.mode==='endless'?0:levels[selected].world;resize();mapUI();audioUI()
@@ -5908,27 +7311,29 @@ function begin(i,mode,prior=null,restore=false){
   releaseModal();book.setMode(mode);cockpit.leave();adventure.reset()
   selected=i;world=next.map.world;g=next;armed=-1
   goalNoted=restore&&Orchard.objective(g).met
-  hasRun=!!prior;requestedSave=false;saving='';resumeAfter=false
+  hasRun=!!prior;requestedSave=false;saving='';unsavedWin=false;resumeAfter=false
   speed=restore?prior.speed:1;events=[];discovery='';choice=null;dialog='';bank=0;frameTime=0;lastCash=-1;lastHud=lastTip=''
   for(const id of ['map','panel','veil','wheel','notice'])display(id,false)
-  document.body.classList.remove('mountain')
+  document.body.classList.remove('mountain','pasture')
   display('play',true)
   $('levelName').innerHTML='<b>'+(g.mode==='classic'?'第 '+num(i)+' 关':book.name)+'</b>'+g.map.name
   document.body.classList.toggle('family',g.family)
   document.body.classList.toggle('railway',!!g.train)
+  document.body.classList.toggle('ranch',!!g.ranch)
   display('stageInfo',false);setupSkills()
   $('speed').textContent=speed+'×';$('speed').classList.toggle('active',speed===2)
   resize();pause(restore);Sounds.play('build')
   if(prior&&!restore)checkpoint(true)
   if(g.picks)draft(g.picks)
-  if(claimed==='readonly')notify('本局不能保存续玩进度，旧存档已保留',2.6)
+  if(claimed==='readonly'||saving==='readonly')notify('暂时无法保存，已有断点不会被覆盖',3.5)
+  else if(saving==='stale')notify('另一窗口已接管续玩，本局不覆盖它的进度',3.5)
   else if(restore&&!g.picks)notify('已回到原来的棋盘，点「继续」开战',2.3)
   else if(g.train&&i===10&&!save.best[i].stars)notify('车载瓶子炮已就位　每波可免费换站一次',2.4)
   else if(g.mode==='classic'&&i!==0&&!save.honors[i].task)notify('挑战 · '+Orchard.missions[i][1],1.9)
 }
 function event(type,p,data){
   if(LittleLi.react(g,type,p)==='thanks')Sounds.play('thanks')
-  if(['income','wave','build','free','depart','arrive','repair','couple','prime','sever','rebound','derail','rush'].includes(type))deferSave()
+  if(['income','wave','build','free','depart','arrive','repair','couple','prime','sever','rebound','derail','rush','rope','refill','chime','encore','recoverBell','theft'].includes(type))deferSave()
   if(type==='seen'){book.meet(p.boss||p.kind);return}
   if(type==='draft'){draft(data);return}
   if(type==='record'){book.best(data);return}
@@ -5938,20 +7343,26 @@ function event(type,p,data){
   }
   if(type==='won'||type==='lost'){
     requestedSave=false
-    if(vault.commit(g,speed,true)==='readonly')saving='readonly'
+    // A victory must not cost the last valid checkpoint if a progress
+    // ledger was unreadable, full or blocked by a storage policy.
     if(type==='won'&&g.mode==='classic'){
       syncProgress()
-      const owned=Journal.eligible(save),endlessWasOpen=gardenOpen()
+      const owned=Journal.eligible(save),endlessWasOpen=gardenOpen(),pastureWasOpen=save.open>=15
       book.arrive()
-      award(selected,data,g.stats.bossKills>0,Orchard.objective(g).met)
+      unsavedWin=!award(selected,data,g.stats.bossKills>0,Orchard.objective(g).met)
       const unlocked=Journal.eligible(save).map((on,i)=>on&&!owned[i]?Journal.costumes[i]:'').filter(Boolean)
       if(!endlessWasOpen&&gardenOpen())unlocked.push('无尽守卫','星灯山城')
+      if(!pastureWasOpen&&save.open>=15)unlocked.push('风铃牧场')
       if(unlocked.length)discovery='新解锁　'+unlocked.join(' · ')
     }
+    if(!unsavedWin&&vault.commit(g,speed,true)==='readonly')saving='readonly'
     victoryTime=clock;Sounds.play(type)
     if(type==='won'&&selected===14&&!g.endless)Sounds.play('journey')
+    if(type==='won'&&selected===19)Sounds.play('sunset')
     result(type==='won');return
   }
+  if(type==='refill')notify(g.wave===3?'捡到牛仔套索啦！这次练习免费':'一根新套索已经备好',1.6)
+  if(type==='rope'||type==='chime'||type==='encore'||type==='theft'||type==='recoverBell')display('notice',false)
   if(type==='crown')notify('击退'+Orchard.bosses[data][0]+'！'+(g.mode==='classic'?'通关可得守护章':'守住这波！'))
   if(type==='cancelCall')notify('打断成功！松果援军没来得及出发')
   if(type==='depart'||type==='prime')display('notice',false)
@@ -5964,25 +7375,25 @@ function event(type,p,data){
   if(type==='gift')notify('开出免费 Lv.2 '+towers[p.type].name+'！')
   if(type==='wave'&&g.map.waves[data-1].kinds.includes('b')){
     const id=g.map.waves[data-1].boss||g.map.boss
-    notify(Orchard.bosses[id][0]+'来了！'+({mole:'先打两节补给车厢',pine:'吹哨时点它集火',crab:'点破泡泡救出塔',snow:'破甲后会召唤雪团',stag:'点它集中火力'})[id])
+    notify(Orchard.bosses[id][0]+'来了！'+({bull:'等铜铃挂上牛角再出手',mole:'先打两节补给车厢',pine:'吹哨时点它集火',crab:'点破泡泡救出塔',snow:'破甲后会召唤雪团',stag:'点它集中火力'})[id])
   }
   if(type==='build'&&dist(p,g.map.path.at(-1))<2.6)g.cheer=g.time
   if(type==='bubble'||type==='brace'||type==='warn'||type==='whistle')display('notice',false)
   if(type==='income'||type==='bonus')Sounds.play('coin')
   if(p){
-    const life={prime:.42,rebound:1.15,arrive:.62,repair:.9,light:.86,blast:.44,couple:.6,sever:.75,derail:1.25,crown:1.45,whistle:.54,cancelCall:.97,frost:.47,reflect:.85,thaw:.55,stagger:.95,freeze:.58,combo:.75,slice:.21,jump:.39,free:.44,block:.55,shatter:.58,meteor:.52,rush:.82,summon:.77,heal:.65,hit:.24,ring:.41,ice:.33,boom:.36,coin:.81,gift:1.1,pop:.62,bite:.72,build:.5}[type]
+    const life={theft:1.13,recoverBell:1.2,chime:.78,encore:.93,unroll:.54,needles:.42,blaze:.41,prime:.42,rebound:1.15,arrive:.62,repair:.9,light:.86,blast:.44,couple:.6,sever:.75,derail:1.25,crown:1.45,whistle:.54,cancelCall:.97,frost:.47,reflect:.85,thaw:.55,stagger:.95,freeze:.58,combo:.75,slice:.21,jump:.39,free:.44,block:.55,shatter:.58,meteor:.52,rush:.82,summon:.77,heal:.65,hit:.24,ring:.41,ice:.33,boom:.36,coin:.81,gift:1.1,pop:.62,bite:.72,build:.5}[type]
     if(life){
       // A piercing blade can drop half a dozen rewards on the same tile.
       // Keep individual awards in Battle and coalesce only the display.
       const x=Board.X(p),y=Board.Y(p)
-      if(g.train&&(type==='pop'||type==='coin')){
+      if((g.train||g.ranch)&&(type==='pop'||type==='coin')){
         const streak=type==='pop'&&g.combo>=3?g.combo:0
         const prior=events.find(v=>v.payout&&g.time-v.start<v.life&&Math.abs(x-v.x)<110&&Math.abs(y-v.y)<48)
         if(prior){
           prior.data+=data;prior.start=g.time
           prior.streak=Math.max(prior.streak,streak)
         }else events.push({type,x,y,life,start:g.time,wallet,data,payout:true,streak})
-      }else if(!g.train||type!=='combo')events.push({type,x,y,data,life,start:g.time,wallet})
+      }else if(!(g.train||g.ranch)||type!=='combo')events.push({type,x,y,data,life,start:g.time,wallet})
       if(events.length>160)events.splice(0,32)
     }
     if(type!=='hit'&&type!=='gift')Sounds.play(type)
@@ -6001,6 +7412,7 @@ function hud(){
   if(g.paused||choice)lastDraw=0
   if(armed>=0&&g.cash<towers[armed].cost[0])armed=-1
   if(g.family)skills()
+  RanchUI.refresh(g,$('lasso'),choice,pic,view)
   const boss=g.mobs.find(m=>m.boss||m.scout)
   stageInfo(boss)
   adventure.hud(g,view,boss,choice,assistBoss)
@@ -6035,9 +7447,9 @@ function hud(){
         upcoming.textContent=g.endless?'首领波':'最终波'
         upcoming.append(pic(45,46,(x,y)=>Story.boss(preview.boss||g.map.boss,x,y+4,.52)),document.createElement('span'))
       }else{
-        upcoming.textContent=g.train&&g.map.alt?(ready?'待战 · ':'下波 · ')+Rail.direction(g,ready?w:w+1):ready?'待战':'下一波'
+        upcoming.textContent=(g.train||g.ranch)&&g.map.alt?(ready?'待战 · ':'下波 · ')+Rail.direction(g,ready?w:w+1):ready?'待战':'下一波'
         for(const k of preview.kinds){
-          const size=g.train&&g.map.alt?32:preview.kinds.length>=5?34:39
+          const size=(g.train||g.ranch)&&g.map.alt?32:preview.kinds.length>=5?34:39
           upcoming.append(preview.scout&&k==='n'?pic(41,41,(x,y)=>Story.scout(preview.scout,x,y+3,.60)):k==='b'?pic(size,size+2,(x,y)=>Story.boss(preview.boss||g.map.boss,x,y+3,size/79)):avatar(k,size))
         }
       }
@@ -6047,7 +7459,7 @@ function hud(){
     const counter=$('upcoming').lastElementChild,text='场上 '+g.mobs.length+' 只'
     if(counter&&counter.textContent!==text)counter.textContent=text
   }
-  const target=g.focus,t=choice?.tower,alert=battleHint(boss),face=LittleLi.feeling(g).pose
+  const target=g.focus,t=choice?.tower,alert=g.ranch?RanchUI.hint(g,boss):battleHint(boss),face=LittleLi.feeling(g).pose
   let text
   if(choice){
     text=t?towers[t.type].name+' Lv.'+t.level+(t.level<3?'　实线为当前射程，虚线为升级后射程':'　已满级'):'点选建造 · '+towers[choice.preview].name+'　'+towers[choice.preview].desc
@@ -6066,6 +7478,7 @@ function hud(){
   else if(face==='phew')text='<b>好险！</b>　小理子抬帽向你道谢'
   else if(face==='fear')text='<b>只剩 1 点生命</b>　暂停建塔，守住最后一个弯'
   else if(face==='pet')text='<b>收到！</b>　小理子也在为你加油'
+  else if(g.ranch)text=RanchUI.lesson(g,suggestion)
   else if(g.train&&g.map.i===10&&Rail.turn(g)===2&&Rail.advised(g)===1)text='<b>下路来怪</b>　点 B 站，调车去下路'
   else if(g.train&&suggestion&&g.wave<2)text='<b>金星格 · '+towers[suggestion.type].name+'</b>　'+(suggestion.step===0?['小火车已就位，在旁边补一座太阳花','在车上建太阳花，再清理断轨','车上建风扇，迎着长队穿透','毒菇削甲，换站支援双路','车上建毒菇，削弱站长的护甲'][g.map.i-10]:towers[suggestion.type].desc)
   else if(g.train)text=trainTip()
@@ -6189,6 +7602,15 @@ function tap(x,y){
     if(g.train.left||i!==g.train.at)return dispatch(i)
   }
   const mobPoint={x:u-.5,y:v-.5}
+  if(g.ranch?.stolen&&armed<0){
+    const bull=g.mobs.find(m=>m.boss==='bull')
+    // The bell hangs to the right of the bull. Include the bright rim over
+    // the road, without taking away build or upgrade taps on the next tile.
+    const horn=bull&&!o&&g.map.road.has(Orchard.key(p.x,p.y))&&Math.hypot(mobPoint.x-bull.x-.55,mobPoint.y-bull.y+.14)<.41
+    if(horn||bull&&Math.abs(mobPoint.x-bull.x)<.61&&mobPoint.y-bull.y>=-.61&&mobPoint.y-bull.y<.38&&(!o||dist(mobPoint,bull)<.55)){
+      g.target(bull);Sounds.play('tap');hud();deferSave();return
+    }
+  }
   let hit=null,best=Infinity
   if(g.map.road.has(Orchard.key(p.x,p.y)))for(const m of g.mobs){
     const d=dist(m,mobPoint),radius=m.boss||m.scout ? .59 : .47
@@ -6225,7 +7647,7 @@ $('stage').onpointerup=e=>{
     const [u,v]=Scenery.buddies[world]
     if(Math.hypot((x-u)/95,(y-v)/79)<1){
       mapPet=clock+.98;Sounds.play('pet')
-      notify(['小理子扶了扶帽子，出发去森林露营！','小理子捡到一枚会唱歌的贝壳。','小理子想和你一起看极光。','车票藏在帽檐里。下一站，星灯山城！'][world],1.9)
+      notify(['小理子扶了扶帽子，出发去森林露营！','小理子捡到一枚会唱歌的贝壳。','小理子想和你一起看极光。','车票藏在帽檐里。下一站，星灯山城！','风从峡谷吹来，小理子悄悄练起了套索。'][world],1.9)
     }
     return
   }
@@ -6284,7 +7706,12 @@ function stageInfo(b){
     const shell=b.shell>0,charge=b.charge>0
     let tag=b.scout?'先锋':'首领',fraction=b.hp/b.max,label='生命'
     kind='boss'
-    if(b.boss==='mole'){
+    if(b.boss==='bull'){
+      if(b.horn>0){kind='supply';tag='夺铃';label='牛角耐久';fraction=b.horn/Math.ceil(.095*b.max)}
+      else if(b.stunned>time){kind='stun';tag='眩晕'}
+      else if(b.phase===3){kind='charge';tag='冲锋'}
+      else tag=b.phase===1?'装甲':'已夺铃'
+    }else if(b.boss==='mole'){
       tag=['','装甲','补给 × '+(b.drawn-g.train.boxes),'已破盾','冲刺'][b.phase]
       kind=b.phase===2?'supply':b.phase===3?'stun':b.phase===4?'charge':'boss'
     }else if(b.calling){kind='charge';tag='吹哨中'}
@@ -6301,8 +7728,10 @@ function stageInfo(b){
     else if(b.phase===3||b.phase===2&&b.boss==='pine')tag='加速中'
     const value=Math.min(100,Math.ceil(100*fraction))
     const name=Orchard.scouts[b.scout]||Orchard.bosses[b.boss][0]
-    const short=view.wings&&view.rail<385?({mole:'鼹鼠站长',snow:'雪团王',crab:'寄居蟹',pine:'松果王'})[b.boss]||name:name
+    const short=view.wings&&view.rail<385?({bull:'野牛王',mole:'鼹鼠站长',snow:'雪团王',crab:'寄居蟹',pine:'松果王'})[b.boss]||name:name
     html='<span>'+tag+'</span><b>'+short+'</b><div class="hpbar" role="meter" aria-label="'+name+label+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+value+'"><i style="width:'+value+'%"></i></div>'
+  }else if(g.ranch){
+    html=RanchUI.meter(g);kind='bell'
   }else if(g.train){
     const q=g.train,lane=Rail.direction(g)
     const extra=q.left?'行驶中':q.boost>time?'加速 '+Math.ceil(q.boost-time)+' 秒':q.used>=Rail.turn(g)?'已调车':lane?lane+'来怪':Rail.blocked(g,2)?'C 站待修':'可调车'
@@ -6395,7 +7824,7 @@ function modal(name,title,html){
   if(g&&name!=='result')pause(true)
   display('veil',true);display('panel',true)
   $('map').inert=true;$('play').inert=true
-  if(name!=='travel'&&name!=='quests')showArt(name==='tickets'?14:g?.map.i??selected,name==='result'?g.status:name,g?.mode||book.mode)
+  if(name!=='travel'&&name!=='quests')showArt(name==='tickets'?14:name==='pastureBook'?19:g?.map.i??selected,name==='result'?g.status:name,g?.mode||book.mode)
   $('panel').className=name
   $('panel').setAttribute('aria-label',title)
   $('panel').innerHTML='<h2>'+title+'</h2>'+html
@@ -6417,7 +7846,7 @@ function releaseModal(){
   display('veil',false);display('panel',false);display('vignette',false);illustration=null
 }
 function railBook(){
-  const count=save.best.slice(10).filter(v=>v.stars).length
+  const count=save.best.slice(10,15).filter(v=>v.stars).length
   modal('tickets','星灯小火车 · 列车手册','<div id="railManual"></div><p>经典第 10 关通关后出发，每过一关盖一枚车票印章。已集齐 <b>'+count+' / 5</b> 枚。</p><div class="row books"><button class="nav" id="backBook">炮塔与玩法</button><button class="honey" id="gotIt">知道了</button></div>')
   const rows=[
     ['车上也能建塔','点小火车任选一种炮塔。始发站先借你一座瓶子炮，卖塔只退实付的八成。',(x,y)=>RailArt.engine(x,y,1.05,.35)],
@@ -6435,10 +7864,11 @@ function railBook(){
   }
   $('backBook').onclick=guide;$('gotIt').onclick=closeModal
 }
-$('pass').onclick=railBook
+function ranchBook(){RanchUI.handbook({$,modal,guide,closeModal,pic,save})}
+$('pass').onclick=()=>world===4?ranchBook():railBook()
 function guide(){
-  modal('guide','守卫图鉴','<p>点空地建塔，点塔升级或按实付金额的 80% 出售。点怪物或障碍物集火，再点取消。<br>清障能拿金币、腾位置。<b>宝箱</b>有机会开出免费二级塔。暂停也能建塔。</p><div class="guide-grid"></div><p>剩 8 点生命得三星，5 点得两星，保护小理子通关得一星。<br>经典通关后，满血得<b>黄金牛仔帽</b>，全清得<b>探险收藏家</b>，击退首领得<b>小理子守护者</b>。</p><div class="row books"><button class="nav" id="monsterBook">怪物手册</button><button class="nav" id="railBook">列车手册</button><button class="nav" id="inSettings">座舱设置</button></div>')
-  $('railBook').onclick=railBook;$('monsterBook').onclick=book.collection;$('inSettings').onclick=book.preferences
+  modal('guide','守卫图鉴','<p>点空地建塔，点塔升级或按实付金额的 80% 出售。点怪物或障碍物集火，再点取消。<br>清障能拿金币、腾位置。<b>宝箱</b>有机会开出免费二级塔。暂停也能建塔。</p><div class="guide-grid"></div><p>剩 8 点生命得三星，5 点得两星，保护小理子通关得一星。<br>经典通关后，满血得<b>黄金牛仔帽</b>，全清得<b>探险收藏家</b>，击退首领得<b>小理子守护者</b>。</p><div class="row books"><button class="nav" id="monsterBook">怪物手册</button><button class="nav" id="railBook">列车手册</button><button class="nav" id="ranchBook">牧场手册</button><button class="nav" id="inSettings">座舱设置</button></div>')
+  $('railBook').onclick=railBook;$('ranchBook').onclick=ranchBook;$('monsterBook').onclick=book.collection;$('inSettings').onclick=book.preferences
   towers.forEach((d,i)=>{
     const v=document.createElement('div')
     v.innerHTML='<div><b>'+['露营汽水炮','冰箱雪花塔','清凉风扇塔','星光露营灯','森林蘑菇塔','超充能量炮'][i]+'　'+d.cost[0]+' 金币</b><small>'+d.name+' · '+(i===5?'引爆减速目标，冰爆 +35%':d.desc)+'</small></div>'
@@ -6488,6 +7918,11 @@ function highlight(){
     case 12:return '车载风刃连穿 '+g.train.pierce+' 个目标'
     case 13:return '车载塔支援上下路 '+g.train.hits.join(' / ')+' 只'
     case 14:return '击破补给车厢 '+g.train.boxes+' / 2'
+    case 15:return '套索拦下 '+g.ranch.roped+' 只'
+    case 16:return '回响 '+g.ranch.echoes+' 次，风铃加射 '+g.ranch.bursts+' 发'
+    case 17:return '风刃连穿 '+g.stats.pierce+' 个目标'
+    case 18:return '回响 '+g.ranch.echoes+' 次，风铃加射 '+g.ranch.bursts+' 发'
+    case 19:return g.ranch.recovered?'已夺回星铃':'风铃加射 '+g.ranch.bursts+' 发'
     case 9:return h.finalStop?'成功打断雪团王冲刺':h.stops?'打断先锋冲刺 '+h.stops+' 次':'冰爆 '+g.stats.frost+' 次'
     default:return ''
   }
@@ -6503,14 +7938,14 @@ function result(won){
   const medals='<div class="row seals">'+[
     [r.gold,'黄金牛仔帽','满血'],[r.clear,'探险收藏家','剩 '+g.items.length+' 件'],[!!g.stats.bossKills,'小理子守护者','击退首领']
   ].map(([on,name,cue])=>'<div class="badge '+(on?'':'off')+'"><span>'+name+'<small>'+(on?'已获得':cue)+'</small></span></div>').join('')+'</div>'
-  modal('result',g.endless?'永夜花园 · 守住 '+g.cleared+' 波':won?selected===14?'星灯小火车到站啦！':selected===9?'极光下的胜利！':'守卫成功！':'小理子需要支援',
-    '<div id="laurel"></div>'+(won&&selected===14&&!extra?'<p class="farewell">谢谢你，陪小理子走完了 15 站。</p>':'')+'<p>'+(g.endless?'':'第 '+num(selected)+' 关　')+g.map.name+'　·　剩余生命 '+g.hp+' / 10</p>'+
+  modal('result',g.endless?'永夜花园 · 守住 '+g.cleared+' 波':won?selected===19?'牧场的铃又响了！':selected===14?'星灯小火车到站啦！':selected===9?'极光下的胜利！':'守卫成功！':'小理子需要支援',
+    '<div id="laurel"></div>'+(won&&selected===19&&!extra?'<p class="farewell">谢谢你，教会了我勇敢。</p>':won&&selected===14&&!extra?'<p class="farewell">谢谢你，陪小理子走完了 15 站。</p>':'')+'<p>'+(g.endless?'':'第 '+num(selected)+' 关　')+g.map.name+'　·　剩余生命 '+g.hp+' / 10</p>'+
     '<p class="result-stat">击退 '+g.kills+' 只　·　最高 '+g.bestCombo+' 连击'+(g.endless?'　·　最佳 '+book.record+' 波':detail?'　·　<b>'+detail+'</b>':'')+'</p>'+
     (extra?'<p>'+book.name+' · '+(g.endless?'每十波可以再选一份祝福。':'经典关卡的星级和勋章保持不变。')+'</p>':won?medals+mission:'')+
     (advice&&(!won||g.stats.escaped)?'<p class="advice">'+advice+'</p>':'')+
     (discovery?'<p class="award">'+discovery.trim()+'</p>':'')+
-    (unavailable?'<p>本次进度仅保留在当前页面</p>':'')+
-    '<div class="row buttons"><button class="nav" id="home">选关</button><button class="'+(advance?'nav':'honey')+'" id="again">再来一次</button>'+(advance?'<button id="advance" class="honey">'+(selected===9?'去始发站':'下一关')+' '+icon('right')+'</button>':'')+'</div>')
+    (unsavedWin?'<p>'+(hasRun?'成绩未能保存，已保留上次断点':'成绩只在本页有效，请检查存储空间')+'</p>':unavailable?'<p>本次进度仅保留在当前页面</p>':'')+
+    '<div class="row buttons"><button class="nav" id="home">选关</button><button class="'+(advance?'nav':'honey')+'" id="again">再来一次</button>'+(advance?'<button id="advance" class="honey">'+(selected===14?'去牧场':selected===9?'去始发站':'下一关')+' '+icon('right')+'</button>':'')+'</div>')
   $('laurel').append(pic(415,181,()=>{}))
   laurels()
   if(won&&!extra){
@@ -6538,7 +7973,8 @@ function laurels(){
       Art.end()
     }
   }
-  if(won&&selected===14&&!g.endless)RailArt.parade(x,y+24,u,book.outfit,g.result.gold,book.settings.soft)
+  if(won&&selected===19&&!g.endless)RanchArt.parade(x,y+29,u,book.outfit,g.result.gold,book.settings.soft,1.04)
+  else if(won&&selected===14&&!g.endless)RailArt.parade(x,y+24,u,book.outfit,g.result.gold,book.settings.soft)
   else if(won)LittleLi.ceremony(x,y+20,151,u,book.outfit,g.result.gold,book.settings.soft)
   else LittleLi.draw(x,y+10,174,u,'lost',book.outfit,{life:0,soft:book.settings.soft})
   if(!g.endless)for(let i=-1;i<=1;i++){
@@ -6557,7 +7993,13 @@ function frame(now){
   budget(dt,active)
   if(active){
     bank+=dt*speed
-    while(bank>=step&&g.status==='play'&&!g.picks&&!g.paused){bank-=step;g.tick()}
+    while(bank>=step&&g.status==='play'&&!g.picks&&!g.paused){
+      bank-=step;g.tick()
+      if(g.ranch&&RanchUI.guide(g)&&!save.best[15].stars){
+        g.ranch.guided=true
+        display('notice',false);armed=-1;pause(true)
+      }
+    }
     events=events.filter(v=>v.start+v.life>g.time)
     hud()
   }else bank=0
@@ -6591,6 +8033,13 @@ document.addEventListener('fullscreenchange',()=>{$('full').innerHTML=icon(docum
 $('quests').onclick=()=>adventure.quests(world)
 $('challenge').onclick=$('waves').onclick=preview
 $('speed').onclick=()=>{speed=3-speed;$('speed').textContent=speed+'×';$('speed').classList.toggle('active',speed===2);deferSave()}
+$('lasso').onclick=()=>{
+  if(!g?.ranch||choice||dialog||$('lasso').disabled)return
+  if(!g.lasso())return
+  armed=-1;display('notice',false)
+  if(g.paused)Sounds.play('tap')
+  hud();deferSave()
+}
 $('pause').onclick=()=>{hideWheel();pause(!g.paused)}
 $('early').onclick=()=>{if(choice||g.paused)return;g.early();hud()}
 $('veil').onclick=closeModal

@@ -94,7 +94,7 @@ window.BOX_CATALOG = [
     "players": "1–2 人",
     "tags": [
       "亲子同屏",
-      "15 关",
+      "20 关",
       "无尽挑战"
     ],
     "accentColor": "#FFBE52",
