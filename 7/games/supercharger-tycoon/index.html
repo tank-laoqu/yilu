@@ -277,6 +277,61 @@ h2{font-size:32px;line-height:44px;font-weight:700;letter-spacing:1px}
 .catalog .actions button{font-size:19px}
 .catalog [data-action="angles"]{min-width:215px}
 
+#queueWing,#statusWing,.baymeter{display:none}
+#stage.pan{overflow:visible;--pad:min(calc(var(--wing)*.061),54px);--panel:linear-gradient(153deg,#152f42,#091729 77%);--space:clamp(15px,calc(var(--wing)*.034),24px)}
+#stage.pan::before{content:'';position:absolute;inset:0 calc(-1 * var(--wing));background:linear-gradient(105deg,#0d293b,#18273b 55%,#0c2330);z-index:-1}
+.pan #overlay{left:calc(-1 * var(--wing));width:calc(1280px + var(--wing)*2)}
+.pan #queueWing,.pan #lounge{width:var(--wing);height:720px;padding:26px var(--pad);position:absolute;top:0;background:var(--panel);border-inline:1px solid #85c8dc4a}
+.pan #queueWing{display:block;left:calc(-1 * var(--wing))}
+.pan #lounge{left:1280px;display:flex;flex-direction:column}
+.pan #statusWing{display:block}
+.wingTitle{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:28px;font-weight:740;color:#eff8ff;letter-spacing:1px}
+.wingTitle small{font-size:18px;font-weight:550;color:#81f1d8;letter-spacing:0}
+.queueTip{font-size:17px;color:#a7bfd1;line-height:28px;margin:5px 0 15px}
+#queueCards{display:grid;gap:11px}
+#queueCards .hot{position:relative;display:grid;text-align:left;grid-template-columns:7% 28% 1fr auto;grid-template-rows:1fr 1fr;align-items:center;gap:0 3%;height:105px;padding:9px 4%;background:linear-gradient(119deg,#284258,#182c41);border:1px solid #afddff38;border-radius:19px;color:#eff6ff;overflow:hidden}
+#queueCards .hot[aria-pressed=true]{background:linear-gradient(120deg,#205c60,#134447);border-color:#6bf5ce;box-shadow:inset 0 0 0 1px #6bf5ce}
+#queueCards .hot[disabled]{opacity:.56;color:#b3ccdf;background:#071b2c75}
+#queueCards .hot em{grid-area:1/1/3/2;font:600 18px system-ui;color:#8caabb}
+#queueCards .hot canvas{grid-area:1/2/3/3;width:100%;height:auto;max-height:92px;object-fit:contain}
+#queueCards .hot b{grid-area:1/3/2/4;font-size:clamp(16px,calc(var(--wing)*.038),22px);align-self:end;white-space:nowrap}
+#queueCards .hot label{grid-area:2/3/3/5;color:#aecadc;font-size:17px;cursor:inherit;white-space:nowrap;pointer-events:none}
+#queueCards .hot strong{grid-area:1/4/2/5;font-size:21px;color:#80f1d1;align-self:end}
+#queueCards .hot u{grid-area:2/3/3/5;align-self:end;border-radius:3px;height:4px;background:#6be8c9;transform-origin:left}
+#queueCards .hot.urgent u{background:#ff996d}
+#queueCards .hot.urgent label{color:#ffc499}
+.pan .baymeter{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0 24px}
+.baymeter div{display:flex;justify-content:space-between;align-items:center;color:#7feccd;height:49px;border-radius:12px;border:1px solid #6edac445;background:#16444468;font-size:17px;font-weight:600;padding:0 10%}
+.baymeter b{font-weight:600;color:#c9e2ee}
+.baymeter div[data-type=off]{color:#94aab9;background:#23334466;border-color:#95aabc33}
+.baymeter div[data-type=busy]{color:#ffdb8d;background:#52432d85;border-color:#ffc45055}
+.wingNumbers{display:flex;justify-content:space-between;margin-top:19px}
+.wingNumbers span{font-size:16px;color:#afc8d7;display:grid;gap:4px}
+.wingNumbers b{font-size:26px;color:#f4f7ff;font-weight:630}
+.pan .loungeTitle{border-top:1px solid var(--line);padding:22px 0 0;height:52px;font-size:25px}
+.pan #request{font-size:18px;margin:7px 0 16px}
+.pan #services{gap:11px}.pan #services button{height:72px;font-size:22px;padding:0 24px}.pan #services i{font-size:29px}.pan #services span{font-size:20px}
+.pan #broadcast{margin-top:21px;padding:16px 0 0}.pan #broadcast strong{font-size:20px}.pan #broadcast p{font-size:18px;line-height:1.4}
+.pan #play:not([hidden])::before{content:"";position:absolute;top:0;right:0;width:215px;height:100%;background:linear-gradient(90deg,#10253800,#0d203551);pointer-events:none}
+.pan #menu::before{content:'';position:absolute;inset:0 calc(-1 * var(--wing));background:linear-gradient(90deg,#061928bd,#12304c77 30%,#00162f55 64%,#081721ce),url('cover-wide.webp') center 53%/cover;filter:blur(24px);z-index:-1}
+.pan #menu .homeTools{right:calc(0px - var(--wing) + 40px)}
+.pan #menu{overflow:visible}
+.pan .wingNumbers{margin-top:12px}
+.pan .baymeter{margin:14px 0 16px;gap:8px}
+.pan .baymeter div{height:45px}
+.pan .loungeTitle{height:42px;padding-top:14px}
+.pan #request{margin:5px 0 12px}
+.pan #services button{height:67px}
+.pan #broadcast{margin-top:14px;padding-top:11px}
+.pan #menu{background:transparent}
+.pan #menu .panorama{mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent)}
+.pan #menu::after{inset:0 calc(-1 * var(--wing));background:linear-gradient(to right,#071a2acf,#0e243366 20%,transparent 39%,transparent 60%,#09213a99 81%,#081826d4),linear-gradient(transparent 64%,#071726aa)}
+.pan .hero{left:calc(-1 * var(--wing));right:calc(-1 * var(--wing));top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-right:calc(1280px + var(--wing));gap:18px;pointer-events:none}
+.pan .hero h1{font-size:clamp(48px,calc(var(--wing)*.106),82px)}
+.pan .hero .identity{gap:clamp(8px,calc(var(--wing)*.023),20px);font-size:clamp(15px,calc(var(--wing)*.033),23px)}
+.pan .hero nav{top:0;bottom:0;width:var(--wing);flex-direction:column-reverse;justify-content:center;gap:24px}
+.pan .hero nav button{width:75%;max-width:376px;height:90px;border-radius:24px;font-size:24px;pointer-events:auto}
+.pan .hero nav .primary{height:101px;font-size:30px}
 </style>
 </head>
 <body>
@@ -328,7 +383,14 @@ h2{font-size:32px;line-height:44px;font-weight:700;letter-spacing:1px}
     <div id="lots" aria-label="充电车位"></div>
     <div id="lineup" aria-label="入站排队道"></div>
     <div id="hint" hidden></div>
-    <aside id="lounge">
+    <aside id="queueWing" aria-label="候车调度">
+ <div class="wingTitle">等候车辆<small id="activeLine"></small></div>
+ <p class="queueTip">先选车辆，再点中间的空车位</p>
+ <div id="queueCards"></div></aside>
+ <aside id="lounge">
+ <section id="statusWing"><div class="wingTitle">车站概况<small id="openLots"></small></div>
+ <div class="wingNumbers"><span>今日收入<b id="sales"></b></span><span>已服务<b id="doneCount"></b></span><span>已流失<b id="lostCount"></b></span></div>
+ <div class="baymeter" id="bayIcons"></div></section>
       <div class="loungeTitle"><b>休息区</b><span id="level">Lv.1</span></div>
       <p id="request">按需求补给，恢复耐心</p>
       <div id="services">
@@ -6382,9 +6444,61 @@ const Panels = (() => {
     ui.saved = game.day ? game.day.time : 0;
     ui.dirty = false;
   }
-  function sizes() {
+  const queueCards = Station.lanes.map((lane,i)=>{
+ const node=document.createElement('button');
+ node.type='button';node.className='hot';node.dataset.queue=i;
+ node.innerHTML='<em>'+Station.pad(i+1)+'</em><canvas width="290" height="184" aria-hidden="true"></canvas><b></b><strong></strong><label></label><u></u>';
+ $('queueCards').append(node);
+ return {node,cv:node.querySelector('canvas'),title:node.querySelector('b'),battery:node.querySelector('strong'),hint:node.querySelector('label'),bar:node.querySelector('u')};
+});
+const bayIcons=Station.bays.map((_,i)=>{
+ const cell=document.createElement('div');cell.innerHTML='<b>'+Station.pad(i+1)+'</b><span></span>';
+ $('bayIcons').appendChild(cell);return cell
+});
+let lastWingTick=-Infinity,lastChoice=null,wideStation=false;
+function stationWings(){
+ if(!wideStation||!game.day)return;
+ const day=game.day,keys=day.cars.length+'-'+ui.selected+'-'+day.served+'-'+game.earnings+'-'+day.cars.map(v=>v.state+v.need).join(',');
+ if(lastChoice===keys&&day.time>=lastWingTick&&day.time-lastWingTick<.16)return;
+ lastChoice=keys;lastWingTick=day.time;
+ text($('activeLine'),game.waiting.length+' / 5');
+ const open=game.profile.bays.filter((t,i)=>t&&!game.bay(i)).length;
+ text($('openLots'),open+' 个空位');text($('sales'),Station.money(game.earnings));text($('doneCount'),day.served+' 辆');text($('lostCount'),day.lost+' 辆');
+ for(const [i,cell] of bayIcons.entries()){
+   const tier=game.profile.bays[i],car=game.bay(i);
+   attr(cell,'data-type',!tier?'off':car?'busy':'free');
+   text(cell.lastChild,!tier?'未建':!car?tier+'C':car.fault?'检修':car.state==='blocked'?'挪车':car.state==='ready'?'结算':Math.floor(car.soc)+'%');
+ }
+ for(const [i,row] of queueCards.entries()){
+   const car=game.lane(i),available=car?.state==='wait',vehicle=car&&Station.vehicles[car.type];
+   const {node,cv,title,battery,hint,bar}=row;
+   toggle(node,'disabled',!available);attr(node,'data-car',available?car.id:'');
+   attr(node,'aria-pressed',!!available&&ui.selected===car.id);
+   const mark=car?car.type+'-'+car.color:'empty';
+   if(cv.dataset.mark!==mark){
+     cv.dataset.mark=mark;
+     onCanvas(cv,()=>{
+        c.clearRect(0,0,cv.width,cv.height);
+        if(car)Cars.draw({type:car.type,color:car.color},{x:141,y:118,yaw:.36,mode:'preview',speed:0},0,0,1,.98)
+     });
+   }
+   const pct=available?Math.max(0,Math.min(1,car.patience/car.max)):0;
+   text(title,vehicle?vehicle.name:'等候入站');
+   text(battery,available&&car.type!=='fuel'?Math.floor(car.soc)+'%':'');
+   const exp=car?.need>=0?Station.supplies[car.need]:'';
+   const kind=vehicle?.liEV?'可用 5C':car?.type==='fuel'?'引导离站':'共享位';
+   text(hint,!car?'空车道':!available?car.state==='arrive'?'正在驶入':car.state==='inbound'?'正在入位':'正在离开':kind+(exp?' · '+exp:'')+' · '+Math.ceil(car.patience)+' 秒');
+   node.classList.toggle('urgent',available&&pct<.3);bar.style.transform='scaleX('+pct+')'
+ }
+}
+
+function sizes() {
     const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
     $('stage').style.setProperty('--scale', String(scale));
+  wideStation=innerWidth/innerHeight>=2.75;
+  $('stage').classList.toggle('pan',wideStation);
+  $('stage').style.setProperty('--wing',Math.max(0,(innerWidth/scale-1280)/2)+'px');
+  lastChoice=null;stationWings();
     view.size(scale * (window.devicePixelRatio || 1));
     if (!$('menu').hidden) view.home();
     else if (game.day) view.draw(game, ui);
@@ -6543,6 +6657,7 @@ const Panels = (() => {
     return ['今日收入', Station.money(game.earnings) + ' 金币 · 流失 ' + d.lost + ' 辆', ''];
   }
   function hud() {
+    stationWings();
     const d = game.day,
       p = game.profile;
     text($('dayNumber'), '第 ' + d.day + ' 天');
@@ -6918,7 +7033,7 @@ const Panels = (() => {
   document.addEventListener(
     'touchmove',
     (e) => {
-      if (e.touches.length > 1) e.preventDefault();
+      if (e.touches.length === 2) e.preventDefault();
     },
     { passive: false }
   );

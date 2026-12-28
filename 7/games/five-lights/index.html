@@ -385,7 +385,7 @@ if (window.parent !== window) {
 </div>
 <nav aria-label="游戏控制">
 <button id="mode" class="glass"><span id="modeIcon"></span><span id="modeName">同屏双人</span><svg class="ico mini"><use href="#i-arrow"/></svg></button>
-<button type="button" class="glass boxBack" data-box-exit aria-label="返回大厅"><span>‹ 返回大厅</span></button><button id="twins" class="glass" aria-label="双屏联机"><svg class="ico"><use href="#i-pair"/></svg><span id="twinsName">双屏联机</span></button>
+<button type="button" class="glass boxBack" data-box-exit aria-label="返回大厅"><span>‹ 返回大厅</span></button>
 <button id="inspect" class="glass" aria-label="车机检测"><svg class="ico"><use href="#i-check"/></svg><span>检测</span></button>
 <button id="audio" class="glass square" aria-label="打开音效"></button>
 <button id="full" class="glass square" aria-label="进入全屏"></button>
@@ -418,7 +418,7 @@ const icon=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const now=()=>performance.now();
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const stamp=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
-const labels={auto:'自动适配',solo:'单人练习',match:'同屏双人',pair:'双屏预览',host:'双屏中控',guest:'双屏副驾'};
+const labels={auto:'自动适配',solo:'单人练习',match:'同屏双人'};
 const slot=['中控','副驾'];
 const preview=false;
 const carBuild='0.2';
@@ -427,9 +427,9 @@ const fullPossible=()=>!!((document.documentElement.requestFullscreen&&document.
 let fullStatus='',audioCtx=null,soundOn=false,toastTimer=0;
 let mode='auto',layout='',room='',link=null,page='',chosenSide=0,views=[],current=null;
 let paused=false,peerBusy=true,reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const online=()=>layout==='host'||layout==='guest';
-const guest=()=>layout==='guest';
-const live=()=>!online()||(link&&link.locked&&!peerBusy);
+const online=()=>false,guest=()=>false,live=()=>true;
+
+
 const prefix='yilu.five.v1.';
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(prefix+key))??fallback}catch(e){return fallback}};
 const keep=(key,data)=>{try{localStorage.setItem(prefix+key,JSON.stringify(data));return true}catch(e){return false}};
@@ -494,151 +494,6 @@ function copyText(s){
   else backup();
 }
 
-// No intermediary. Both discovery and gameplay travel only over browser-local APIs.
-const CHANNEL='本机频道',STORAGE='共享存储';
-class LocalPipe{
-  constructor(key,receive){
-    this.key=key;this.bc=null;this.canStore=checkStore()==='读写通过';
-    try{
-      this.bc=new BroadcastChannel(key);
-      this.bc.onmessage=e=>receive(e.data,CHANNEL);
-    }catch(e){this.bc=null}
-    this.listener=e=>{
-      if(e.key!==key||!e.newValue)return;
-      let data;
-      try{data=JSON.parse(e.newValue)}catch(err){return}
-      receive(data,STORAGE);
-    };
-    window.addEventListener('storage',this.listener);
-  }
-  get available(){return !!this.bc||this.canStore}
-  send(data,via){
-    if(this.bc&&(!via||via===CHANNEL)){
-      try{this.bc.postMessage(data)}catch(e){this.bc.close();this.bc=null}
-    }
-    if(this.canStore&&(!via||via===STORAGE)){
-      try{
-        localStorage.setItem(this.key,JSON.stringify(data));
-        localStorage.removeItem(this.key);
-      }catch(e){this.canStore=false}
-    }
-  }
-  stop(){
-    if(this.bc)this.bc.close();
-    window.removeEventListener('storage',this.listener);
-  }
-}
-const discoveryKey='yilu.five.direct.v2.lobby';
-class PitLink {
-  constructor(role,code){
-    this.role=role;this.code=code;this.id=stamp();this.key='yilu.five.direct.v2.room.'+code;
-    this.resume=stamp();this.echo='';this.lastGap=null;this.remoteView='';this.born=now();
-    this.target='';this.heard=0;this.lastPing=-1e5;this.lastBeat=-1e5;
-    this.seq=0;this.samples=[];this.locked=false;this.dead=false;this.transport='';
-    this.incoming=new Set();this.results=[];this.batch=0;this.pending=new Map();this.sent=0;
-    this.acks=0;this.peerChecks=0;this.readySince=0;this.timedOut=false;
-    this.bus=new LocalPipe(this.key,(data,via)=>this.rx(data,via));
-    if(role==='host'){
-      this.lobby=new LocalPipe(discoveryKey,(data,via)=>{
-        if(this.dead||this.target||this.locked||document.hidden||!data||data.type!=='discover'||typeof data.id!=='string')return;
-        this.lobby.send({type:'offer',to:data.id,code:this.code,from:this.id},via);
-      });
-    }
-    this.task=setInterval(()=>this.tick(),140);
-    this.tick();
-  }
-  get available(){return this.bus.available}
-  get offset(){
-    const sorted=this.samples.slice().sort((a,b)=>a.rtt-b.rtt).slice(0,Math.min(3,this.samples.length));
-    if(!sorted.length)return 0;
-    return sorted.map(x=>x.offset).sort((a,b)=>a-b)[Math.floor(sorted.length/2)];
-  }
-  get rtt(){return this.samples.length?this.samples[this.samples.length-1].rtt:null}
-  get med(){const a=this.samples.map(x=>x.rtt).sort((a,b)=>a-b);return a.length?a[Math.floor(a.length/2)]:null}
-  tx(type,body={},force){
-    if(this.dead)return;
-    const packet={v:1,id:this.id,no:++this.seq,to:this.target,role:this.role,code:this.code,type,body};
-    // Only the guest initiates the handshake, avoiding a cross-over where
-    // two screens simultaneously pick different transports. Keep a single
-    // return path for a live connection, including the acknowledgement.
-    let via=force||this.transport;
-    if(!via&&this.bus.bc&&this.bus.canStore)via=now()-this.born<1450||this.sent%2?CHANNEL:STORAGE;
-    this.bus.send(packet,via||null);
-  }
-  rx(p,via){
-    if(this.dead||!p||p.v!==1||p.code!==this.code||p.id===this.id||p.role!==(this.role==='guest'?'host':'guest')||
-      typeof p.id!=='string'||typeof p.body!=='object'||!p.body||!Number.isSafeInteger(p.no)||(p.to&&p.to!==this.id))return;
-    if(this.target&&this.target!==p.id)return;
-    if(this.transport&&this.transport!==via)return;
-    const key=p.id+'.'+p.no;
-    if(this.incoming.has(key))return;
-    this.incoming.add(key);if(this.incoming.size>180)this.incoming.delete(this.incoming.values().next().value);
-    const t=now(),b=p.body;
-    if(p.type==='bye'){if(this.target)this.detach('对方离开了');return}
-    if(!this.target){
-      if(!['ping','pong'].includes(p.type))return;
-      this.target=p.id;this.transport=via;this.handshake=t;this.lastPing=-1e5;this.timedOut=false;paint(true);
-    }
-    this.heard=t;
-    if((p.type==='state'||p.type==='pulse')&&Number.isInteger(b.width)&&Number.isInteger(b.height)&&b.width>0&&b.height>0){
-      this.remoteView=b.width+' × '+b.height;
-    }
-    if(p.type==='ping'){
-      this.tx('pong',{a:b.a,b:t,c:now(),test:b.test},via);
-    }else if(p.type==='pong'){
-      const rtt=t-b.a-(b.c-b.b),offset=(b.b-b.a+b.c-t)/2;
-      if(!Number.isFinite(rtt)||rtt<0||rtt>2400||!Number.isFinite(offset)||!this.pending.has(b.a))return;
-      this.pending.delete(b.a);this.lastReply=t;
-      this.samples.push({rtt,offset});if(this.samples.length>18)this.samples.shift();
-      if(b.test===this.batch&&this.batch)this.results.push(rtt);
-      if(!this.locked&&this.samples.length>=3){
-        this.locked=true;this.readySince=t;this.lastBeat=-1e5;onPairChange(true);this.measure();
-      }
-    }else if(p.type==='flash'){
-      this.peerChecks++;
-      this.tx('flashBack',{n:b.n});
-      if(page==='tools'||(current&&current.phase!=='run'))tip('收到'+(this.role==='host'?'副驾':'中控')+'测试信号',1300);
-    }else if(p.type==='flashBack'){this.acks++;tip('对屏已回执',1300)}
-    else onPairPacket(p.type,b,p.no);
-  }
-  ping(test=0){
-    const a=now();this.lastPing=a;this.sent++;
-    this.pending.set(a,true);if(this.pending.size>20)this.pending.delete(this.pending.keys().next().value);
-    this.tx('ping',{a,test});
-  }
-  measure(){
-    this.results=[];const batch=++this.batch;
-    for(let i=0;i<5;i++)setTimeout(()=>{if(!this.dead&&this.locked&&this.batch===batch)this.ping(batch)},i*155);
-  }
-  tick(){
-    if(this.dead)return;
-    const t=now();
-    if(this.target&&((t-this.heard>3600)||(this.samples.length?t-this.lastReply>4300:t-this.handshake>4000)))this.detach('连接中断，本局作废');
-    if(this.target||this.role==='guest'){
-      if(t-this.lastPing>(this.locked?920:this.target?130:615))this.ping();
-    }
-    if(!this.locked&&!this.timedOut&&t-this.born>8000){this.timedOut=true;paint(true)}
-    if(this.locked&&t-this.lastBeat>580){this.beat();this.lastBeat=t}
-  }
-  beat(){
-    if(this.dead||!this.locked)return;
-    const pausedNow=paused||document.hidden,screenInfo={width:innerWidth,height:innerHeight};
-    if(this.role==='host')this.tx('state',{...screenInfo,game:current,busy:pausedNow,peerBusy,echo:this.echo,ack:accepted});
-    else this.tx('pulse',{...screenInfo,busy:pausedNow,resume:this.resume,seen:current?current.key:''});
-  }
-  detach(reason){
-    this.target='';this.locked=false;this.samples=[];this.transport='';this.pending.clear();
-    this.lastPing=-1e5;this.lastBeat=-1e5;this.results=[];this.batch++;
-    this.resume=stamp();this.echo='';this.born=now();this.timedOut=false;this.remoteView='';this.lastGap=null;this.acks=0;this.peerChecks=0;onPairChange(false,reason);
-  }
-  stop(){
-    this.tx('bye');this.dead=true;clearInterval(this.task);
-    this.bus.stop();if(this.lobby)this.lobby.stop();
-  }
-}
-
-// Only the left peer advances a paired match. Unpaired or preview games use
-// the very same rules. Scores survive an interrupted round, never an unconfirmed hit.
 const stepMs=470,limit=3000,margin=30;
 let version=0,accepted=false,peerOrder=-1,readyAt=0;
 let activeRound='',goLocal=0,firstSignal=0,lit=0,displayed=0,localValue=null,guardEnd=0;
@@ -819,74 +674,6 @@ function raceFrame(t){
     else if(online()&&since>limit+1800&&r.hits[1]===null)cancelRun('未收到对方成绩，本局作废');
   }
 }
-function resumePair(){
-  if(!link)return;
-  // A guest may still have the interrupted round's key. Wait for a fresh
-  // host state that echoes *this* resume before accepting the next press.
-  if(guest()){
-    peerBusy=true;link.resume=stamp();paint(true);
-  }
-  link.beat();
-}
-function onPairChange(connected,why){
-  peerOrder=-1;peerBusy=true;
-  if(!connected){
-    if(current.phase!=='result')cancelRun(why||'对方已离线',false);
-    if(why)tip(why);
-  }
-  paint(true);updateControls();
-}
-function peerState(order,busy){
-  if(order<=peerOrder)return false;
-  peerOrder=order;
-  const changed=peerBusy!==busy;peerBusy=busy;
-  if(changed&&busy&&(current.phase==='run'||current.ready.some(Boolean)&&current.phase==='idle'))cancelRun('另一屏暂停，回到游戏后重新准备',false);
-  if(changed)paint();
-  return true;
-}
-function onPairPacket(type,b,order){
-  if(!link||!link.locked)return;
-  if(guest()&&type==='state'){
-    if(b.echo!==link.resume)return;
-    const r=b.game;
-    if(!r||!['run','idle','result'].includes(r.phase)||!Array.isArray(r.ready)||!Array.isArray(r.wins)||!Array.isArray(r.hits)||!Array.isArray(r.history)||!Number.isFinite(r.serial)||!Number.isFinite(r.round))return;
-    if(!peerState(order,!!b.busy))return;
-    if(paused||document.hidden||peerBusy){if(r.phase==='run')link.tx('cancel',{key:r.key});return}
-    const fresh=r.key!==current.key||r.phase!==current.phase;
-    const ended=r.phase==='result'&&fresh;
-    const altered=fresh||r.serial!==current.serial;
-    current=r;
-    if(r.ready[1]&&r.phase!=='result')ghostReady=false;
-    if(r.phase==='run'){
-      if(!Number.isFinite(r.go)||!Number.isFinite(r.start))return;
-      if(activeRound!==r.key)beginRun();
-      if(b.ack)accepted=true;
-      else if(!displayed)link.tx('ack',{key:r.key});
-      if(r.hits[1]!==null)attempt=null;
-    }else if(fresh){
-      resetTimers();setLamps(0);
-      guardEnd=ended?now()+650:0;
-      if(ended){noteFrameGap(r);fx(r.hits.includes('jump')?'fault':'finish')}
-    }
-    if(altered)paint(true);
-    return;
-  }
-  if(guest())return;
-  if(type==='pulse'){
-    if(!peerState(order,!!b.busy))return;
-    const replied=link.echo===b.resume;
-    link.echo=b.resume;
-    if(!replied||current.phase==='run'&&b.seen===current.key&&!accepted)link.beat();
-  }else if(type==='ack'&&b.key===current.key&&current.phase==='run'){
-    if(!accepted){accepted=true;link.beat()}
-  }else if(type==='ready')prepare(1,b.key);
-  else if(type==='hit'&&b.key===current.key&&!paused&&!peerBusy&&current.phase==='run'&&current.hits[1]===null){
-    if(Number.isFinite(b.frame)&&Math.abs(b.frame)<500)current.frame[1]=b.frame;
-    takeHit(1,b.value);
-  }
-  else if(type==='cancel'&&b.key===current.key&&current.phase!=='result')cancelRun('对屏暂停，重新准备',false);
-  else if(type==='reset'&&b.key===current.key){refreshGame();pushState()}
-}
 
 const laneName=i=>layout==='pair'||online()?slot[i]:i?'右方':'左方';
 const sideName=i=>layout==='solo'?'单人':laneName(i);
@@ -931,6 +718,7 @@ function track(sides,position){
   for(const el of view.pads){
     const i=Number(el.dataset.side);
     const press=e=>{
+      if(e.touches?.length>=3)return;
       if(e.type==='pointerdown'&&e.button!==0)return;
       if(e.cancelable)e.preventDefault();
       handleAction(i,e.timeStamp);
@@ -998,18 +786,10 @@ function paint(force=false){
     const visibleHit=hits[own];
     v.section.dataset.state=phase;
     let head='',info='';
-    const label=solo?'单人练习':pair?'双屏预览':remote?'双屏对战':'先赢两局';
+ const label=solo?'单人练习':'先赢两局';
     v.series.textContent=solo?'练习  '+roundLabel()+'  /  05':(pair||remote?sideName(own)+'   /   ':'')+'第 '+roundLabel()+' 局';
-    if(!canPlay){
-      head=notPaired?(link?.target?'正在校时':'房间 '+room):'对方暂离';
-      info=notPaired?(guest()?'请确认中控已创建相同房间':'副驾点「双屏联机」，加入同号房间'):'另一边回到赛道后即可开始';
-      if(link&&!link.available){
-        head='本机直连不可用';
-        info='当前浏览器未开放通信，可改玩同屏双人';
-      }else if(notPaired&&link?.timedOut&&!link.target){
-        head='房间 '+room;info='暂未收到对屏回执，点下方查看连接';
-      }
-    }else if(result){
+ if(result){
+
       if(solo){
         head=typeof hits[0]==='number'?hits[0]+' 毫秒':bad>=0?'抢跑了':'本次超时';
         if(r.ended)info=valid.length?'五次完成  ·  最快 '+Math.min(...valid)+' 毫秒  ·  平均 '+Math.round(valid.reduce((a,b)=>a+b,0)/valid.length)+' 毫秒':'五次练习结束';
@@ -1063,12 +843,12 @@ function paint(force=false){
   }
   $('summary').hidden=!result||!canPlay;
   $('announce').textContent=views[0].head.textContent;
-  $('notice').textContent=remote?(link?.locked?link.transport+'  ·  '+room+'  ·  已连接':'房间 '+room+'  ·  未连接'):pair?'双屏预览  ·  本页模拟':'仅限驻车体验';
+ $('notice').textContent='';
 }
 function updateControls(){
   $('modeName').textContent=labels[layout]||labels.auto;
-  $('twinsName').textContent=online()?'房间 '+room:'双屏联机';
-  $('twins').classList.toggle('linked',!!link?.locked);
+
+
   $('modeIcon').innerHTML=icon(layout||'auto');
   $('full').innerHTML=icon(fullOn()?'restore':'full');
   $('full').setAttribute('aria-label',fullOn()?'退出全屏':'进入全屏');
@@ -1092,7 +872,7 @@ function monitor(t){
     frameCount=0;fpsStart=t;
   }
   if(page==='tools'&&t-lastReport>240){syncDiagnostics();lastReport=t}
-  if(page==='invite')roomMessage();
+
 }
 function touchBoard(){
   const box=$('scratch'),canvas=$('trace'),ctx=canvas.getContext('2d'),log=meters;
@@ -1142,6 +922,7 @@ function touchBoard(){
     canvas.onlostpointercapture=e=>{log.active.delete(e.pointerId)};
   }else{
     for(const ev of ['touchstart','touchmove','touchend','touchcancel'])canvas.addEventListener(ev,e=>{
+      if(e.touches.length>=3)return;
       e.preventDefault();for(const c of Array.from(e.changedTouches))point(c.clientX,c.clientY,c.identifier,'touch',ev==='touchstart'?'down':ev==='touchend'?'up':ev.substring(5),e.timeStamp);
     },{passive:false});
   }
@@ -1155,10 +936,10 @@ const ms=v=>typeof v==='number'?v.toFixed(1)+' ms':'待测';
 const onlyTouch=()=>Array.from(meters.active.values()).filter(v=>v.finger).length;
 function dataSnapshot(){
   const a=showSpace(),l=link;
-  const standby=!online()?'未连接':l&&!l.available?'不可用':'等待对屏响应';
+
   const fs=fullOn()?'已全屏':fullStatus||(fullPossible()?'可申请 · 未测试':'未开放');
   const median=meters.delays.slice().sort((x,y)=>x-y)[Math.floor(meters.delays.length/2)];
-  const pairs=l?.results||[];
+
   const pane=views[0]?.section;
   return {
     overview:[
@@ -1174,14 +955,7 @@ function dataSnapshot(){
       ['按下至下一帧中位数',ms(median)],['按下 / 移动',meters.downs+' / '+meters.moves],['系统取消',meters.drops+' 次'],
       ['最近位置',meters.details],['轨迹长度',Math.round(meters.path)+' px']
     ],
-    pair:[
-      ['对屏',!online()?layout==='pair'?'本页模拟 · 未联机':'尚未进入双屏':l&&!l.available?'缺少通信接口':l?.locked?'已连接':l?.target?'正在校时':l?.timedOut?'未收到回执':'等待连接'],
-      ['通信路径',l?.transport||standby],['当前往返',ms(l?.locked?l.rtt:null)],['近 18 次中位数',ms(l?.locked?l.med:null)],
-      ['本轮探测',pairs.length+' / 5'],['最短 / 最长',pairs.length?ms(Math.min(...pairs))+' / '+ms(Math.max(...pairs)):'待测'],
-      ['收到信号',String(l?.peerChecks||0)],['对屏回执',String(l?.acks||0)],
-      ['消息频道',window.BroadcastChannel?'已提供 · 需实测':'未提供'],['房间号',online()?room:'未配对'],
-      ['对屏窗口',l?.remoteView||'待测'],['熄灯回调差估计',ms(l?.lastGap)]
-    ]
+
   };
 }
 function endDiagnostics(){if(deactivate){deactivate();deactivate=null}}
@@ -1193,23 +967,21 @@ function diagnostics(tab='overview'){
   diagStep=typeof tab==='string'?tab:'overview';
   if(page!=='tools'){maxGap=0;lastFrame=0}
   storageResult=checkStore();
-  panel('tools','车机检测',`<div class="switches">${[['overview','屏幕与性能'],['touch','触控轨迹'],['pair','双屏通信']].map(([v,name])=>`<button data-tab="${v}" aria-pressed="${diagStep===v}">${name}</button>`).join('')}</div><div id="readout"></div>`);
+  panel('tools','车机检测',`<div class="switches">${[['overview','屏幕与性能'],['touch','触控轨迹']].map(([v,name])=>`<button data-tab="${v}" aria-pressed="${diagStep===v}">${name}</button>`).join('')}</div><div id="readout"></div>`);
   all('[data-tab]').forEach(b=>b.onclick=()=>diagnostics(b.dataset.tab));
   const fields=tableHTML(dataSnapshot()[diagStep]);
   let inside='';
   if(diagStep==='overview')inside=fields+`<p class="detail">尺寸单位为 CSS 像素，帧率来自本页最近一秒的绘制回调。点击全屏按钮可以核验浏览器是否真正允许全屏。</p>`;
   if(diagStep==='touch')inside=`<div id="scratch"><canvas id="trace" aria-label="多指触控轨迹画板"></canvas><p id="guideTrace">试着用两根手指同时画线<br><small>鼠标可以画线，不计入手指数量</small></p></div>`+fields+`<p class="detail">按下至下一帧是浏览器事件到绘制回调的估计，包含调度等待。硬件触控延迟须另测。</p>`;
-  if(diagStep==='pair')inside=fields+'<p class="detail">'+(online()?'连接后自动测五次。若两边房间号相同、都在前台却一直没有回执，系统可能隔离了两个窗口。熄灯回调差是软件估计。':'两屏打开同一网址，分别选择中控和副驾，连接后自动测五次往返。双屏预览属于本页模拟，不会产生联机读数。')+'</p>';
+
   $('readout').innerHTML=inside+`<div class="bar">
-    ${diagStep==='overview'?'<button class="secondary" id="tryFull">测试全屏</button>':diagStep==='touch'?'<button class="secondary" id="clearTrace">清空轨迹</button>':online()?'<button class="secondary" id="flash">发信号</button><button class="primary" id="measure">测五次</button>':'<button class="primary" id="pairStart">选择双屏角色</button>'}
+    ${diagStep==='overview'?'<button class="secondary" id="tryFull">测试全屏</button>':diagStep==='touch'?'<button class="secondary" id="clearTrace">清空轨迹</button>':''}
     <button class="secondary" id="copyReport">${icon('copy')}复制报告</button></div>`;
   if($('tryFull'))$('tryFull').onclick=fullscreen;
-  if($('pairStart'))$('pairStart').onclick=pairMenu;
-  if($('flash'))$('flash').onclick=()=>link.tx('flash',{n:stamp()});
-  if($('measure'))$('measure').onclick=()=>{link.measure();syncDiagnostics()};
+
   $('copyReport').onclick=()=>{
     const data=dataSnapshot(),lines=['五灯起跑 · 车机测试版 '+carBuild,new Date().toLocaleString()];
-    for(const key of ['overview','touch','pair'])for(const [label,val] of data[key])lines.push(label+'　'+val);
+    for(const key of ['overview','touch'])for(const [label,val] of data[key])lines.push(label+'　'+val);
     lines.push('尺寸用 CSS 像素。触控与熄灯回调差均为软件估计，未测量硬件延迟。');
     copyText(lines.join('\n'));
   };
@@ -1220,7 +992,7 @@ function syncDiagnostics(){
   if(page!=='tools')return;
   const list=dataSnapshot()[diagStep];
   list.forEach(([,v],i)=>{const el=$('field'+i);if(el&&el.textContent!==v)el.textContent=v});
-  if($('measure'))$('measure').disabled=$('flash').disabled=!link?.locked;
+
   if($('tryFull'))$('tryFull').textContent=fullOn()?'退出全屏':'测试全屏';
 }
 
@@ -1273,130 +1045,45 @@ function summary(){
   $('copyCard').onclick=()=>copyText(['五灯起跑 · '+title,card.map(x=>x.join(' ')).join('　'),headers.join('　'),...rows.map(x=>x.join('　')),intro].join('\n'));
 }
 
-function pairMenu(){
-  if(online()){invitation();return}
-  panel('roles','双屏联机',`<div class="pairIntro">中控和副驾分别打开同一个游戏网址，保持两边都在前台。</div>
-    <div class="seats">
-      <button id="asHost" class="seat blue">${icon('host')}<b>我是中控</b><span>创建四位数房间</span></button>
-      <button id="asGuest" class="seat orange">${icon('guest')}<b>我是副驾</b><span>查找中控并加入</span></button>
-    </div>
-    <p class="detail">两块屏幕通过车机浏览器直接通信。若系统把窗口隔离，建议两人在同一块屏幕比赛。</p>
-    <div class="bar"><button id="oneDisplay" class="secondary">${icon('match')}改玩同屏双人</button></div>`);
-  $('asHost').onclick=()=>start('host',roomCode());
-  $('asGuest').onclick=joinRoom;
-  $('oneDisplay').onclick=()=>start('match');
-}
-function joinRoom(){
-  panel('join','副驾加入',`<div class="joinSearch" aria-live="polite">
-    <div id="discoveryTip">正在查找中控…</div><div id="nearby"></div></div>
-    <form id="joinForm">
-      <label for="pin">也可以输入中控的四位房间号</label>
-      <div class="enterCode"><input id="pin" type="text" aria-label="四位房间号" placeholder="0000" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" required>
-      <button class="primary" id="connect" disabled>加入比赛</button></div>
-      <div class="bar"><button type="button" class="secondary" id="backModes">返回</button><button type="button" id="switchMatch" class="secondary">改玩同屏双人</button></div>
-    </form>`);
-  const input=$('pin'),enter=$('connect');
-  input.oninput=()=>{input.value=input.value.replace(/\D/g,'');enter.disabled=input.value.length!==4};
-  $('backModes').onclick=pairMenu;
-  $('switchMatch').onclick=()=>start('match');
-  $('joinForm').onsubmit=e=>{e.preventDefault();const c=input.value;if(/^\d{4}$/.test(c))start('guest',c)};
-  const id=stamp(),seen=new Map(),began=now();
-  let last='';
-  const paintList=()=>{
-    if(page!=='join')return;
-    for(const [code,t] of seen)if(now()-t>3200)seen.delete(code);
-    const codes=[...seen.keys()].sort().slice(0,4);
-    const txt=codes.length?'已发现中控，核对房间号后点一下加入':!scanner.available?'浏览器没有开放本机通信，可改玩同屏双人':now()-began>=7500?'尚未找到中控。请核对两屏网址，保持两边都在前台。':'正在查找中控…';
-    const sig=txt+codes.join();
-    if(sig===last)return;
-    last=sig;$('discoveryTip').textContent=txt;$('nearby').replaceChildren();
-    for(const code of codes){
-      const b=document.createElement('button');b.type='button';b.className='primary discovered';
-      b.textContent='加入房间  '+code;b.dataset.code=code;b.onclick=()=>start('guest',code);
-      $('nearby').appendChild(b);
-    }
-  };
-  const scanner=new LocalPipe(discoveryKey,d=>{
-    if(page!=='join'||!d||d.type!=='offer'||d.to!==id||d.from===link?.id||typeof d.code!=='string'||!/^\d{4}$/.test(d.code))return;
-    seen.set(d.code,now());paintList();
-  });
-  const ask=()=>{if(document.hidden)return;scanner.send({type:'discover',id});paintList()};
-  const task=setInterval(ask,1000);
-  deactivate=()=>{clearInterval(task);scanner.stop()};
-  ask();
-}
-function invitation(){
-  if(!online())return pairMenu();
-  panel('invite',guest()?'副驾连接':'中控房间',`<div class="roomcode">${room}</div>
-    <p class="roomstatus" id="roomStatus" role="status"></p>
-    <p class="intro" id="roomHint"></p>
-    <div class="bar">
-      ${guest()?'<button id="changeRoom" class="secondary">重新找房间</button>':'<button id="newRoom" class="secondary">换房间号</button>'}
-      <button class="secondary" id="pairCheck">通信检测</button>
-      <button class="primary" id="toGrid">回到赛道</button>
-    </div><div class="bar"><button class="secondary" id="playTogether">改玩同屏双人</button></div>`);
-  if($('newRoom'))$('newRoom').onclick=()=>start('host',roomCode());
-  if($('changeRoom'))$('changeRoom').onclick=joinRoom;
-  $('toGrid').onclick=()=>dialogClose();
-  $('pairCheck').onclick=()=>diagnostics('pair');
-  $('playTogether').onclick=()=>start('match');
-  roomMessage();
-}
-function roomMessage(){
-  if(page!=='invite'||!$('roomStatus')||!link)return;
-  const msg=!link.available?'浏览器未开放本机通信':link.locked?'已连接 · '+link.transport:link.target?'正在校时…':link.timedOut?'暂未收到对屏回执':'等待'+laneName(1-chosenSide)+'连接';
-  const hint=link.locked?'两屏回到赛道后，各自点准备即可。':!link.available||link.timedOut?
-    '请确认两屏打开同一网址、房间号相同，并保持两个窗口都在前台。若仍无回执，系统可能隔离了窗口。可以改玩同屏双人。':
-    guest()?'请核对两块屏幕的房间号。在中控选择「我是中控」创建房间。':'在副驾打开相同的网址，点「双屏联机」选择「我是副驾」，再点同号房间。';
-  if($('roomStatus').textContent!==msg)$('roomStatus').textContent=msg;
-  if($('roomHint').textContent!==hint)$('roomHint').textContent=hint;
-}
-
 const decode=()=>{
-  const m=/^#(auto|solo|match|pair|host|guest|dual)(?:-(\d{4}))?$/.exec(location.hash);
+ const m=/^#(auto|solo|match)$/.exec(location.hash);
   return !m?['auto','']:[m[1],m[2]||''];
 };
 function autoMode(){return innerWidth>=560&&innerWidth>=innerHeight*1.22?'match':'solo'}
-function roomCode(){return String(1000+Math.floor(Math.random()*9000))}
-function start(next='auto',code=''){
-  const pickGuest=next==='guest'&&!/^\d{4}$/.test(code),pickSeats=next==='dual';
-  if(pickGuest||pickSeats)next='auto';
-  if(link){link.stop();link=null}
-  dialogClose(false);tip('');
-  mode=Object.prototype.hasOwnProperty.call(labels,next)?next:'auto';
-  layout=mode==='auto'?autoMode():mode;
-  if(online()&&!/^\d{4}$/.test(code))code=roomCode();
-  room=online()?code:'';chosenSide=guest()?1:0;peerBusy=true;
-  const tag=pickGuest?'#guest':pickSeats?'#dual':mode==='auto'?'':'#'+mode+(room?'-'+room:'');
-  if(location.hash!==tag)try{history.replaceState(null,'',tag||location.pathname+location.search)}catch(e){}
-  setupStage();refreshGame();
-  if(online()){link=new PitLink(layout,room);updateControls();paint(true)}
-  if(pickGuest)joinRoom();else if(pickSeats)pairMenu()
+
+function start(next='auto'){
+ dialogClose(false);tip('');
+ mode=['match','solo'].includes(next)?next:'auto';
+ layout=mode==='auto'?autoMode():mode;room='';chosenSide=0;peerBusy=false;
+ const tag=mode==='auto'?'':'#'+mode;
+ if(location.hash!==tag)try{history.replaceState(null,'',tag||location.pathname+location.search)}catch(e){}
+ setupStage();refreshGame();
 }
+
 function layoutPicker(){
   const options=[
     ['auto','自动适配','根据窗口选择双人或单人'],
     ['match','一体大屏 · 同屏双人','一人一侧，也能在普通横屏玩'],
     ['solo','单人练习','测五次反应时间'],
-    ['pair','双屏预览','本页分成两块，模拟旧款布局'],
+
   ];
   panel('modes','选择玩法',`<div class="modes">${options.map(([val,title,sub])=>`<button class="option" data-mode="${val}" aria-pressed="${mode===val}">${icon(val)}<span><b>${title}</b><small>${sub}</small></span></button>`).join('')}</div>
-  <div class="bar detail">${online()?'<button class="secondary" id="pairInfo">当前房间 '+room+'</button>':''}<span>换玩法会重开比赛。仅限驻车时使用。</span></div>`);
+ <div class="bar detail"><span>换玩法会重开比赛。仅限驻车时使用。</span></div>`);
   all('[data-mode]').forEach(el=>el.onclick=()=>{
     const val=el.dataset.mode;
-    if(val==='guest'){joinRoom();return}
-    if(val==='host'){if(!online()||guest())start('host',roomCode());else invitation();return}
+
+
     start(val);
   });
-  if($('pairInfo'))$('pairInfo').onclick=invitation;
+
 }
 function guide(){
   panel('help','五灯起跑',`<div class="how">
     <div><b>01　准备</b><p>点自己的准备键。双方都就位后，五盏红灯依次点亮。</p></div>
     <div><b>02　等灯全灭再按</b><p>第五盏灯亮后还有随机等待。灯全灭的瞬间，抢按自己这侧。提前按算抢跑，3 秒内没按算超时。</p></div>
     <div><b>03　看成绩</b><p>双人先赢两局获胜。相差不超过 30 毫秒或都超时算平局，不加分。单人练习每组 5 次，平均值只统计有效成绩。</p></div>
-    <div><b>04　屏幕与按键</b><p>双人用 A 和 L，单人用空格。触屏按下就计时。点右上方切换玩法。双屏预览在本页运行，实车双屏请选择中控和副驾，实测通信后再开局。</p></div>
-    <p class="detail">计时会受显示刷新和设备触控延迟影响，仅供娱乐。页面无法感知挡位和车速。请停稳后再玩。打开面板、离开页面或连接中断时，中止未完成的回合。</p></div>`);
+<div><b>04　屏幕与按键</b><p>双人用 A 和 L，单人用空格。触屏按下就计时。点右上方切换玩法。</p></div>
+    <p class="detail">计时会受显示刷新和设备触控延迟影响，仅供娱乐。页面无法感知挡位和车速。请停稳后再玩。打开面板、离开页面时，中止未完成的回合。</p></div>`);
 }
 function panel(next,title,html){
   if(!page){
@@ -1427,7 +1114,7 @@ async function fullscreen(){
   finally{updateControls();fitScreen()}
 }
 $('summary').onclick=summary;
-$('twins').onclick=pairMenu;
+
 $('mode').onclick=layoutPicker;$('inspect').onclick=diagnostics;
 $('audio').onclick=()=>{soundOn=!soundOn;enableAudio();keep('fx',soundOn);updateControls();if(soundOn)fx('ready');tip(soundOn?'音效已开':'已静音',1200)};
 $('full').onclick=fullscreen;$('help').onclick=guide;$('close').onclick=()=>dialogClose();
@@ -1449,12 +1136,12 @@ window.addEventListener('resize',()=>{
   }
 });
 window.addEventListener('hashchange',()=>start(...decode()));
-window.addEventListener('pagehide',()=>{endDiagnostics();if(link)link.stop()});
+ window.addEventListener('pagehide',()=>endDiagnostics());
 window.addEventListener('pageshow',e=>{if(e.persisted)start(...decode())});
 document.addEventListener('visibilitychange',()=>{
   fpsStart=now();lastFrame=0;frameCount=0;fps=null;
   if(document.hidden&&current&&(current.phase==='run'||current.phase==='idle'&&current.ready.some(Boolean)))cancelRun('已暂停，重新准备');
-  if(link){if(document.hidden)link.beat();else resumePair()}
+
 });
 function animate(t){
   requestAnimationFrame(animate);

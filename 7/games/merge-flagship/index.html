@@ -2007,6 +2007,7 @@ footer{pointer-events:none;top:auto;bottom:0;height:5rem;font:550 1.8rem var(--b
     const [a,b]=match.boards;
     info.append(make('p','',mode?'双人竞速 · 剩余 '+$('#time-left span').textContent:'单人解压 · 当前得分'));
     info.append(make('strong','tally digits',mode?number(a.score)+'  :  '+number(b.score):number(a.score)));
+    if(embedded)info.append(make('p','subtle','返回大厅后重新开局，保留本机最高分、图鉴和胜场。'));
     const actions=[['重新开始',()=>showMode(mode,true)],['继续游戏',resume,true]];
     if(embedded)actions.unshift(['返回大厅',leave]);
     dialog('游戏暂停',info,actions);

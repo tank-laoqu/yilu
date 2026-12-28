@@ -2445,10 +2445,10 @@ function measure(w,h,columns){
 }
 // Choose an arc when possible. A corner needs an inward facing fan with
 // its own empty centre, so tapping the very same tile always cancels.
-function wheel(v,p,upgrade){
+function wheel(v,p,upgrade,family=false){
   const {x,y}=v.point(p.x,p.y)
   const left=v.wings?v.railX+v.rail+12:10-v.ext
-  const right=1280-left
+  const right=family&&!v.wings&&!v.folded?Math.min(1128,1280-left):1280-left
   const top=v.wings?12:90,base=v.wings?645:v.folded?609:631
   const fit=(ps,w,h)=>ps.every(([u,a],i)=>
     u-w/2>=left&&u+w/2<=right&&a-h/2>=top&&a+h/2<=base&&
@@ -7566,7 +7566,7 @@ function showWheel(p){
     b.onclick=()=>{if(choice!==p)return;fn();hideWheel();deferSave()}
     wheel.append(b);return b
   }
-  const places=Cabin.wheel(view,p,!!t)
+  const places=Cabin.wheel(view,p,!!t,g.family)
   if(t){
     const k=t.level===3
     button(k?'已满级':'升级 Lv.'+(t.level+1),price(t),...places[0],()=>g.upgrade(t),'action upgrade',k||price(t)>g.cash)
@@ -7668,7 +7668,7 @@ function setupSkills(){
       else LittleLi.draw(x,y+2,45,0,'pet',book.outfit)
     }))
     function fire(){
-      if(!g?.family||(choice&&!view.wings)||dialog||g.paused||b.disabled)return
+      if(!g?.family||dialog||g.paused||b.disabled)return
       if(g.skill(i)){if(choice&&i===1)showWheel(choice);else hud()}
       else notify(i===2?'小理子已经满血啦':'等怪物出现再施法')
     }
@@ -7685,7 +7685,7 @@ function setupSkills(){
   }
 }
 function skills(){
-  display('assist',view.wings||!choice)
+  display('assist',true)
   $('assist').querySelectorAll('button').forEach((b,i)=>{
     const cd=Math.max(0,Math.ceil(g.readyAt[i]-g.time)),label=cd?cd+' 秒':['全场冰冻','流星打击','回血 +2'][i]
     const title=['全场冰冻','流星打击','回血 +2'][i]

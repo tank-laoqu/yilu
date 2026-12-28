@@ -1756,7 +1756,11 @@ const Sound=(()=>{
       if(!magic)decode('fx',b=>{magic=b;});
     }
     if(voice&&!talk)decode('talk',b=>{talk=b;if(pending&&pending.until>performance.now())say(pending.id,true);pending=null;});
-    if(music&&!bg)decode('drive',b=>{bg=b;sync();});
+    if(music&&!bg&&!decoding.has('drive')){
+      decoding.add('drive');
+      const ready=()=>{if(!bg){bg=new Audio(PACK.drive);bg.loop=true;bg.setAttribute('playsinline','')}sync()};
+      if(PACK.drive)ready();else stagedSound('drive').then(ready).catch(()=>decoding.delete('drive'))
+    }
   }
 
   function unlock(){
@@ -1782,10 +1786,14 @@ const Sound=(()=>{
     const now=ctx.currentTime;
     voiceBus.gain.setTargetAtTime(!sleeping&&voice?.88:0,now,.008);
     fxBus.gain.setTargetAtTime(sfx&&!sleeping?(speaker?.41:.61):0,now,.018);
-    trackBus.gain.setTargetAtTime(music&&!sleeping?(speaker?.145:.36):0,now,.065);
-    if(bg&&music&&!sleeping&&!owner){
-      owner=ctx.createBufferSource();owner.buffer=bg;owner.loop=true;owner.connect(trackBus);owner.start();
+    if(bg){
+      bg.volume=speaker?.145:.36;
+      if(!music||sleeping||document.hidden)bg.pause();
+      else if(bg.paused)bg.play()?.catch(()=>{});
     }
+
+
+
     if((sleeping||(!sfx&&!music&&!voice))&&ctx.state==='running')ctx.suspend().catch(()=>{});
     else if(!sleeping&&(sfx||music||voice)&&ctx.state==='suspended')ctx.resume().catch(()=>{});
   }

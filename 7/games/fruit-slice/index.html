@@ -217,7 +217,7 @@ body.inMenu #game{z-index:3;pointer-events:none}
 <section id="pair" hidden class="modal">
  <div class="panel">
   <h2>双屏同题</h2>
-  <p>两块屏都打开《切水果》，选择相同题号。一起按开始，45 秒后对比分。两边独立计时，无需配对。</p>
+<p>两块屏选同一个题号，一起按「开始挑战」。各自计分，45 秒后比得分。</p>
   <div id="questions" role="group" aria-label="选择题号"></div>
   <div class="btns"><button class="act dark" data-close>返回</button><button class="act" id="pairPlay">开始挑战</button></div>
  </div>
@@ -282,7 +282,7 @@ const recordings={"glass":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYwLjMuMTAwAAAAAAAAA
   btn.onclick=()=>{
    if(!inBox){menu();return}
    cancelAnimationFrame(anim);contacts.clear();
-   if(ac&&ac.state==='running')ac.suspend().catch(()=>{});
+  stopTheme();   if(ac&&ac.state==='running')ac.suspend().catch(()=>{});
    window.parent.postMessage({ type: 'BOX_EXIT_GAME' }, '*')
   }
  }
@@ -312,7 +312,7 @@ const recordings={"glass":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYwLjMuMTAwAAAAAAAAA
     master=ac.createGain();master.gain.value=.68;master.connect(ac.destination);
     fxBus=ac.createGain();fxBus.gain.value=sound?.62:0;fxBus.connect(master);
     themeBus=ac.createGain();themeBus.gain.value=musicOn?.235:0;themeBus.connect(master);
-    audioReady=Promise.all(Object.entries(recordings).map(([name,enc])=>new Promise(resolve=>{
+    audioReady=Promise.all(Object.entries(recordings).filter(([k])=>k!=="valley").map(([name,enc])=>new Promise(resolve=>{
      const src=atob(enc),raw=new Uint8Array(src.length);for(let i=0;i<src.length;i++)raw[i]=src.charCodeAt(i);
      ac.decodeAudioData(raw.buffer,buf=>{channels[name]=buf;resolve()},()=>resolve())
     }))).catch(()=>{});
@@ -329,18 +329,31 @@ const recordings={"glass":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYwLjMuMTAwAAAAAAAAA
   if(ac.createStereoPanner){const z=ac.createStereoPanner();z.pan.value=pan;v.connect(z);z.connect(fxBus)}else v.connect(fxBus);
   node.start()
  }
- function stopTheme(){
-  if(theme){const old=theme;theme=null;try{old.stop();old.disconnect()}catch{}}
- }
+ let valleyAudio=null;
+ function stopTheme(){valleyAudio?.pause();theme=null}
  function playTheme(){
-  if(!audioReady)return;
-  const id=loadId;
-  audioReady.then(()=>{
-   if(!channels.valley||!ac||theme||loadId!==id||!['count','run'].includes(state))return;
-   theme=ac.createBufferSource();theme.buffer=channels.valley;theme.loop=classic;
-   theme.connect(themeBus);theme.start(0,(playTime/1000+1.06)%theme.buffer.duration)
-  })
+   if(!musicOn||document.hidden||!['count','run'].includes(state))return stopTheme();
+   if(!valleyAudio){
+     valleyAudio=new Audio('data:audio/mpeg;base64,'+recordings.valley);
+     valleyAudio.setAttribute('playsinline','');
+   }
+   theme=valleyAudio;theme.loop=classic;theme.volume=.68*.235;
+   const seek=()=>{if(theme&&Number.isFinite(theme.duration))theme.currentTime=(playTime/1000+1.06)%theme.duration};
+   if(theme.readyState)seek();else theme.onloadedmetadata=seek;
+   theme.play()?.catch(()=>{});
  }
+ window.addEventListener('pagehide',stopTheme);
+
+
+
+
+
+
+
+
+
+
+
  function settings(){
   $('sound').classList.toggle('off',!sound&&!musicOn);
   for(const [button,active,title] of [[$('fxToggle'),sound,'音效'],[$('musicToggle'),musicOn,'音乐']]){
@@ -361,9 +374,9 @@ const recordings={"glass":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYwLjMuMTAwAAAAAAAAA
  };
  $('musicToggle').onclick=()=>{
   unlock();musicOn=!musicOn;stash('music',musicOn);settings();if(themeBus)themeBus.gain.value=musicOn?.235:0;
-  if(musicOn&&channels.valley&&!theme){
-   const n=ac.createBufferSource();n.buffer=channels.valley;n.connect(themeBus);n.start(0,4.5,1.66)
-  }
+  if(musicOn)playTheme();else stopTheme();
+
+
  };
  settings();
 
@@ -708,7 +721,7 @@ const recordings={"glass":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYwLjMuMTAwAAAAAAAAA
   if(ac&&ac.state==='running')ac.suspend().catch(()=>{})
  }
  function finish(){
-  state='end';updateBook();if(classic)stopTheme();contacts.clear();strokes=[];pop(530,.4);scenes('over');
+  state='end';updateBook();stopTheme();contacts.clear();strokes=[];pop(530,.4);scenes('over');
   const a=scores[0],b=scores[1],record='fruit-slice.valley.high.'+mode+(mode==='pair'?selection:'');
   const points=Math.max(...scores.map(m=>m.points));let best=0;
   try{best=Number(localStorage.getItem(record))||0;if(points>best)localStorage.setItem(record,points)}catch{}
@@ -944,7 +957,7 @@ const recordings={"glass":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYwLjMuMTAwAAAAAAAAA
   for(const n of ['pointercancel','lostpointercapture'])game.addEventListener(n,e=>contacts.delete(e.pointerId));
  }else{
   for(const [event,handle] of [['touchstart',begin],['touchmove',move],['touchend',lift],['touchcancel',id=>contacts.delete(id)]]){
-   game.addEventListener(event,e=>{e.preventDefault();for(const p of Array.from(e.changedTouches))handle(p.identifier,p.clientX,p.clientY)},{passive:false})
+   game.addEventListener(event,e=>{if(e.touches.length>=3)return;e.preventDefault();for(const p of Array.from(e.changedTouches))handle(p.identifier,p.clientX,p.clientY)},{passive:false})
   }
   game.onmousedown=e=>begin(-1,e.clientX,e.clientY);window.addEventListener('mousemove',e=>move(-1,e.clientX,e.clientY));
   window.addEventListener('mouseup',e=>lift(-1,e.clientX,e.clientY))

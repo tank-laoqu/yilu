@@ -6216,7 +6216,7 @@ if(window.PointerEvent){
 }else{
   // Older head units expose Touch Events without Pointer Events.
   for(const type of ['touchstart','touchend','touchcancel'])window.addEventListener(type,e=>{
-    // touchcancel is a notification; the browser already cancelled it.
+    if(type==='touchstart'&&e.touches.length>=3)return;
     if(e.cancelable)e.preventDefault();
     for(const t of Array.from(e.changedTouches)){
       const ev={type:type==='touchstart'?'pointerdown':type==='touchend'?'pointerup':'pointercancel',
