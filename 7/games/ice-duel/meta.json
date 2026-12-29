@@ -1,0 +1,15 @@
+{
+  "id": "ice-duel",
+  "title": "冰上对决",
+  "subtitle": "滑动击球，先得 3 分",
+  "category": "同屏双人",
+  "players": "1–2 人",
+  "tags": [
+    "同屏双人",
+    "单人陪练",
+    "冰球",
+    "进球回放"
+  ],
+  "accentColor": "#73D6FF",
+  "entry": "index.html"
+}
