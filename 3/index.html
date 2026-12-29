@@ -13,7 +13,7 @@
    return
  }
  if(location.hash&&!/^#n(?:[aswlrp])?(?:[.]|$)/.test(location.hash))return;
- const bg=innerWidth>=2.71*innerHeight?'chang-an-wide':'chang-an';
+ const bg=/^#n[lrwp]/.test(location.hash)||innerWidth>=2.65*innerHeight?'chang-an-wide':'chang-an';
  for(const name of [bg,'ink-gold','painted-boat','spring-motion']){
    const l=document.createElement('link');
    l.rel='preload';l.as='image';l.href='./assets/'+name+'.webp';document.head.appendChild(l)
@@ -1300,6 +1300,8 @@ body[data-theme=n] #menu #dock button:not(.square){padding-inline:.79em}
  body[data-theme=n] #menu #wishCue{bottom:auto;top:62%;right:50%;transform:translate(50%,-50%)}
 }
 </style>
+<link rel="stylesheet" href="./ui/ui.css">
+<script src="./ui/ui.js"></script>
 </head>
 <body>
 <style>
@@ -1503,19 +1505,23 @@ window.StarDuet=(()=>{
    if(!box)return;
    const ok=linked(),left=side==='l',bad=mono()-duplicate<4000;
    const text=ok?label()+' · 往返 '+rtt+' ms':info||(bad?'两边选了同一侧':'两屏独立播放');
-   if(!side)box.hidden=true;
+   if(!side||ok&&box.dataset.initial==='yes')box.hidden=true;
+   if(box.hidden)delete box.dataset.initial;
    tip.hidden=!side||!box.hidden||ok||mono()>tipUntil||mono()<tipUntil-9250;
    tip.textContent=session||info?(info||'双屏正在连接'):bad?'两屏选了同一侧 · 请检查屏幕设置':left?'双屏未连 · 生成配对码':'双屏未连 · 输入配对码';
    for(const btn of document.querySelectorAll('[data-star-open]')){
      btn.hidden=!side;btn.textContent=ok?text+' · 管理':'联网配对';
    }
    if(box.hidden)return;
-   $('Heading').textContent=(left?'中控':'副驾')+' · 双屏同步';
+   $('Heading').textContent=left?'中控屏':'副驾屏';
+   if(left&&$('Start').parentNode===$('Pad'))$('Pad').after($('Start'));
+   if(!left&&$('Start').parentNode!==$('Pad'))$('Pad').appendChild($('Start'));
    $('Status').textContent=text;
    $('Number').hidden=!session||ok||!registered||!left||!ws||ws.readyState!==1;
    $('Number').textContent=$('Number').hidden?'':session.pin;
    $('Pad').hidden=$('Digits').hidden=left||!!session||ok;
-   $('Start').hidden=!!session||ok;$('Start').textContent=left?'生成配对码':'连接中控';
+   $('Start').hidden=!!session||ok;$('Start').textContent=left?'生成配对码':'连接';
+   if(!ok&&!session&&!info&&!bad)$('Status').textContent=left?'等待副驾连接':'输入中控配对码';
    $('Stop').hidden=!session;
    $('Help').textContent=volatile?'此浏览器不保存配对。刷新或进入深海后，请在中控重新生成配对码。':ok?'可在任一屏控制播放。保持两屏在前台。':session?'首次配对请在 12 分钟内完成。仅向同车乘客展示。':left?'若没有自动连接，生成六位码，再在副驾输入。':'在中控生成配对码，再输入下方六位数字。'
  }
@@ -1525,7 +1531,7 @@ window.StarDuet=(()=>{
    document.querySelectorAll('[data-star-open]').forEach(el=>el.onclick=open);
    $('Close').onclick=()=>{box.hidden=true;tipUntil=0;display()};
    $('Start').onclick=()=>takeSeat(side==='l'?String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000):$('Digits').value.trim());
-   for(const value of ['1','2','3','4','5','6','7','8','9','0','删除']){
+   for(const value of ['1','2','3','4','5','删除','6','7','8','9','0']){
      const btn=document.createElement('button');btn.type='button';btn.textContent=value;
      btn.onclick=()=>{const el=$('Digits');el.value=value==='删除'?el.value.slice(0,-1):(el.value+value).slice(0,6);info='';display()};
      $('Pad').append(btn)
@@ -1834,8 +1840,8 @@ window.StarDuet=(()=>{
   <div id="luluTools" class="luluChrome">
     <div id="luluSizes" role="group" aria-label="选择车机屏幕">
        <button type="button" data-lulu="a" aria-pressed="true">自动</button>
-       <button type="button" data-lulu="s" aria-pressed="false"><svg viewBox="0 0 28 20" aria-hidden="true"><rect x="3" y="3.75" width="22" height="12.5" rx="2"/></svg>老款单屏</button>
-       <button type="button" data-lulu="w" aria-pressed="false"><svg viewBox="0 0 31 20" aria-hidden="true"><rect x="1.5" y="6" width="28" height="8" rx="1.8"/></svg>新款大联屏</button>
+       <button type="button" data-lulu="s" aria-pressed="false"><svg viewBox="0 0 28 20" aria-hidden="true"><rect x="3" y="3.75" width="22" height="12.5" rx="2"/></svg>单屏</button>
+       <button type="button" data-lulu="w" aria-pressed="false"><svg viewBox="0 0 31 20" aria-hidden="true"><rect x="1.5" y="6" width="28" height="8" rx="1.8"/></svg>大连屏</button>
        <button type="button" data-lulu="p" aria-pressed="false"><svg viewBox="0 0 32 20" aria-hidden="true"><rect x="1.5" y="5.8" width="13.1" height="8.4" rx="1.5"/><rect x="17.4" y="5.8" width="13.1" height="8.4" rx="1.5"/></svg>双屏分幅</button>
     </div>
     <div id="luluPairs" hidden role="group" aria-label="两块屏幕分别选择位置">
@@ -5497,7 +5503,7 @@ const urls={springMotion:'./assets/spring-motion.webp',festival:'./assets/chang-
  filmMark:'./assets/film-titles.webp',penMark:'./assets/pen-titles.webp',
  polar:'./assets/boreal.webp',petal:'./assets/sakura.webp',longRoad:'./assets/midnight.webp',bright:'./assets/summer.webp'};
 const oldUrl=F.url;F.url=key=>urls[key]||oldUrl(key);
-A.key=(o,f)=>o.scene==='n'?(f&&f.W/f.H>=2.71?'festivalWide':'festival'):o.scene==='b'?'lagoon':['beacon','polar',o.starry?'petal':'bright','longRoad'][o.color];
+A.key=(o,f)=>o.scene==='n'?(f&&f.W/f.H>=2.65?'festivalWide':'festival'):o.scene==='b'?'lagoon':['beacon','polar',o.starry?'petal':'bright','longRoad'][o.color];
 A.prepare=a=>{
  const o=a.opts;
  a.fetch(A.key(o,a.f));
@@ -7032,7 +7038,7 @@ L.on=(f,x,r=10)=>x+r>f.D&&x-r<f.D+f.w;
 const C=W.Changan={buddy:0};
 const amb='#ff9139',rose='#ff413e',silk='#ffe5a3';
 L.townFrame=f=>{
- const {W:w,H:h,portrait:m}=f,wide=w/h>=2.71;
+ const {W:w,H:h,portrait:m}=f,wide=w/h>=2.65;
  const sw=max(w,(wide?3:1672/941)*h),sh=sw/(wide?3:1672/941);
  // The landscape is never stretched. Retain both banks in landscape and the bridge on narrow glass.
  const x=(w-sw)/2,y=(h-sh)*(wide?.46:1),X=i=>x+sw*i/2172,Y=j=>y+sh*j/724;
@@ -9873,8 +9879,10 @@ function changanInk(g,a,c,p){
  const showYear=o.numeral&&!!c.year;
  let dx=x-(em*(4.64+(o.logo?2.21:0)+(showYear?3.57:0)))*.5;
  if(o.logo){
-   badge(g,dx+em*.69,head,em*1.27,ivory);
-   W.After.line(g,[[dx+1.76*em,head-.34*em],[dx+1.76*em,head+.34*em]],Math.max(.64,.029*em),gold,.77);
+   g.save();g.translate(dx+.87*em,head-.07*em);g.scale(em,em);
+   g.fillStyle=g.strokeStyle=gold;g.lineWidth=.046;g.beginPath();
+   g.moveTo(.34,-.13);g.bezierCurveTo(1.96,-.38,-1.61,1.19,-.85,.35);g.quadraticCurveTo(-.66,.14,-.21,.04);g.stroke();
+   g.beginPath();g.moveTo(0,-.64);g.quadraticCurveTo(.055,-.16,.49,-.13);g.quadraticCurveTo(.06,-.09,0,.33);g.quadraticCurveTo(-.05,-.09,-.48,-.13);g.quadraticCurveTo(-.05,-.15,0,-.64);g.fill();g.restore();
    dx+=em*2.21
  }
  type(g,brand,dx+2.32*em,head,body,em*.917,em*4.67,gold,.221);
@@ -11306,7 +11314,7 @@ W.Secrets={packet,valid,play,act,draw};
     function buttons(){
       describe(duet.state());
       modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lulu===choice)));
-      const name=file==='w'?'新款大联屏':'老款单屏';
+      const name=file==='w'?'大连屏':'单屏';
       named(modes[0],'自动匹配，当前为'+name);
       root.dataset.film=file;
       named(play,wants&&!blocked?'暂停':'播放');
@@ -11512,7 +11520,7 @@ W.Secrets={packet,valid,play,act,draw};
     v.addEventListener('error',()=>{
       if(!active||!v.error)return;
       failed=true;buttons();wake();
-      notify(v.error.code===3?'设备解码失败，可切到老款单屏':'请检查 media 文件夹及浏览器的 MP4 支持');
+      notify(v.error.code===3?'设备解码失败，可切到单屏':'请检查 media 文件夹及浏览器的 MP4 支持');
     });
     document.addEventListener('fullscreenchange',fitIcon);document.addEventListener('webkitfullscreenchange',fitIcon);
     document.addEventListener('visibilitychange',()=>visibility(document.hidden));
@@ -11542,7 +11550,7 @@ W.Secrets={packet,valid,play,act,draw};
     });
     function selectTheme(scene){
       if(!active||!hooks.browsing())return;
-      replace('#'+scene);leave(false,scene);
+      replace('#'+scene+(choice==='a'?'':choice));leave(false,scene);
     }
     return {get active(){return active},readRoute,join,selectTheme,wake,markEntry};
   };
@@ -11558,7 +11566,7 @@ W.Secrets={packet,valid,play,act,draw};
   const roleCopy=['随窗口大小调整，超宽窗口自动切换全景。','一块屏就有完整的标题、风景和主角。','为一整块大连屏构图。若窗口不够宽，可先用浏览器自带的全屏。','中控显示左半幅。副驾打开同一个网址，选「双屏」里的「副驾 · 右」。','副驾显示右半幅。中控打开同一个网址，选「双屏」里的「中控 · 左」。','一块屏里模拟中控和副驾的拼接效果。切换为自动适配可恢复铺满。'];
   const storageKey='winter-yilu.bloom.1.';
   const savedKey=name=>storageKey+(name==='n'?'n.changan2027':name);
-  const edition=scene=>({...W.empty(scene),font:4,...(scene==='b'?{loopWish:true}:{})});
+  const edition=scene=>({...W.empty(scene),font:4,...(scene==='n'?{clock:false,numeral:false}:{}),...(scene==='b'?{loopWish:true}:{})});
   const requestedRest=new URLSearchParams(location.search).get('quiet');
   let openedAt=StarDuet.now(),sessionMood=null;
   const read=(name,defaultValue)=>{try{const n=localStorage.getItem(savedKey(name));return n===null?defaultValue:JSON.parse(n)}catch(e){return defaultValue}};
@@ -11917,7 +11925,7 @@ W.Secrets={packet,valid,play,act,draw};
     const check={dream:o.dream,turn:o.turn,logo:o.logo,lights:o.lights,countdown:o.clock,autoFire:o.sky,eco};
     Object.keys(check).forEach(k=>$(k).checked=check[k]);
     $('glow').value=brightness;$('brightness').textContent=brightness+'%';
-    pairingLine();menuSpacing();$('pauseBtn').querySelector('span').textContent=paused?'恢复动态':'暂停动态';
+    pairingLine();menuSpacing();syncV3();$('pauseBtn').querySelector('span').textContent=paused?'恢复动态':'暂停动态';
     actionIcon('pauseBtn',paused?'wish':'pause');set('pauseBtn',paused);
   }
   function fillCars(){
@@ -11950,11 +11958,11 @@ W.Secrets={packet,valid,play,act,draw};
      if(rehearsal!==null||queue){endPreview();sendPair('cancel')}
      opening=document.activeElement;clearTimeout(awayTimer);
      $('menu').classList.add('away');$('menu').hidden=true;
-     panel=id;art.letterPreview=id==='postcard';
+     $('shade').dataset.page=id;panel=id;art.letterPreview=id==='postcard';
      if(id==='postcard'){render();sendPair('hi',0,{playing:false})}
-     ['postcard','screens','controls','jukebox','motor','custom','studio','themes'].forEach(k=>show(k,k===panel));
+     ['postcard','screens','controls','jukebox','motor','custom','studio','themes','options','credits'].forEach(k=>show(k,k===panel));
      $('panel').scrollTop=0;
-     $('panelTitle').textContent={custom:'定制画面',studio:'拍同款',themes:'星愿之境',postcard:o.scene==='c'?'新车纪念词':o.scene==='b'?'生日贺卡':'写一句祝福',screens:'屏幕设置',controls:'氛围设置',jukebox:'音乐',motor:'选择车型'}[id];
+     $('panelTitle').textContent={options:'更多',credits:'作者信息',vehicle:'新车初见',custom:'定制画面',studio:'拍同款',themes:'星愿之境',postcard:o.scene==='c'?'新车纪念词':o.scene==='b'?'生日贺卡':'写一句祝福',screens:'屏幕设置',controls:'氛围设置',jukebox:'音乐',motor:'选择车型'}[id];
      show('manual',false);
      $('shade').classList.toggle('motorView',id==='motor');if(id==='motor')fillCars();
     if(id==='jukebox')audio.ui();
@@ -11995,7 +12003,10 @@ W.Secrets={packet,valid,play,act,draw};
        const cakes=$('birthday').style;
        cakes.setProperty('--cover',cakes.getPropertyValue(sceneData.b?.cake?'--berry':'--moon'));
      }else styles();
-     $(id).scrollTop=0;$('closeBtn').focus({preventScroll:true});
+     const section=id==='themes'?$('vGallery'):id==='vehicle'?$('vVehicle'):$(id);
+     if(id==='themes'){galleryFilter='全部';updateGallery()}
+     section.scrollTop=0;
+     (section.querySelector('.vX')||$('closeBtn')).focus({preventScroll:true});
      if(inSpring())$('lulu').setAttribute('inert','');
   }
   function dismiss(commit,quiet){
@@ -12045,7 +12056,7 @@ W.Secrets={packet,valid,play,act,draw};
   }
   function shareUrl(role){
     let base=location.origin+location.pathname.replace(/(?:index|reel)\.html$/,'');
-    const hash=W.encode({...o,view:role||o.view});
+    const hash=W.encode(role?{...o,view:role,title:'',verse:W.presets[o.scene][0],date:'',who:'',sign:'',sub:'',plate:'',drone:''}:o);
     return base+hash+(role&&!hash.includes('.')?'.e30':'');
   }
   async function copyLink(role){
@@ -12154,7 +12165,7 @@ W.Secrets={packet,valid,play,act,draw};
   }
   function stopFilm(tell=true,quiet=false){
     if(!take)return;
-    bookmarkFilm(null);take=null;tourStart=null;clearFilmUi();prevRound=-1;manualEnd=0;report();
+    if(tourStart!==null)route();bookmarkFilm(null);take=null;tourStart=null;clearFilmUi();prevRound=-1;manualEnd=0;report();
     if(tell)sendPair('stopFilm');
     paused=previousPause;pausedAt=null;premiere=null;art.rewind=null;art.greetingVisible=false;
     art.spin=new W.TreeSpin();art.car.restart(StarDuet.now()/1000);art.afterStart=StarDuet.now()/1000;
@@ -12167,13 +12178,17 @@ W.Secrets={packet,valid,play,act,draw};
     if(!C.valid(t,StarDuet.now())||panel==='postcard')return;
     if(panel)dismiss(false,true);
     if(take)stopFilm(false,true);
-    friend.reset();awaitingBuddy=false;manualEnd=0;liveTick=null;previousPause=paused;take=t;bookmarkFilm(t);filmStart=art.shift;
+    friend.reset();awaitingBuddy=false;manualEnd=0;liveTick=null;previousPause=paused;take=t;
+    if(Number.isInteger(t.tour)&&t.tour>=0&&t.tour<4){
+       tourStart=t.at-t.tour*t.span*1000;tourIndex=-1;tourSpan=t.span
+    }else bookmarkFilm(t);
+    filmStart=art.shift;
     clearTimeout(awayTimer);clearTimeout(noticeTimer);show('toast',false);show('endTest',false);
     queue=rehearsal=premiere=pausedAt=null;paused=false;prevRound=-1;angleSpeed=0;drag=null;
     art.rewind=null;art.greetingVisible=false;art.lastInk='';art.dragging=false;art.car.drag=null;art.fire.clear();
     art.dream.reset();art.wish.reset();art.shift=.01;previous=0;wishCue=0;
     $('interaction').setAttribute('aria-label','正在拍同款，轻触显示结束按钮，按 Esc 退出');
-    document.body.classList.add('rolling');conceal();report();
+    document.body.classList.add('rolling');conceal();report();if(tourStart!==null)tourBeat(StarDuet.now());
     render()
   }
   function slate(q){
@@ -12910,7 +12925,7 @@ W.Secrets={packet,valid,play,act,draw};
        resetInteraction();paused=false;pausedAt=null;
        if(dualOpen){standardise();if(!tempFromLink&&typeof sessionMood==='boolean')o.calm=sessionMood;lastSoloScene=o.scene;hat=o.hat}
        else lastSoloScene='';
-       route();refresh();dismiss(false,true);ping();
+       route();refresh();dismiss(false,true);ping();wake(5500);if(paired()&&!mate()){$('starBox').dataset.initial='yes';StarDuet.open()}
     });
     document.querySelectorAll('#colors button[data-color]').forEach(n=>n.onclick=()=>{
        chooseColor(+n.dataset.color);
@@ -13083,7 +13098,7 @@ W.Secrets={packet,valid,play,act,draw};
       if(e.key==='Escape'){if(reunion.busy()){reunion.clear();wake();return}if(panel)dismiss(false);else if(rehearsal!==null||queue){endPreview();sendPair('cancel')}else conceal();return}
       if(panel){
         if(e.key==='Tab'){
-          let focus=Array.from($('panel').querySelectorAll('button,input,textarea')).filter(n=>n.offsetWidth&&!n.disabled);
+          let focus=Array.from($('shade').querySelectorAll('button,input,textarea,[tabindex]')).filter(n=>n.offsetWidth&&!n.disabled);
           if(e.shiftKey&&document.activeElement===focus[0]){e.preventDefault();focus[focus.length-1].focus()}
           else if(!e.shiftKey&&document.activeElement===focus[focus.length-1]){e.preventDefault();focus[0].focus()}
         }
@@ -13126,13 +13141,177 @@ W.Secrets={packet,valid,play,act,draw};
   const twin=false;
   let reportKey='',tourStart=null,tourIndex=-1,warmed=-1,tourSpan=18;
   let screenSample=null;
-  function chooseReel(index,span){
-    if(tourStart===null)return;
-    tourSpan=span;
-    const now=StarDuet.now();
-    tourStart=now-span*1000*index;tourIndex=warmed=-1;
-    show('reelBar',false);tourBeat(now)
+  // The display layer calls the same scene, drawing, playback and pairing methods as the originals.
+  let updateDock=null, galleryFilter='全部';
+  const cards=[
+    ['n','灯火长安','特别日子','newyear'],['sea','回眸相遇','日常陪伴','seaEntry'],
+    ['c','新车初见','日常陪伴','newcar'],['b','生日快乐','特别日子','birthday'],
+    ['x','圣诞夜','特别日子','christmas'],['lulu','噜噜过大年','欢乐剧场','luluEntry'],
+    ['dance','四只噜噜排排舞','欢乐剧场','danceEntry'],['tour','自动漫游','日常陪伴','']
+  ];
+  const lands=['beacon','boreal','sakura','midnight'], cars=['i6','L9','MEGA'];
+  const assetUrl=path=>'url("'+new URL(path,location.href).href+'")';
+  const sceneUrl=(i,car=o)=>assetUrl('./assets/'+(i===2&&!car.starry?'summer':lands[i])+'.webp');
+  function goDual(){
+    openPanel('screens');
+    if(!paired()){dualOpen=true;styles()}
   }
+  function toCustom(){openPanel(o.scene==='c'?'vehicle':'custom')}
+  function setupV3(){
+    const {brand,icon,dock}=Yilu;
+    const handlers={
+      Gallery:()=>openPanel('themes'), Custom:toCustom, Pair:goDual, Film:()=>openPanel('studio'), More:()=>openPanel('options'),
+      Primary:()=>openPanel('postcard'), Pause:()=>{togglePause();wake(7000)},
+      Sound:async()=>{wake(7000);await audio.toggle();syncV3()}, Full:()=>{fullscreen();wake(5000)}
+    };
+    updateDock=dock(false,key=>handlers[key]());
+    $('vDock').onfocusin=()=>wake(9500);
+    for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,syncV3);
+    new MutationObserver(()=>updateDock(paused,audio.playing)).observe($('audioBtn'),{attributes:true,attributeFilter:['aria-pressed']});
+    const row=(id,svg,text)=>'<button type="button" class="vRow" id="'+id+'">'+icon(svg)+text+icon('next')+'</button>';
+    const x='<button type="button" aria-label="关闭" class="vX">'+icon('close')+'</button>';
+    $('shade').insertAdjacentHTML('beforeend',`
+      <section id="vGallery" class="vUi" role="dialog" aria-modal="true" aria-label="选择主题">
+        <div class="vHead">${brand}<div id="vTabs" role="group" aria-label="分类">
+         ${['全部','日常陪伴','特别日子','欢乐剧场'].map(label=>'<button type="button">'+label+'</button>').join('')}
+        </div>${x}</div>
+        <div id="vCards">${cards.map(([k,title,group])=>`
+           <button class="vTile" data-k="${k}" data-group="${group}" type="button">
+            ${k==='c'?'<div class="vAurora"></div><img id="vCarCard" alt="">':'<div class="vBleed"></div>'}
+            <span class="vLabel">${title}</span><i>${icon('check')}</i>
+            ${k==='lulu'||k==='dance'?'<b>'+icon('play')+'</b>':''}
+           </button>`).join('')}</div>
+        <div class="vFoot"><div id="vMoods"><button data-reverie="0">${icon('star')}星愿剧场</button><button data-reverie="1">${icon('moon')}静谧陪伴</button></div>
+        <div><button id="vSettings">${icon('screens')}屏幕设置</button><button id="vInfo">${icon('info')}作者信息</button></div></div>
+      </section>
+      <section id="vVehicle" class="vUi" role="dialog" aria-modal="true" aria-label="新车初见">
+       <div id="vStage"><div class="vAurora"></div>${brand}<div id="vCarText"><strong></strong><span></span></div>
+        <div id="vCarTurn" aria-label="拖动或用方向键旋转车身" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="35">
+          <img id="vCarImg" draggable="false" alt=""><div class="vTurnCue"><svg viewBox="0 0 80 20"><path d="M18 2C-14 10 7 18 36 18M62 2C94 10 75 18 45 18" fill="none" stroke="currentColor"/><path fill="currentColor" d="m35 14 9 4-9 3Z"/></svg>拖动旋转车身</div>
+        </div></div>
+       <div id="vTray">
+        <div class="vHead"><strong>新车初见</strong>${x}</div>
+        <div class="vField">${icon('car')}选择车型</div>
+        <div id="vModels">${['理想 i6','理想 L9','MEGA'].map(n=>'<button>'+n+'</button>').join('')}</div>
+        <label class="vRow" for="vDate">${icon('date')}提车纪念日<input type="date" id="vDate">${icon('next')}</label>
+        ${row('vLetter','mail','写纪念词')}
+        <div class="vField">${icon('land')}场景</div>
+        <div id="vLand">${['灯塔海岸','极光旷野','樱花公路','银河远山'].map(t=>'<button title="'+t+'" aria-label="'+t+'"><i>'+icon('check')+'</i></button>').join('')}</div>
+        ${row('vAdvanced','tune','更多设置')}
+        <button id="vEnjoy" class="vGold">保存并欣赏</button>
+       </div>
+      </section>`);
+    $('panel').insertAdjacentHTML('beforeend',`
+      <section id="options" class="vUi" hidden>
+      ${row('vMoment','star','预演倒数')}${row('vMusic','sound','音乐设置')}${row('vScreen','screens','屏幕设置')}${row('vCapture','camera','保存当前画面')}
+      ${row('vAir','tune','氛围设置')}${row('vCredit','info','作者信息')}${row('vHide','moon','隐藏工具栏')}
+      </section>
+      <section id="credits" class="vUi" hidden>${brand}
+        <p>理想社区 · 原创作者</p><strong>tank 叔叔</strong><p>创作署名</p><strong>tank 有个理想</strong>
+        <p>一路有你 3.0　·　请驻车欣赏</p><button class="vGold" id="vBack">返回主题</button>
+      </section>`);
+    for(const b of document.querySelectorAll('.vX'))b.onclick=()=>dismiss(false);
+    for(const b of $('vTabs').children)b.onclick=()=>{galleryFilter=b.textContent;updateGallery()};
+    for(const [i,b] of Array.from($('vCards').children).entries()){
+       const [key,,,id]=cards[i];
+       if(key!=='c')b.style.setProperty('--art',assetUrl('./ui/'+key+'.webp'));
+       b.onclick=()=>{
+         if(key==='tour'){
+           if(inSpring())spring.selectTheme('n');
+           if(panel)dismiss(false,true);
+           startTour(Math.max(0,['x','n','c','b'].indexOf(o.scene)),18);return
+         }
+         $(id).click();if(!inSpring()&&key!=='sea')wake(6500)
+       }
+    }
+    $('vSettings').onclick=()=>{if(inSpring()){dismiss(false);spring.wake();$('luluSizes').querySelector('button').focus();return}openPanel('screens')};
+    $('vInfo').onclick=()=>{if(inSpring()){showFilmCredit();return}openPanel('credits')};
+    $('vBack').onclick=()=>openPanel('themes');
+    $('vMoment').onclick=()=> $(({n:'rehearse',c:'unveil',x:'call',b:'makeWish'})[o.scene]).click();
+    $('vMusic').onclick=()=>openPanel('jukebox');$('vScreen').onclick=()=>openPanel('screens');
+    $('vAir').onclick=()=>openPanel('controls');$('vCredit').onclick=()=>openPanel('credits');
+    $('vCapture').onclick=()=>{dismiss(false,true);capture()};$('vHide').onclick=()=>dismiss(false,true);
+    $('vAdvanced').onclick=()=>openPanel('custom');
+    $('vLetter').onclick=()=>openPanel('postcard');
+    $('vEnjoy').onclick=()=>{persist();dismiss(false);wake(5300)};
+    $('vDate').onchange=()=>{o.date=$('vDate').value;persist();render()};
+    Array.from($('vModels').children).forEach((b,i)=>b.onclick=()=>document.querySelector('#garage [data-model="'+i+'"]').click());
+    Array.from($('vLand').children).forEach((b,i)=>{b.onclick=()=>chooseColor(i)});
+    const turn=$('vCarTurn');let dragPose;
+    turn.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;turn.setPointerCapture(e.pointerId);dragPose=[e.clientX,o.angle]};
+    turn.onpointermove=e=>{
+       if(!dragPose||!turn.hasPointerCapture(e.pointerId))return;
+       const p=(dragPose[1]+Math.round((e.clientX-dragPose[0])*36/turn.clientWidth)+72)%36;
+       if(p!==o.angle)carPose(p)
+    };
+    turn.onlostpointercapture=()=>dragPose=null;
+    turn.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();carPose(o.angle+(e.key==='ArrowLeft'?-1:1))}};
+    $('backBtn').onclick=toCustom;
+    $('closeBtn').innerHTML=icon('close');
+    for(const b of document.querySelectorAll('[data-act]'))b.onclick=()=>chooseReel(+b.dataset.act,tourSpan);
+    for(const b of document.querySelectorAll('[data-reel]'))b.onclick=()=>chooseReel(tourIndex%4,+b.dataset.reel);
+    $('editReel').onclick=()=>stopFilm();
+  }
+  function showFilmCredit(){
+    const dialog=document.createElement('dialog');dialog.className='vBio vUi';
+    dialog.innerHTML=Yilu.brand+'<p>理想社区 · 原创作者　tank 叔叔</p><p>创作署名　tank 有个理想</p><button class="vGold">返回主题</button>';
+    dialog.onclose=()=>dialog.remove();dialog.querySelector('button').onclick=()=>dialog.close();
+    document.body.appendChild(dialog);dialog.showModal()
+  }
+  function updateGallery(){
+    const selected=inSpring()?$('lulu').dataset.program:o.scene;
+    const car=sceneData.c;
+    for(const b of $('vTabs').children)b.setAttribute('aria-pressed',String(b.textContent===galleryFilter));
+    for(const b of $('vCards').children){
+      b.hidden=galleryFilter!=='全部'&&galleryFilter!==b.dataset.group;
+      b.setAttribute('aria-pressed',String(b.dataset.k===selected));
+    }
+    $('vCards').dataset.all=String(galleryFilter==='全部');
+    $('vCarCard').parentNode.style.setProperty('--art',sceneUrl(car.color,car));
+    $('vCarCard').previousElementSibling.hidden=!!car.color;
+    $('vCarCard').src=W.views[car.model][0][0];
+    $('vCarCard').alt='理想 '+cars[car.model];
+    $('vMoods').style.visibility=inSpring()?'hidden':'';
+  }
+  function syncV3(){
+    if(!updateDock)return;
+    updateDock(paused,audio.playing,o.scene==='c'?'写纪念词':o.scene==='b'?'写贺卡':'写祝福');
+    if(panel==='options'){
+      const target=$(({n:'rehearse',c:'unveil',x:'call',b:'makeWish'})[o.scene]);
+      $('vMoment').hidden=target.hidden;
+      $('vMoment').innerHTML=Yilu.icon('star')+target.textContent+Yilu.icon('next');
+    }
+    if(panel==='themes')updateGallery();
+    if(panel!=='vehicle')return;
+    Array.from($('vLand').children).forEach((b,i)=>b.style.backgroundImage=sceneUrl(i));
+    $('vStage').querySelector('.vAurora').hidden=!!o.color;
+    $('vStage').style.backgroundImage=sceneUrl(o.color);
+    $('vCarText').firstElementChild.textContent=o.title||'Hello, '+cars[o.model];
+    $('vCarText').lastElementChild.textContent=o.verse;
+    $('vCarTurn').setAttribute('aria-valuenow',String(o.angle));
+    $('vCarImg').alt='理想 '+cars[o.model];
+    $('vCarImg').src=W.views[o.model][o.angle][0];
+    $('vDate').value=o.date||'';
+    for(const [id,v] of [['vModels',o.model],['vLand',o.color]])Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===v)));
+  }
+  function startTour(index,span){
+    const t={at:StarDuet.now(),span,repeat:true,bare:false,tour:index};
+    beginFilm(t);if(take===t)sendPair('film',t.at,{take:t});
+  }
+  function chooseReel(index,span){if(tourStart!==null)startTour(index,span)}
+  function tourBeat(ms){
+    if(tourStart===null||!take)return;
+    const scenes=['x','n','c','b'],duration=tourSpan*1000,idx=Math.max(0,Math.floor((ms-tourStart)/duration));
+    if(tourIndex===idx)return;
+    tourIndex=idx;
+    for(const b of document.querySelectorAll('[data-act]'))b.setAttribute('aria-pressed',String(+b.dataset.act===idx%4));
+    for(const b of document.querySelectorAll('[data-reel]'))b.setAttribute('aria-pressed',String(+b.dataset.reel===tourSpan));
+    const view=o.view;o=sceneData[scenes[idx%4]];o.view=view;
+    audio.change(o.scene);premiere=null;art.afterStart=ms/1000;art.car.restart(ms/1000);
+    art.wish.reset();art.dream.reset();prevRound=-1;art.lastInk='';refresh();
+    $('interaction').setAttribute('aria-label','轻点切换漫游主题和时长，按 Esc 退出');
+  }
+
   function report(){}
   function setupCompanionPages(){}
   function clampSpeed(x){return Math.max(-6,Math.min(6,x))}
@@ -13329,7 +13508,7 @@ const reunion=(()=>{
   $('seaEntry').onclick=()=>{StarDuet.go('sea');
     const choice=inSpring()?$('lulu').dataset.role:o.view;
     const modes={s:'single',w:'wide',p:'pair',l:'left',r:'right'};
-    location.assign('./sea.html?v=duet29'+(modes[choice]?'#'+modes[choice]:''));
+    location.assign('./sea.html?v=duet29&from='+o.scene+(modes[choice]?'#'+modes[choice]:''));
   };
   spring=W.SpringPlayer({
     enabled:canShowSpring,
@@ -13353,7 +13532,7 @@ const reunion=(()=>{
       previous=0;nextPing=0;seen=sameSide=-1e9;wasPaired=false;
       refresh();conceal();ping();
       if(!frameRequest)frameRequest=requestAnimationFrame(animate);
-      if(menu)openPanel('themes');else if(o.scene==='n')wake(6000);
+      if(menu)openPanel('themes');else wake(6000);
     }
   });
   StarDuet.mount();
@@ -13361,7 +13540,7 @@ const reunion=(()=>{
   StarDuet.setup(()=>inSpring()?$('lulu').dataset.program:'main',dest=>{
     if(panel==='postcard'||take||!StarDuet.side)return;
     const side=StarDuet.side;
-    if(dest==='sea'){location.assign('./sea.html?v=duet29#'+(side==='l'?'left':'right'));return}
+    if(dest==='sea'){location.assign('./sea.html?v=duet29&from='+o.scene+'#'+(side==='l'?'left':'right'));return}
     if(dest==='home'||dest==='main'){
       if(inSpring()){history.replaceState(null,'','#n'+side);spring.readRoute();current();refresh();ping()}
       return
@@ -13373,10 +13552,14 @@ const reunion=(()=>{
     seen=-1e9;partnerBusy=false;nextPing=0;returning=true;
     if(!inSpring()&&o){ping();pairingLine()}
   });
-  bind();conceal();
-  if(!spring.readRoute()){refresh();setupCompanionPages();resumeFilm();ping();if(o.scene==='n'&&!take)wake(6800)}
+  bind();setupV3();conceal();
+  if(!spring.readRoute()){refresh();setupCompanionPages();resumeFilm();ping();if(!take)wake(8500)}
   else setupCompanionPages();
   if(!inSpring())frameRequest=requestAnimationFrame(animate);
+  if(!inSpring()&&!take&&new URLSearchParams(location.search).has('gallery')){
+    try{history.replaceState(null,'',location.pathname+location.hash)}catch{}
+    openPanel('themes')
+  }
 
 })(window.Winter);
 

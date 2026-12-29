@@ -1,0 +1,246 @@
+/* 一路有你 3.0 */
+:root{--gold3:#ffda9e;--white3:#fff9ef;--edge3:rgba(255,241,217,.29);--glass3:linear-gradient(145deg,#172338d9,#0b1527c7);--gap3:max(2.25vw,env(safe-area-inset-left));--size3:clamp(13px,min(1.46vw,2.63vh),34px)}
+.vUi,.vUi *{box-sizing:border-box}
+.vUi{color:var(--white3);font:500 var(--size3)/1.32 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.018em;text-align:left;color-scheme:dark}
+.vUi button,.vUi input,.vUi label{font:inherit;color:inherit;letter-spacing:inherit;margin:0}
+.vUi button,.vUi .vRow{display:inline-flex;align-items:center;justify-content:center;gap:.48em;border:0;background:transparent;box-shadow:none;text-shadow:none;min-width:0;min-height:0;width:auto;height:auto;padding:0;border-radius:.6em;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.vUi button:hover{background-color:#e4efff14}
+.vUi button:active{transform:scale(.97);filter:brightness(1.15)}
+.vUi button:focus-visible,.vUi [tabindex]:focus-visible{outline:.14em solid var(--gold3);outline-offset:-.17em}
+.vUi svg,#closeBtn svg{width:1.27em;height:1.27em;flex:none;display:block;stroke:currentColor;fill:none}
+.vUi [hidden],.vUi[hidden]{display:none!important}
+.vUi .vBrand{display:flex;align-items:center;font:bold 1.37em/1.25 "Songti SC","STSong","Noto Serif SC",serif;gap:.36em;letter-spacing:.11em;color:#ffebcd;white-space:nowrap}
+.vBrand svg{width:1.96em;height:1.5em;color:#ffd998;stroke:none;overflow:visible}
+.vUi .vX,#shade #closeBtn{border-radius:50%;border:1px solid #fff7e5a1;width:1.9em;height:1.9em;display:flex;align-items:center;justify-content:center;padding:0;background:transparent}
+.vUi .vX svg{width:1.1em;height:1.1em}
+#menu,#tools{visibility:hidden!important;pointer-events:none!important;opacity:0!important}
+#vDock{position:fixed;z-index:14;inset:auto max(var(--gap3),env(safe-area-inset-right)) max(2.45vh,env(safe-area-inset-bottom)) var(--gap3);display:flex;align-items:center;justify-content:space-between;pointer-events:none;transition:opacity .32s,visibility .32s,transform .32s;line-height:1;font-weight:520}
+#menu.away~#vDock,#menu[hidden]~#vDock,body.luluActive #vDock,body.quiet:not(.paused) #vDock,body.rolling #vDock,body.vPanel #vDock{opacity:0;visibility:hidden;transform:translateY(.45em)}
+.vIsland{pointer-events:auto;display:flex;align-items:center;padding:.44em .51em;gap:.1em;border-radius:4em;background:var(--glass3);border:1px solid #fff5da5e;box-shadow:0 .28em 1em #02081544,inset 0 1px #ffffff0c;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#vDock button{height:2.46em;border-radius:3em;padding:0 .79em;min-width:2.85em;flex:none}
+#vDock button svg{width:1.34em;height:1.34em}
+#vDock .vIsland:last-child{gap:.23em;padding-left:.8em}
+#vDock .vIsland:last-child button:not(#vPrimary){padding:0 .45em}
+#vDock #vPrimary,.vUi .vGold,body #starBox #starStart,#vModels [aria-pressed=true]{color:#1b1720;background:linear-gradient(120deg,#ffe5af,#ffcf8e);font-weight:650;box-shadow:inset 0 1px 1px #fff7df78}
+#vDock #vPrimary{height:2.24em;margin-right:.3em;padding-inline:1.04em}
+.vUi .vHead,.vUi .vFoot,.vFoot>div{display:flex;align-items:center;justify-content:space-between}
+#vGallery,#vVehicle{display:none}
+body #shade[data-page=themes],body #shade[data-page=vehicle]{display:block!important;position:fixed;inset:0;width:100%;height:100%;padding:0;background:#071120;backdrop-filter:none}
+body #shade[hidden]{display:none!important}
+#shade[data-page=themes] #panel,#shade[data-page=vehicle] #panel{display:none!important}
+#shade[data-page=themes] #vGallery{position:absolute;inset:0;padding:0 max(1.95vw,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(1.95vw,env(safe-area-inset-left));display:grid;grid-template-rows:13.1% minmax(0,1fr) 17.4%;font-size:clamp(14px,min(1.93vw,3.44vh),44px);background:radial-gradient(ellipse 25% 25% at 100% 0%,#75452c52,transparent),radial-gradient(ellipse 32% 32% at 0 100%,#75452c50,transparent),radial-gradient(ellipse 55% 35% at 90% 110%,#9260333d,transparent),linear-gradient(135deg,#0c1423,#040e1e 41%,#091321)}
+#vGallery .vHead{padding:0 .31em 1vh .7em}
+#vTabs{display:flex;align-items:center;gap:2.36em;position:relative;right:3.1em;height:100%}
+#vTabs button{position:relative;height:88%;border-radius:0;padding-inline:.25em;letter-spacing:.06em}
+#vTabs [aria-pressed=true]{color:var(--gold3);font-weight:650}
+#vTabs [aria-pressed=true]:after{content:"";position:absolute;bottom:6%;height:.15em;width:2.05em;background:var(--gold3);border-radius:1em;box-shadow:0 0 .65em #ffda9e52}
+#vCards{display:grid;gap:1.16vh;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+#vCards[data-all=false]{display:flex;justify-content:center;align-items:center;gap:1.8vw}
+#vCards[data-all=false] .vTile{width:30%;height:70%}
+#vCards .vTile{isolation:isolate;position:relative;border-radius:min(2.55vh,1.48vw);overflow:hidden;border:1px solid #e3eaff38;background:#111f36;box-shadow:0 .4em 1.1em #02071178;transition:filter .18s,transform .19s}
+.vTile:before,.vTile:after{content:"";position:absolute;inset:0;pointer-events:none}
+.vTile:before{z-index:-2;background:var(--art) center 47%/cover no-repeat}
+#vCards .vTile:after{z-index:0;background:linear-gradient(0deg,#02091dd6 0,#08122469 17%,transparent 46%);border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff0f}
+#vCards .vTile[aria-pressed=true]:after{box-shadow:inset 0 0 0 .142em var(--gold3)}
+#vCards .vTile[aria-pressed=true]{border-color:#ffdfac;box-shadow:0 0 1.15em #ffca7d24}
+#vCards .vTile:hover{filter:brightness(1.12)}
+.vTile[data-k=c]:before{background-position:17% center}
+#vCards .vTile[data-k=x]:before{background-position:50% 5%}
+#vCarCard{position:absolute;width:123%;max-width:none;max-height:93%;object-fit:contain;bottom:12%;left:50%;transform:translateX(-43%);filter:drop-shadow(0 .45em .25em #030b1a99)}
+.vTile .vLabel{z-index:1;position:absolute;bottom:.55em;left:.68em;font-size:1.015em;font-weight:640;letter-spacing:.05em;text-shadow:0 .08em .38em #000}
+.vTile i,.vTile b,#vLand i{border-radius:50%;height:1.25em;width:1.25em;display:grid;place-items:center;position:absolute;right:.55em;top:.55em;background:linear-gradient(140deg,#ffecb9,#ffbf75);color:#131d30;box-shadow:0 .08em .58em #0005;z-index:1}
+.vTile b{background:#09111f80;color:white;border:1px solid #fff9}
+.vTile i svg,#vLand i svg{width:76%;height:76%}
+.vTile b svg{width:57%;height:57%}
+.vTile:not([aria-pressed=true]) i,#vLand button:not([aria-pressed=true]) i,.vTile[aria-pressed=true] b{display:none}
+.vFoot{padding:.15em .18em 0;font-size:.89em}
+.vFoot button{padding:0 1.26em;height:2.47em;border-radius:2em;gap:.62em;letter-spacing:.065em;font-weight:500}
+.vFoot button svg{height:1.47em;width:1.47em}
+.vFoot>div:last-child button:last-child{padding-right:.34em}
+.vFoot>div:last-child button:first-child:after{content:"";height:1.42em;width:1px;position:relative;left:1.26em;background:#fff2d92b}
+#vMoods{border-radius:3em;padding:.15em;background:#ffffff0b;border:1px solid #ffffff3d;box-shadow:inset 0 1px 1px #ffffff12}
+#vMoods button{border:1px solid transparent;padding:0 1.48em}
+#vMoods [aria-pressed=true]{background:linear-gradient(100deg,#ffdfb52b,#d3ab791d);border-color:#ffdda3cf;color:var(--gold3);box-shadow:inset 0 0 .68em #ffd8a324,0 0 .58em #ffc67031}
+body #shade[data-page=vehicle] #vVehicle{display:flex;position:absolute;inset:0;align-items:stretch;background:#0a1528;font-size:clamp(14px,min(1.68vw,3vh),38px);--tray:38.8vw}
+#vStage{flex:1;position:relative;background:17% center/cover no-repeat;isolation:isolate;margin-right:-3vw;overflow:hidden}
+#vStage:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 76%,#0a1528 100%),linear-gradient(0deg,#03142dba,transparent 26%,transparent 50%,#04122f66)}
+#vStage .vBrand{position:absolute;left:2.6vw;top:2.8vh}
+#vCarText{position:absolute;top:13%;left:7%;right:12%;text-align:center;color:#ffe7bf;text-shadow:0 3px 16px #081029}
+#vCarText strong{display:block;font:italic 500 min(7.65vw,13.6vh)/1.1 "Times New Roman","Songti SC",serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vCarText span{display:block;margin-top:.25em;letter-spacing:.24em;font:1.15em "Songti SC",serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vCarTurn{position:absolute;inset:35% 6% 0 0;touch-action:none;cursor:grab;display:flex;justify-content:center;align-items:flex-start}
+#vCarTurn:active{cursor:grabbing}
+#vCarImg{width:112%;height:76%;max-width:none;object-fit:contain;flex:none;transform:translateX(1%);pointer-events:none;filter:drop-shadow(0 2vh 1vh #030713aa);-webkit-box-reflect:below -10.7vh linear-gradient(transparent 15%,#ffffff47)}
+.vTurnCue{position:absolute;bottom:7vh;color:#ffe9c3;display:grid;justify-items:center;gap:.22em;text-shadow:0 1px 8px #020817}
+.vTurnCue svg{width:4.3em;height:1.25em}
+#vTray,body #shade #panel,.vBio,body #starCard,body #layoutPanel,#vSeaMore{background:linear-gradient(143deg,#182b44f2,#0c1c33f7 62%,#0a172af7)!important;color:var(--white3);border:1px solid var(--edge3)!important;border-radius:1.12em;box-shadow:0 1em 4em #03081966;backdrop-filter:blur(21px);--tone:var(--gold3);--lit:var(--gold3)}
+#vTray{position:relative;margin:2.3vh 1.35vw 2.9vh 0;padding:2.55vh 2.25vw 4.05vh;width:var(--tray);display:flex;flex-direction:column;justify-content:space-between;overflow:auto}
+#vTray>*{flex:none}
+#vTray strong,#vSeaMore strong{font-size:1.62em;letter-spacing:.08em}
+.vUi .vRow,.vUi .vField{display:flex;position:relative;justify-content:flex-start;align-items:center;gap:.8em;min-height:2.1em;width:100%}
+.vUi .vRow{border-bottom:1px solid #edf4ff2d;border-radius:0;min-height:2.8em;padding:0 .2em}
+.vUi .vRow svg:last-child{margin-left:auto;width:1.1em}
+#vDate{margin-left:auto;padding:0;border:0;min-height:2em;max-width:56%;background:none;box-shadow:none;color:#fff9ee}
+#vDate+svg{margin-left:0}
+#vModels,#vLand{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;margin:.25em 0 .65em}
+#vModels button,#vLand button{border:1px solid var(--edge3);border-radius:.64em;min-height:2.25em}
+#vLand{grid-template-columns:repeat(4,1fr)}
+#vLand button{height:14vh;background-size:cover;background-position:25% center;position:relative}
+#vLand i{right:.33em;top:.33em;width:1em;height:1em}
+#vLand [aria-pressed=true]{border:.15em solid var(--gold3)}
+.vUi .vGold{margin-top:.65em;width:100%;border-radius:.56em;min-height:2.36em;font-size:1.24em}
+body #shade:not([data-page=themes]):not([data-page=vehicle]){background:linear-gradient(90deg,#070d1d15,#0a132338)}
+body #shade #panel{font-size:clamp(15px,2.5vh,32px);width:clamp(410px,40vw,72vh);max-height:96vh;max-width:100%}
+#options,#credits{font-size:1.1em}
+#options button,#vSeaMore button.vRow{min-height:3.35em}
+#credits p,.vBio p{opacity:.76;margin:1.3em 0 .2em}
+#credits .vBrand,.vBio .vBrand{font-size:1.8em}
+.vBio{padding:2em}
+#screens .tank-credit,#duetCode{display:none}
+#custom:not([hidden]){display:flex;flex-direction:column}
+#custom #quickTools{order:-1}
+body #starBox{background:#050d1f70;backdrop-filter:blur(9px)}
+body #starBox #starCard{padding:1.35em 1.65em;font-size:clamp(15px,2.5vh,30px);width:min(92vw,32em);max-height:94vh;overflow:auto}
+body #starBox #starPad{display:grid;grid-template-columns:repeat(6,1fr);gap:.42em}
+body #starBox #starPad button{grid-column:auto;min-height:2.2em;font-size:1.18em;border-radius:.53em;margin:0;min-width:0;padding:0}
+body #starBox #starPad #starStart{font-size:1em}
+body #starBox #starNumber,body #starBox #starDigits{font:600 2.4em/1.4 system-ui;letter-spacing:.35em;color:var(--gold3);text-align:center;padding:.26em 0 .26em .35em;width:100%;height:auto}
+body #starBox #starHead strong{font-size:1.42em}
+body #starTip{top:2.2vh;left:auto;right:var(--gap3);transform:none;font-size:max(13px,2.05vh);max-width:70vw}
+body #tools{display:none}
+body #restore{top:auto!important;left:var(--gap3);bottom:2.5vh!important}
+body #layoutPanel,body #vSeaMore{position:fixed;inset:auto auto max(2.5vh,12px) var(--gap3);width:min(93vw,32em);max-height:95vh;overflow:auto;z-index:50;font-size:clamp(14px,2.4vh,27px);padding:1.22em}
+body #vSeaMore[hidden]{display:none}
+#vSeaMore .vHead{margin-bottom:.6em}
+#vSeaMore p{font-size:.92em;color:#d4deeb;line-height:1.6}
+body #vSeaMore .vX{width:2em;height:2em}
+#vFilmCue{position:fixed;inset:30% 15% auto;text-align:center;color:white;font-size:4vh;z-index:61;text-shadow:0 0 1em #001;background:none;pointer-events:none}
+#vFilmCue b{display:block;font-size:13vh}
+body #luluBack,body #luluTools,body #luluFull{border-color:var(--edge3);background:var(--glass3)}
+body #lulu [aria-pressed=true]:not(#luluSound){background:#ffe1a8;color:#182039}
+
+/* A single panoramic viewport uses two inset halves and height-based controls. */
+@media(min-aspect-ratio:5/2){
+ :root{--size3:clamp(15px,3vh,42px);--gap3:max(1.65vw,env(safe-area-inset-left))}
+ #vDock button{padding:0 1.08em}
+ #vDock .vIsland:last-child{gap:.7em}
+ #shade[data-page=themes] #vGallery{padding-inline:1.6vw;font-size:clamp(15px,3.8vh,51px);grid-template-rows:14% minmax(0,1fr) 16%}
+ #vTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.75vw;position:absolute;inset:0 31% auto;height:12.9vh}
+ #vTabs button{justify-self:center}
+ #vCards{column-gap:1.06vw;row-gap:1.65vh}
+ #vCards .vTile{border-radius:2.6vh;background:linear-gradient(135deg,#202d46,#0d1831)}
+ #vCards .vTile:before{left:13%;background-size:cover;background-position:50% 48%;-webkit-mask-image:linear-gradient(to right,transparent,#000 33%);mask-image:linear-gradient(to right,transparent,#000 33%)}
+ #vCards .vTile[data-k=c]:before{left:0;background-position:37% center;mask:none;-webkit-mask-image:none}
+ #vCards .vTile[data-k=x]:before{background-position:50% 38%}
+ #vCarCard{width:87%;left:55%;bottom:3%;height:92%;transform:translateX(-42%)}
+ #vCards .vTile:after{background:linear-gradient(35deg,#000d22c7,transparent 60%)}
+ .vTile .vLabel{bottom:.71em;left:.93em}
+ #vCards[data-all=false] .vTile{width:23vw;height:53vh}
+ body #shade[data-page=vehicle] #vVehicle{--tray:34vw;font-size:3.22vh}
+ #vTray{margin:2.2vh 8vw 2.6vh -6vw;padding:2.6vh 2.55vw}
+ #vStage{margin-right:0;background-position:27% 53%}
+ #vStage:before{background:linear-gradient(90deg,transparent 58%,#0a1528 99%),linear-gradient(0deg,#061733a6,transparent 27%)}
+ #vCarText{left:2%;right:12%;top:11%}
+ #vCarTurn{right:10%;top:32%}
+ #vCarImg{height:80%;width:102%;transform:translateX(1%)}
+ #vLand button{height:13.5vh}
+ #vTray .vRow{min-height:2.49em}
+ body #shade #panel{width:min(40vw,85vh);font-size:clamp(15px,2.86vh,38px)}
+ body #layoutPanel,body #vSeaMore{width:78vh}
+ body #starBox #starCard{width:84vh}
+}
+@media(max-aspect-ratio:3/2),(max-width:880px){
+ #vDock button{padding-inline:.62em}
+ #vTabs{gap:1.2em;right:1em}
+ #vTray{padding:2.2vh 2vw;--tray:43vw}
+ #vLand button{height:12vh}
+}
+@media(max-aspect-ratio:6/5),(max-width:700px){
+ :root{--size3:clamp(13px,2.4vw,18px)}
+ #vDock{bottom:max(2.8vh,env(safe-area-inset-bottom));flex-direction:column-reverse;align-items:center;gap:.45em}
+ #vDock button{padding-inline:.62em;gap:.28em}
+ #vDock .vIsland:first-child{width:min(100%,31em);justify-content:space-around}
+ #vDock .vIsland:last-child{padding-block:.2em}
+ #vDock button svg{width:1.15em;height:1.15em}
+ #vDock #vPrimary{font-size:.96em}
+ #shade[data-page=themes] #vGallery{padding:0 3.4vw env(safe-area-inset-bottom);grid-template-rows:14% 73% 13%;font-size:clamp(13px,3.55vw,22px)}
+ #vGallery .vHead{display:grid;grid-template-columns:1fr auto;grid-template-rows:52% 48%;padding:0}
+ #vTabs{grid-column:1/3;grid-row:2;justify-content:space-between;gap:0;right:0;width:100%}
+ #vTabs [aria-pressed=true]:after{bottom:0}
+ #vCards{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:1vh}
+ #vCards[data-all=false]{display:grid;grid-template-rows:repeat(3,minmax(0,1fr))}
+ #vCards[data-all=false] .vTile{width:100%;height:100%}
+ #vCards .vTile{border-radius:1em}
+ .vFoot{flex-direction:column;justify-content:center;gap:.35em;font-size:.94em}
+ .vFoot>div:last-child button:last-child{padding-right:1.26em}
+ #shade[data-page=vehicle] #vVehicle{flex-direction:column}
+ #vStage{margin:0;width:100%;flex:1 0 38%;background-position:center}
+ #vStage .vBrand{font-size:1em;top:1.3vh}
+ #vCarText{top:15%;right:7%}
+ #vCarTurn{right:0;top:32%}
+ #vCarImg{width:112%;transform:none;-webkit-box-reflect:unset}
+ .vTurnCue{bottom:1.1vh;font-size:.95em}
+ .vTurnCue svg{display:none}
+ #vTray{margin:0 2.5vw 1.6vh;width:auto;max-height:60vh;padding:1.2em 1.45em}
+ #vLand button{height:9vh}
+ body #shade #panel{width:100%;max-height:93vh}
+}
+@media(max-width:397px){#vDock button{padding-inline:.32em}#vDock .vIsland:first-child{padding-inline:.18em}}
+@media(max-width:350px){#vDock .vIsland:first-child button{flex-direction:column;height:3em}}
+@media(max-height:530px) and (min-aspect-ratio:3/2){
+ :root{--size3:clamp(11px,1.58vw,2.82vh)}
+ #vDock{flex-direction:row}
+ #vDock button{padding-inline:.52em}
+ #shade[data-page=themes] #vGallery{font-size:clamp(12px,3.42vh,18px)}
+ #vTray{padding-block:2vh}
+ #vTray .vField,#vTray .vRow{min-height:2.15em}
+ #vLand button{height:11vh}
+ #vTray .vGold{min-height:2em;margin-top:.24em}
+ #vTray strong{font-size:1.42em}
+}
+@media(prefers-reduced-motion:reduce){#vDock,#vCards .vTile{transition:none}}
+
+/* Put the keypad action in its own sixth cell, even when the legacy stylesheet follows. */
+body #starBox #starCard #starPad #starStart{grid-column:auto;background:linear-gradient(115deg,#ffe7b6,#ffcf93);color:#191523}
+body #starBox #starCard #starPad button:nth-child(6){font-size:.98em}
+body #starBox #starCard #starStatus{font-size:1.16em;margin:.5em 0}
+body #starBox #starCard #starHelp{font-size:.96em;margin:.54em 0}
+body #starBox #starCard #starPrivacy{font-size:.82em}
+#vDock{z-index:2}
+body #toast{bottom:16%}
+#menu.firstTap~#vDock:before{content:"再点一下，点亮长安";position:absolute;left:50%;bottom:130%;transform:translateX(-50%);background:var(--glass3);padding:.75em 1.25em;border-radius:4em;white-space:nowrap}
+#vCards .vTile[data-k=c]:before{background-image:var(--art),linear-gradient(to bottom,#316785,transparent)}
+#vCards .vTile[data-k=c] .vLabel{z-index:2}
+#vCards .vTile[data-k=c] .vAurora,#vStage .vAurora{position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('../assets/boreal.webp') 74% 0/cover no-repeat;mix-blend-mode:screen;opacity:.79;-webkit-mask-image:linear-gradient(180deg,black 4%,transparent 58%);mask-image:linear-gradient(180deg,black 4%,transparent 58%)}
+#vStage .vAurora{right:0;opacity:.68;-webkit-mask-image:radial-gradient(ellipse 57% 56% at 53% 6%,#000 5%,transparent 81%);mask-image:radial-gradient(ellipse 57% 56% at 53% 6%,#000 5%,transparent 81%)}
+@media(min-aspect-ratio:5/2){
+ #vCards .vTile:not([data-k=c]):before{left:auto;right:0;height:100%;aspect-ratio:1.36;background-position:50% 49%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%);mask-image:linear-gradient(90deg,transparent,#000 20%)}
+ #vCards .vTile .vBleed{position:absolute;inset:-10%;background:var(--art) center/cover;filter:blur(.48em);opacity:.4;z-index:-3}
+ #vCards .vTile[data-k=x]:before{background-position:50% 2%}
+ #vCards .vTile[data-k=sea]:before{background-position:50% 42%}
+ #vCards .vTile[data-k=b]:before{background-position:50% 30%}
+ #vCards .vTile .vLabel{bottom:.98em}
+}
+
+#vDock button span{display:inline}
+#vDock .vIsland{min-width:0}
+@media(max-aspect-ratio:11/10){
+ body[data-theme=n] #vDock{flex-direction:column;top:max(1.4vh,env(safe-area-inset-top));bottom:max(1.55vh,env(safe-area-inset-bottom))}
+ body[data-theme=n] #vDock .vIsland:last-child{position:absolute;top:60%}
+ body[data-theme=n] #vDock .vIsland:first-child{align-self:center}
+ body[data-theme=n] #vDock .vIsland:first-child button{flex-direction:column;gap:.2em;min-height:3.1em}
+ body[data-theme=n] #vDock:before{bottom:22%}
+ #vDock button{gap:.28em}
+ #vGallery .vFoot>div:last-child button{min-height:3.1em}
+}
+@media(max-height:530px) and (min-aspect-ratio:3/2){
+ #vDock{font-size:clamp(11px,min(1.7vw,3.25vh),17px)}
+ #vDock button{padding-inline:.49em}
+}
+@media(min-aspect-ratio:5/2) and (max-height:450px){
+ #vDock{font-size:max(12px,3.55vh)}
+ #vDock button{padding-inline:.75em}
+ #vTray{font-size:max(12px,3.2vh)}
+ #vTray .vRow,#vTray .vField{min-height:2em}
+}
+
