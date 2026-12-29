@@ -6,7 +6,111 @@
   <meta name="theme-color" content="#081626">
   <title>超充站站长 · Supercharger Station Tycoon</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23081724'/%3E%3Cpath fill='%2351eec4' d='M16 3h8l-5 10h8L11 30l2-11H6z'/%3E%3C/svg%3E">
-  <style>
+  <script>/* Local builds use separate storage, including games in opaque file frames. */
+(function(w,d){
+ 'use strict';
+ const game='supercharger-tycoon',hall=game==='hall',embedded=!hall&&w!==w.parent,doc=d.documentElement;
+ // Published storage names are left untouched. A local copy cannot fall back to real or older preview records.
+ const published=location.protocol==='https:'&&location.host==='tank-laoqu.github.io'&&location.pathname.startsWith('/yilu/7/');
+ const scope=published?'':'tank-local-stars-27:';
+ const origin=location.protocol==='file:'?'*':location.origin;
+ const key=scope+'tank-co-v1:display:edition1',allowed=['auto','day','night'];
+ const fileHead='park-slot-'+game+'?';
+ const fileSlot=embedded&&location.protocol==='file:'&&w.name.startsWith(fileHead)?w.name.slice(fileHead.length):'';
+ const system=w.matchMedia('(prefers-color-scheme: light)');
+ doc.dataset.cabin=game;
+ let hands=navigator.maxTouchPoints>0||'ontouchstart' in w||w.matchMedia('(any-pointer:coarse)').matches;
+ doc.dataset.hands=hands?'touch':'desktop';
+ w.addEventListener('pointerdown',e=>{
+  if(!hands&&(e.pointerType==='touch'||e.pointerType==='pen')){hands=true;doc.dataset.hands='touch'}
+ },{capture:true,passive:true});
+ let value='auto',inherited=false;
+ try{const saved=localStorage.getItem(key);if(allowed.includes(saved))value=saved}catch{}
+ const message=payload=>{const f=d.querySelector('#viewer iframe');if(hall&&f?.contentWindow)f.contentWindow.postMessage(payload,origin)};
+ function sync(){
+  const shade=value==='auto'?(system.matches?'day':'night'):value;
+  doc.dataset.light=shade;doc.dataset.appearance=value;
+  const meta=d.head?.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=shade==='day'?'#eaf3f5':'#0b2229';
+  d.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mood===value)));
+  const host=d.querySelector('[data-park-wardrobe]');if(host)host.dataset.light=shade;
+  message({type:'TANK_CAB_LIGHT',value});
+  w.dispatchEvent(new CustomEvent('tank-appearance',{detail:{shade,value}}))
+ }
+ const listen=e=>e.origin===location.origin||(location.protocol==='file:'&&e.origin==='null');
+ w.addEventListener('message',e=>{
+  if(!e.data||typeof e.data!=='object'||!listen(e))return;
+  if(hall){
+   if(e.source===d.querySelector('#viewer iframe')?.contentWindow&&e.data.type==='TANK_CAB_QUERY')sync();
+  }else if(embedded&&e.source===w.parent&&e.data.type==='TANK_CAB_LIGHT'&&allowed.includes(e.data.value)){
+   value=e.data.value;inherited=true;sync();
+  }
+ });
+ function change(v){
+  if(!allowed.includes(v)||!hall)return false;
+  value=v;sync();
+  try{localStorage.setItem(key,v);return localStorage.getItem(key)===v}catch{return false}
+ }
+ w.addEventListener('storage',e=>{
+  if(e.key===key&&!inherited){value=allowed.includes(e.newValue)?e.newValue:'auto';sync()}
+ });
+ const follow=()=>{if(value==='auto')sync()};
+ if(system.addEventListener)system.addEventListener('change',follow);else system.addListener?.(follow);
+ sync();
+ d.addEventListener('DOMContentLoaded',()=>{
+  sync();
+  if(embedded)w.parent.postMessage({type:'TANK_CAB_QUERY'},origin);
+ },{once:true});
+
+ // A third contact belongs to the browser. Cancel game drags, release capture and leave default actions untouched.
+ const points=new Map();
+ let reserved=false,internal=false;
+ function cancelPointers(){
+  internal=true;
+  try{
+   for(const [pointerId,record] of points){
+    if(!record.sent)continue;
+    const {el,x,y}=record;
+    let target=el?.isConnected?el:d;
+    try{
+     if(!target.hasPointerCapture?.(pointerId)){
+      const grab=d.elementsFromPoint(x,y).find(n=>n.hasPointerCapture?.(pointerId));if(grab)target=grab;
+     }
+     target.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true,composed:true,cancelable:false,pointerId,pointerType:'touch',isPrimary:record.primary,clientX:x,clientY:y,buttons:0,pressure:0}));
+     if(target.hasPointerCapture?.(pointerId))target.releasePointerCapture(pointerId);
+    }catch{}
+    record.sent=false
+   }
+  }finally{internal=false}
+ }
+ function touchPointer(e){
+  if(internal||e.pointerType!=='touch')return;
+  const id=e.pointerId;
+  if(e.type==='pointerdown')points.set(id,{el:e.composedPath()[0],x:e.clientX,y:e.clientY,primary:e.isPrimary,sent:!reserved&&points.size<2});
+  if(!reserved&&points.size>=3){reserved=true;cancelPointers()}
+  if(reserved)e.stopImmediatePropagation();
+  const ref=points.get(id);if(ref){ref.x=e.clientX;ref.y=e.clientY}
+  if(e.type==='pointercancel'||e.type==='pointerup'){
+   points.delete(id);
+   if(!points.size)reserved=false;
+  }
+ }
+ for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])w.addEventListener(type,touchPointer,{capture:true,passive:true});
+ let systemTouch=false;
+ for(const type of ['touchstart','touchmove','touchend','touchcancel'])w.addEventListener(type,e=>{
+  if(e.touches.length>=3)systemTouch=true;
+  if(systemTouch)e.stopImmediatePropagation();
+  if(!e.touches.length)systemTouch=false
+ },{capture:true,passive:true});
+ const release=()=>{points.clear();reserved=systemTouch=false};
+ w.addEventListener('pagehide',release,true);
+ d.addEventListener('visibilitychange',()=>{if(d.hidden)release()},true);
+ const view=()=>{const v=w.visualViewport;doc.style.setProperty('--cabH',(v?v.height:w.innerHeight)+'px');doc.style.setProperty('--cabY',(v?v.offsetTop:0)+'px')};
+ view();w.visualViewport?.addEventListener('resize',view);w.visualViewport?.addEventListener('scroll',view);w.addEventListener('resize',view);
+ Object.defineProperty(w,'ParkCab',{value:Object.freeze({game,hall,scope,fileSlot,change,sync,get mode(){return value},get touch(){return hands}})});
+})(window,document);
+</script>
+<style>
 :root {
   color-scheme:dark;
   --ink:#e1eff6;
@@ -437,12 +541,13 @@ h2{font-size:32px;line-height:44px;font-weight:700;letter-spacing:1px}
 'use strict';
 const game='supercharger-tycoon', param=new URLSearchParams(location.search),embedded=w.parent!==w;
 // Legacy games keep their exact original keys, including alternate historical keys.
-const key='tank-co-v1:',space=game==='ice-duel'?key+'game:':'', names=['主驾','副驾'];
+const key=ParkCab.scope+'tank-co-v1:',space=game==='ice-duel'?key+'game:':ParkCab.scope, names=['主驾','副驾'];
 if(embedded){
  try{
   const f=w.frameElement;
-  if(f&&f.dataset.id===game&&f.dataset.orbit){
-   const data=new URLSearchParams(f.dataset.orbit);
+  const slot=f&&f.dataset.id===game?f.dataset.orbit:ParkCab.fileSlot;
+  if(slot){
+   const data=new URLSearchParams(slot);
    for(const name of ['looks','play','p1','p2','n1','n2','session','slot']){
     if(data.has(name))param.set(name,data.get(name));
    }
@@ -6588,7 +6693,7 @@ const Panels = (() => {
       .join('');
     return frame(
       '站长指南',
-      '每 3 分钟经营一天。按车型分配车位，达成当天的满电放行目标可领奖金。',
+      '每 3 分钟经营一天。按车型分配车位，达成当天的满电放行目标，额外获得游戏金币。',
       '<div class="guideGrid">' + text + '</div>',
       button('back', 'glass', '返回', 'back') +
         button('catalog', 'glass', '车型图鉴', 'guide') +
@@ -6650,7 +6755,7 @@ const Panels = (() => {
     const bill = [
       ['电费', '含高峰加收 ' + r.peakFees + '，未满电清算 ' + r.partial, r.fees],
       ['补给小费', '已服务 ' + r.gifts + ' 次', r.tips],
-      ['目标奖金', r.bonus ? '已完成放行目标' : '还差 ' + (r.goal - r.served) + ' 辆', r.bonus],
+      ['达标奖励金币', r.bonus ? '已完成放行目标' : '还差 ' + (r.goal - r.served) + ' 辆', r.bonus],
     ];
     const notes =
       '排队流失 ' +
@@ -7401,6 +7506,97 @@ function sizes() {
   document.addEventListener('lostpointercapture', interrupted);
 })();
 
+</script>
+<style data-contest="game.css">
+:root[data-light=day]{color-scheme:light}
+:root[data-light=night]{color-scheme:dark}
+#viewAdvisory{position:fixed;z-index:2147483611;bottom:max(16px,env(safe-area-inset-bottom));top:auto;left:50%;transform:translateX(-50%);width:max-content;height:auto;min-height:44px;background:#14313df5;color:#fff9e8;border:1px solid #ffffff38;border-radius:30px;padding:8px 18px;box-shadow:0 3px 15px #03163236;font:600 15px/1.25 system-ui,sans-serif;touch-action:manipulation}
+#viewAdvisory[hidden]{display:none!important}
+/* Native controls keep each game's palette; a matte control tier remains legible in sun. */
+:root[data-light=day]{
+ --porcelain:linear-gradient(153deg,#fffffff7,#dceef8f5);
+ --onIce:#15364c;--litEdge:#ffffffd1;--lift:0 2px 8px #0a24463b,inset 0 1px #fff;
+ --shadeGlass:linear-gradient(162deg,#21466e,#18345a);
+ --dayMask:linear-gradient(170deg,#7cacc580,#142d4f9c)
+}
+[data-light=day][data-cabin=ice-duel] #header .glass,
+[data-light=day][data-cabin=five-lights] #board .glass,
+[data-light=day][data-cabin=i6-escape] :is(#backbar button,#options,#mainmenu .choices button),
+[data-light=day][data-cabin=carrot-guard] #ui :is(.nav,.round,.slab):not(.active),
+[data-light=day][data-cabin=supercharger-tycoon] :is(.homeTools button,.hero .glass:not(.primary)),
+[data-light=day][data-cabin=fruit-slice] :is(#intro .chip,#hud #pause),
+[data-light=day][data-cabin=yilu-match] #station :is(.homeBar .round,.homeBar .soft,.hallReturn){
+ color:var(--onIce);background:var(--porcelain);border-color:var(--litEdge);text-shadow:none;box-shadow:var(--lift)
+}
+[data-light=day][data-cabin=ice-duel] #header .glass svg,
+[data-light=day][data-cabin=carrot-guard] #ui .slab small,
+[data-light=day][data-cabin=carrot-guard] #ui .nav svg,
+[data-light=day][data-cabin=i6-escape] #options button,
+[data-light=day][data-cabin=i6-escape] #pause .ico,
+[data-light=day][data-cabin=i6-escape] #mainmenu .choices .ico{color:#185579}
+[data-light=day][data-cabin=ice-duel] .law{background:linear-gradient(90deg,#00458000,#104077bc 21%,#124979bd 80%,#00457e00)}
+[data-light=day][data-cabin=ice-duel] #pitch{background-color:#a9d3ea}
+[data-light=day][data-cabin=ice-duel] #veil,[data-light=day][data-cabin=i6-escape] #shade,
+[data-light=day][data-cabin=five-lights] #shade,[data-light=day][data-cabin=merge-flagship] #shade,
+[data-light=day][data-cabin=carrot-guard] #veil,[data-light=day][data-cabin=supercharger-tycoon] #overlay,
+[data-light=day][data-cabin=fruit-slice] .modal{background:var(--dayMask)}
+[data-light=day][data-cabin=ice-duel] #panel{background:radial-gradient(ellipse at 5% -36%,#2786a2,transparent 63%),linear-gradient(140deg,#174e7b,#152e55);border-color:#d8f9ffb8}
+[data-light=day][data-cabin=ice-duel] #panel .strap{color:#e8f9ff}
+[data-light=day][data-cabin=ice-duel] #panel .close,
+[data-light=day][data-cabin=five-lights] #dialog .glass#close{background:var(--porcelain);color:var(--onIce);text-shadow:none}
+[data-light=day][data-cabin=five-lights] #board #audio[aria-pressed=true]{color:#0a638a;border-color:#a1e6ff}
+[data-light=day][data-cabin=five-lights] #board .scenery{filter:brightness(1.18) saturate(.92)}
+[data-light=day][data-cabin=five-lights] #board .message{color:white;text-shadow:0 2px 8px #001c39}
+[data-light=day][data-cabin=five-lights] #dialog{--muted:#d0e4f1;--line:#d6f8ff66;background:linear-gradient(140deg,#243e5e,#112c47);border-color:#c2e2f499}
+[data-light=day][data-cabin=i6-escape] #options button+button:before{background:#214a6138}
+[data-light=day][data-cabin=i6-escape] #modal{background:linear-gradient(140deg,#23556a,#124560 84%);border-color:#c1e6f5c2}
+[data-light=day][data-cabin=i6-escape] .tools{background:#144360f2}
+[data-light=day][data-cabin=carrot-guard] #panel{background:linear-gradient(160deg,#244e6a,#1b3154);border-color:#c5ebfdc7}
+[data-light=day][data-cabin=carrot-guard] #ui :is(.nav,.round).active{color:#ffe28c;border-color:#fff4c3}
+[data-light=day][data-cabin=fruit-slice] :is(#intro .chip,#hud #pause) svg{color:#174965;stroke:currentColor}
+[data-light=day][data-cabin=fruit-slice] .modal .panel{background:linear-gradient(170deg,#13536a,#103754 75%);border-color:#fce8b1}
+[data-light=day][data-cabin=fruit-slice] .modal .panel p{color:#e2f9fb}
+[data-light=day][data-cabin=sunset-duel] #board :is(.soft,.room,.round){color:#552512;background:linear-gradient(170deg,#fff4cb,#ffd691);border-color:#fff2b9;box-shadow:0 2px 5px #4c120d44;text-shadow:none}
+[data-light=day][data-cabin=sunset-duel] #board :is(.soft,.room,.round) .icon{color:#844314}
+[data-light=day][data-cabin=sunset-duel] #veil{background:linear-gradient(170deg,#dda35c8c,#4c26139c)}
+[data-light=day][data-cabin=sunset-duel] #modal{background:linear-gradient(148deg,#864629,#4b2118 80%);border-color:#ffe4af}
+[data-light=day][data-cabin=sunset-duel] #modal .head{background:#71391f}
+[data-light=day][data-cabin=supercharger-tycoon] .homeTools button svg{color:#144c55}
+[data-light=day][data-cabin=supercharger-tycoon] #hud{background:linear-gradient(#174254fa,#153048de);--muted:#cfebed}
+[data-light=day][data-cabin=supercharger-tycoon] #panel{--muted:#c9dee8;--line:#dceaf432;background:linear-gradient(148deg,#205064,#102d47 88%);border-color:#bfebe999}
+[data-light=day][data-cabin=merge-flagship] #app .actions{color:#172e53;background:linear-gradient(#f6f9ffed,#dfe8fff7);border-radius:0 0 3.3rem 3.3rem;box-shadow:0 .3rem .7rem #12266333}
+[data-light=day][data-cabin=merge-flagship] #app .actions button{color:#263f75;text-shadow:none}
+[data-light=day][data-cabin=merge-flagship] #app .actions svg{filter:none}
+[data-light=day][data-cabin=merge-flagship] #app #exit{color:#1b3760;text-shadow:none;background:var(--porcelain)}
+[data-light=day][data-cabin=merge-flagship] #space{filter:brightness(1.11)}
+[data-light=day][data-cabin=merge-flagship] #shade .dialog{background:radial-gradient(ellipse at 60% -10%,#5368b3,transparent 68%),linear-gradient(155deg,#2e438f,#1d3276);border-color:#e6f0ff}
+[data-light=day][data-cabin=yilu-match] #station :is(.homeBar,.hallReturn) svg{color:#153653}
+[data-light=night][data-cabin=yilu-match] #layer{--parchment:#ebdfd4}
+:root[data-light=night] #viewAdvisory{background:#0e2234f0}
+:root[data-light=day] #viewAdvisory{background:#edf8ff;color:#143854}
+@media(prefers-reduced-motion:reduce){#viewAdvisory{transition:none}}
+[data-light=day][data-cabin=fruit-slice] #intro #owned{color:#724600}
+[data-light=day][data-cabin=carrot-guard] #ui .slab :is(#coins,#life,#waves){color:#15374c}
+[data-light=day][data-cabin=carrot-guard] #ui .slab :is(b,small){color:#20455e}
+[data-hands=touch][data-cabin=five-lights] .pad .key,[data-hands=touch][data-cabin=sunset-duel] .pad kbd{display:none}
+</style>
+<script data-contest="game.js">
+(function(){
+ 'use strict';
+ const narrow=matchMedia('(max-aspect-ratio: 1/1)');
+ const n=document.createElement('button');
+ n.id='viewAdvisory';n.type='button';n.textContent='横屏体验更好　×';n.setAttribute('aria-label','关闭横屏提示');document.body.append(n);
+ let dismissed=false,delay;
+ function advise(){
+  if(!narrow.matches)dismissed=false;
+  n.hidden=!narrow.matches||dismissed;
+  clearTimeout(delay);
+  if(!n.hidden)delay=setTimeout(()=>n.hidden=true,4100);
+ }
+ n.onclick=()=>{dismissed=true;advise()};
+ if(narrow.addEventListener)narrow.addEventListener('change',advise);else narrow.addListener?.(advise);
+ advise();
+})();
 </script>
 </body>
 </html>
