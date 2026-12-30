@@ -521,7 +521,7 @@ footer #allGames{font-size:1.075em;min-height:max(41px,calc(42 * var(--ui)));pad
 .leaveDesk{margin-left:auto;--tb:max(44px,2.86em);font-size:1.06em}
 .leaveDesk .i{font-size:1.2em}
 .listGrid,.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--g) * 1.6);row-gap:var(--g);overscroll-behavior:contain;overflow:auto;scrollbar-width:thin;scrollbar-color:#95b6bf55 transparent}
-.listGrid{grid-auto-flow:column;grid-template-rows:repeat(5,minmax(60px,1fr))}
+.listGrid{grid-auto-flow:column}
 .gameRow,.modeList .entry{border-radius:1.13em;overflow:hidden;position:relative;background:linear-gradient(108deg,#26464e8a,#20384469);border:1px solid #bde2ec27;box-shadow:0 2px 6px #05141920}
 .gameRow{gap:.52em}
 .entry{min-width:0;flex:1;height:100%;position:relative;text-align:left;gap:1.15em;padding:0 1.15em 0 0;isolation:isolate;overflow:hidden}
@@ -645,7 +645,6 @@ footer #allGames{font-size:1.075em;min-height:max(41px,calc(42 * var(--ui)));pad
  .versus .entry:not(:last-child) .entryTitle{margin-left:0;font-size:.83em}
 }
 @media(max-width:685px){
- .listGrid{grid-template-rows:repeat(5,minmax(66px,1fr));grid-template-columns:repeat(2,minmax(0,1fr))}
  .picks{display:flex;flex-direction:column;gap:1.18em}
  .modeGroup{gap:.52em}
  .modeList{grid-auto-rows:clamp(63px,8.5vh,96px)}
@@ -709,7 +708,6 @@ footer #allGames{font-size:1.075em;min-height:max(41px,calc(42 * var(--ui)));pad
 @media(max-height:490px) and (min-aspect-ratio:126/100){
  #hall{--top:53px;--foot:45px;--gap:8px}
  .card .title{font-size:max(14px,calc(24 * var(--unit)))}
- .listGrid{grid-template-rows:repeat(5,minmax(60px,1fr))}
  .desk{grid-template-rows:53px minmax(0,1fr)}
  .deskHead{font-size:.95em}
  .modeList{grid-auto-rows:minmax(58px,1fr)}
@@ -1085,8 +1083,67 @@ footer #allGames{font-size:1.075em;min-height:max(41px,calc(42 * var(--ui)));pad
 @media(max-height:430px) and (max-width:409px){
  #teamPanel.typingNick .padKeys{grid-template-columns:repeat(7,minmax(0,1fr))}
 }
+/* The library fills down each column. Give every catalog item an explicit equal-width track. */
+#libraryList{
+ --tracks:2;--down:var(--rows2);--minimum:57px;
+ grid-template-columns:repeat(var(--tracks),minmax(0,1fr));
+ grid-template-rows:repeat(var(--down),minmax(var(--minimum),1fr));
+ grid-auto-columns:minmax(0,1fr);overflow-x:hidden;overflow-y:auto
+}
+#libraryList .gameRow{min-width:0;min-height:0}
+#libraryList .entryTitle strong,#libraryList .entryTitle small{overflow:hidden;text-overflow:ellipsis}
+#libraryList .entry>.i{flex-shrink:0}
+#libraryList .reopen span{overflow:hidden;text-overflow:ellipsis}
+@media(min-width:686px){
+ #libraryList .entry{gap:.78em;padding-right:.8em}
+ #libraryList .thumb{width:37%;max-width:none}
+ #libraryList .hasSave{gap:.25em}
+ #libraryList .hasSave .entry{padding-right:0;gap:.48em}
+ #libraryList .hasSave .entry>.i,#libraryList .hasSave .entryTitle small{display:none}
+ #libraryList .hasSave .entryTitle strong{font-size:1.1em;white-space:normal;line-height:1.25}
+ #libraryList .hasSave .thumb{width:38%}
+ #libraryList .hasSave .reopen{margin-right:.57em;padding:.44em .7em;max-width:38%;gap:.35em}
+}
+@media(min-width:900px) and (min-aspect-ratio:7/5){
+ #libraryList{--tracks:3;--down:var(--rows3);column-gap:var(--g)}
+ #libraryList .entry{gap:.65em;padding-right:.65em}
+ #libraryList .thumb{width:42%}
+ #libraryList .hasSave{--image:39%;display:grid;grid-template-columns:var(--image) minmax(0,1fr);grid-template-rows:45% 55%;gap:0}
+ #libraryList .hasSave .entry{display:grid;grid-area:1/1/-1/-1;grid-template-columns:var(--image) minmax(0,1fr);grid-template-rows:45% 55%;gap:0;padding:0}
+ #libraryList .hasSave .thumb{grid-area:1/1/3/2;width:100%;height:100%}
+ #libraryList .hasSave .entryTitle{grid-area:1/2/2/3;padding:.22em .24em 0 .62em}
+ #libraryList .hasSave .entryTitle strong{font-size:1.17em;white-space:nowrap}
+ #libraryList .hasSave .reopen{grid-area:2/2/3/3;align-self:start;justify-self:start;z-index:1;margin:0 .48em 0 .56em;max-width:calc(100% - 1.05em);font-size:.87em;min-height:0;height:min(91%,3.3em);padding:0 .65em;gap:.34em}
+ #libraryList .hasSave .reopen .i{flex:none}
+}
+@media(min-width:1170px) and (min-aspect-ratio:27/10){
+ #libraryList{--tracks:4;--down:var(--rows4);column-gap:calc(var(--g)*1.65)}
+ #libraryList .entry{gap:.95em;padding-right:1em}
+ #libraryList .thumb{width:41%}
+}
+@media(min-width:900px) and (max-width:1439px) and (min-aspect-ratio:27/10){
+ #libraryList .entry{font-size:1em;gap:.65em;padding-right:.65em}
+ #libraryList .thumb{width:37%}
+ #libraryList .hasSave{--image:34%}
+ #libraryList .hasSave .reopen{font-size:.8em}
+}
+@media(min-width:686px){
+ #libraryList .thumb[data-game=five-lights]{mask-image:linear-gradient(to right,#000 86%,transparent);-webkit-mask-image:linear-gradient(to right,#000 86%,transparent)}
+}
+@media(min-width:686px) and (max-height:460px){
+ #libraryList{--minimum:54px}
+}
+@media(max-width:685px){
+ #libraryList{--minimum:87px}
+ #libraryList .hasSave .entryTitle small{display:none}
+}
+#game-starlight-drummer .artwork{object-fit:cover}
+#cards[data-layout=wide] #game-starlight-drummer{--art:68%;--fade:20%;--cover:49%}
+#cards[data-layout=wide] #game-starlight-drummer .artwork{object-fit:cover}
+
+
 </style>
-<script defer src="./box/catalog.js?v=e519af8b86400761"></script>
+<script defer src="./box/catalog.js?v=8909c8e6377de51e"></script>
 
 
 <style data-park="controls">
@@ -2146,8 +2203,8 @@ root.ParkWardrobe=Object.freeze({version:'1.1.0',catalog,create,drawById:paint,r
 'use strict';
 const $=id=>document.getElementById(id), hall=$('hall'), viewer=$('viewer'), shade=$('shade'), cards=$('cards');
 const live=location.protocol!=='file:';
-const releaseKeys={"ice-duel":"cde56a57570db6eb","five-lights":"04ab8bb53145faf8","i6-escape":"8ae56291d6eecb6c","gold-miner":"11e89e8ef17b4801","sunset-duel":"d0f3a643f63a17a1","fruit-slice":"ad45a815e1444710","carrot-guard":"2c35d2e5e8d40179","merge-flagship":"e4f8dc8993ce0d67","supercharger-tycoon":"1a534b0bb96126b8","yilu-match":"0646067488106a57"};
-const bundled=[{"id":"ice-duel","title":"冰上对决","subtitle":"滑动击球，先得 3 分","category":"同屏双人","players":"1–2 人","tags":["同屏双人","单人陪练","冰球","进球回放"],"accentColor":"#73D6FF","entry":"index.html","cover":"games/ice-duel/cover.webp","coverWide":"games/ice-duel/cover-wide.webp","coverRev":"d9b0cd262ac97aff"},{"id":"five-lights","title":"五灯起跑","subtitle":"五灯全灭，看谁先起跑","category":"赛道竞速","players":"1–2 人","tags":["反应训练","同屏双人"],"accentColor":"#BBDEFF","entry":"index.html","cover":"games/five-lights/cover.webp","coverWide":"games/five-lights/cover-wide.webp","coverRev":"85a3b2ff22540f36"},{"id":"i6-escape","title":"谁堵了我的车","subtitle":"挪车解围，挑战 49 步终局","category":"益智闯关","players":"1–2 人","tags":["双难度","副驾试走","每日挑战","自动续局"],"accentColor":"#82E0BE","entry":"index.html","cover":"games/i6-escape/cover.webp","coverWide":"games/i6-escape/cover-wide.webp","coverRev":"9623f8994d8b43a4"},{"id":"gold-miner","title":"理想矿工","subtitle":"双人抢矿，挖出冰箱彩电大沙发","category":"动作休闲","players":"1–2 人","tags":["同屏双人","亲子寻宝","合作闯关","星空营地"],"accentColor":"#FFB544","entry":"index.html","cover":"games/gold-miner/cover.webp","coverWide":"games/gold-miner/cover-wide.webp","coverRev":"45b10427d46f9ca7"},{"id":"sunset-duel","title":"落日对决","subtitle":"按住枪套，听准信号再松手","category":"反应对战","players":"1–2 人","tags":["经典决斗","真假口令","同屏双人"],"accentColor":"#FFD395","entry":"index.html","cover":"games/sunset-duel/cover.webp","coverWide":"games/sunset-duel/cover-wide.webp","coverRev":"7357e2dd0f1353d7"},{"id":"fruit-slice","title":"切水果","subtitle":"一刀连切，最后五秒斩瓜王","category":"指尖街机","players":"1–2 人","tags":["同屏四手","限时狂切","经典生存","双屏同题"],"accentColor":"#FFE199","entry":"index.html","cover":"games/fruit-slice/cover.webp","coverWide":"games/fruit-slice/cover-wide.webp","coverRev":"4000f1c1f6f199c4"},{"id":"carrot-guard","title":"保卫小理子","subtitle":"守住牛仔帽，陪小理子去旅行","category":"策略塔防","players":"1–2 人","tags":["亲子同屏","20 关","无尽挑战"],"accentColor":"#FFBE52","entry":"index.html","cover":"games/carrot-guard/cover.webp","coverWide":"games/carrot-guard/cover-wide.webp","coverRev":"de17f0917d9e08a6"},{"id":"merge-flagship","title":"合成大 MEGA","subtitle":"从一枚螺丝钉合成旗舰 MEGA","category":"物理合成","players":"1–2 人","tags":["双人同屏","三分钟竞速","双主题","触控"],"accentColor":"#FFDC76","entry":"index.html","cover":"games/merge-flagship/cover.webp","coverWide":"games/merge-flagship/cover-wide.webp","coverRev":"dfbd10f32745e3df"},{"id":"supercharger-tycoon","title":"超充站站长","subtitle":"调度车辆，扩建超充站","category":"模拟经营","players":"1 人","tags":["触控派位","3 分钟一局","无尽经营"],"accentColor":"#63EDCB","entry":"index.html","cover":"games/supercharger-tycoon/cover.webp","coverWide":"games/supercharger-tycoon/cover-wide.webp","coverRev":"878472fd78d01978"},{"id":"yilu-match","title":"一路消消乐","subtitle":"和理想同学一起闯 20 关","category":"旅行三消","players":"1–2 人","tags":["同屏双人","20 关","全屏解压","公仔乐园"],"accentColor":"#72E9D8","entry":"index.html","cover":"games/yilu-match/cover.webp","coverWide":"games/yilu-match/cover-wide.webp","coverRev":"8655438fffb73f5d"}];
+const releaseKeys={"ice-duel":"cde56a57570db6eb","five-lights":"04ab8bb53145faf8","i6-escape":"8ae56291d6eecb6c","gold-miner":"11e89e8ef17b4801","sunset-duel":"d0f3a643f63a17a1","fruit-slice":"ad45a815e1444710","carrot-guard":"2c35d2e5e8d40179","merge-flagship":"e4f8dc8993ce0d67","supercharger-tycoon":"1a534b0bb96126b8","yilu-match":"0646067488106a57","starlight-drummer":"7509e85d208a29f0"};
+const bundled=[{"id":"ice-duel","title":"冰上对决","subtitle":"滑动击球，先得 3 分","category":"同屏双人","players":"1–2 人","tags":["同屏双人","单人陪练","冰球","进球回放"],"accentColor":"#73D6FF","entry":"index.html","cover":"games/ice-duel/cover.webp","coverWide":"games/ice-duel/cover-wide.webp","coverRev":"d9b0cd262ac97aff"},{"id":"five-lights","title":"五灯起跑","subtitle":"五灯全灭，看谁先起跑","category":"赛道竞速","players":"1–2 人","tags":["反应训练","同屏双人"],"accentColor":"#BBDEFF","entry":"index.html","cover":"games/five-lights/cover.webp","coverWide":"games/five-lights/cover-wide.webp","coverRev":"85a3b2ff22540f36"},{"id":"i6-escape","title":"谁堵了我的车","subtitle":"挪车解围，挑战 49 步终局","category":"益智闯关","players":"1–2 人","tags":["双难度","副驾试走","每日挑战","自动续局"],"accentColor":"#82E0BE","entry":"index.html","cover":"games/i6-escape/cover.webp","coverWide":"games/i6-escape/cover-wide.webp","coverRev":"9623f8994d8b43a4"},{"id":"gold-miner","title":"理想矿工","subtitle":"双人抢矿，挖出冰箱彩电大沙发","category":"动作休闲","players":"1–2 人","tags":["同屏双人","亲子寻宝","合作闯关","星空营地"],"accentColor":"#FFB544","entry":"index.html","cover":"games/gold-miner/cover.webp","coverWide":"games/gold-miner/cover-wide.webp","coverRev":"45b10427d46f9ca7"},{"id":"sunset-duel","title":"落日对决","subtitle":"按住枪套，听准信号再松手","category":"反应对战","players":"1–2 人","tags":["经典决斗","真假口令","同屏双人"],"accentColor":"#FFD395","entry":"index.html","cover":"games/sunset-duel/cover.webp","coverWide":"games/sunset-duel/cover-wide.webp","coverRev":"7357e2dd0f1353d7"},{"id":"fruit-slice","title":"切水果","subtitle":"一刀连切，最后五秒斩瓜王","category":"指尖街机","players":"1–2 人","tags":["同屏四手","限时狂切","经典生存","双屏同题"],"accentColor":"#FFE199","entry":"index.html","cover":"games/fruit-slice/cover.webp","coverWide":"games/fruit-slice/cover-wide.webp","coverRev":"4000f1c1f6f199c4"},{"id":"carrot-guard","title":"保卫小理子","subtitle":"守住牛仔帽，陪小理子去旅行","category":"策略塔防","players":"1–2 人","tags":["亲子同屏","20 关","无尽挑战"],"accentColor":"#FFBE52","entry":"index.html","cover":"games/carrot-guard/cover.webp","coverWide":"games/carrot-guard/cover-wide.webp","coverRev":"de17f0917d9e08a6"},{"id":"merge-flagship","title":"合成大 MEGA","subtitle":"从一枚螺丝钉合成旗舰 MEGA","category":"物理合成","players":"1–2 人","tags":["双人同屏","三分钟竞速","双主题","触控"],"accentColor":"#FFDC76","entry":"index.html","cover":"games/merge-flagship/cover.webp","coverWide":"games/merge-flagship/cover-wide.webp","coverRev":"dfbd10f32745e3df"},{"id":"supercharger-tycoon","title":"超充站站长","subtitle":"调度车辆，扩建超充站","category":"模拟经营","players":"1 人","tags":["触控派位","3 分钟一局","无尽经营"],"accentColor":"#63EDCB","entry":"index.html","cover":"games/supercharger-tycoon/cover.webp","coverWide":"games/supercharger-tycoon/cover-wide.webp","coverRev":"878472fd78d01978"},{"id":"yilu-match","title":"一路消消乐","subtitle":"和理想同学一起闯 20 关","category":"旅行三消","players":"1–2 人","tags":["同屏双人","20 关","全屏解压","公仔乐园"],"accentColor":"#72E9D8","entry":"index.html","cover":"games/yilu-match/cover.webp","coverWide":"games/yilu-match/cover-wide.webp","coverRev":"8655438fffb73f5d"},{"id":"starlight-drummer","title":"星光鼓手","subtitle":"独奏 ｜ 双人合奏","category":"音乐节奏","players":"1–2 人","tags":["同屏双人","单人演奏","双人合奏","音乐节奏"],"accentColor":"#8771DB","entry":"index.html","cover":"games/starlight-drummer/cover.webp","coverWide":"games/starlight-drummer/cover-wide.webp","coverRev":"60000353c2b13476"}];
 const rows=Array.isArray(window.BOX_CATALOG)?window.BOX_CATALOG:[];
 const available=rows.filter(g=>g&&g.entry==='index.html'&&typeof g.id==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(g.id));
 const known=new Set(available.map(g=>g.id));
@@ -2240,8 +2297,9 @@ function homeIntent(id){
  })[id]||'';
 }
 const byId=new Map((Array.isArray(window.BOX_CATALOG)?window.BOX_CATALOG:[]).filter(validate).map(g=>[g.id,g]));
-const firstShelf=['ice-duel','gold-miner','yilu-match','i6-escape','sunset-duel','fruit-slice','carrot-guard','five-lights'];
-const games=[...new Set([...firstShelf,...features.keys()])].filter(id=>byId.has(id)).map(id=>byId.get(id)).concat([...byId.values()].filter(g=>!features.has(g.id)));
+const firstShelf=['ice-duel','gold-miner','yilu-match','i6-escape','sunset-duel','fruit-slice','carrot-guard','starlight-drummer'];
+const shelfOrder=new Set([...firstShelf,'merge-flagship','supercharger-tycoon','five-lights',...byId.keys()]);
+const games=Array.from(shelfOrder,id=>byId.get(id)).filter(Boolean);
 const tiles=new Map([...$('hallArt').content.querySelectorAll('img')].map(im=>[im.dataset.key,im]));
 const dressing=$('wardrobe'),look1=$('primaryLook'),look2=$('secondaryLook');
 const closet=ParkWardrobe.create({gameId:'tank-co-v1',scope:'game',players:2});
@@ -3493,12 +3551,14 @@ function rowButton(g,tip,mode,where){
 }
 function renderLibrary(){
  const box=$('libraryList');
+ for(const n of [2,3,4])box.style.setProperty('--rows'+n,String(Math.max(1,Math.ceil(games.length/n))));
  box.replaceChildren();const saves=games.filter(g=>savedGame(g.id));
  $('libCount').textContent=games.length+' 款'+(saves.length?'　·　'+saves.length+' 款可续玩':'　·　打开游戏主菜单');
  for(const g of games){
   const node=make('div','gameRow'),v=savedGame(g.id);
   const b=rowButton(g,hints[g.id]||g.subtitle,'','lib');node.append(b);
   if(v){
+   node.classList.add('hasSave');
    const r=make('button','reopen');r.id='resume-'+g.id;r.setAttribute('aria-label','继续'+g.title+'，'+v.label);
    r.append(icon('rewind'),make('span','',v.label));r.onclick=()=>resumeGame(g,r);node.append(r);
   }
