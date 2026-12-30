@@ -13451,8 +13451,8 @@ W.Secrets={packet,valid,play,act,draw};
        b.onclick=()=>{
          if(key==='2027'){
            const view=inSpring()?$('lulu').dataset.role:o.view;
-           const screen={l:'nl',r:'nr',w:'panorama',s:'solo',p:'preview'}[view]||'choose';
-           location.assign('./2027.html?v=screen1#'+screen);return
+           const screen={l:'nl',r:'nr',w:'panorama',s:'solo',p:'preview'}[view]||'auto';
+           location.assign('./2027.html?v=dock1#'+screen);return
          }
          if(key==='tour'){
            if(inSpring())spring.selectTheme('n');

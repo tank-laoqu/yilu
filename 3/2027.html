@@ -6,106 +6,196 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;overflow:hidden;width:100%;height:100%;color:#ffecd5;background:#060713;font:15px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;user-select:none;-webkit-user-select:none}
 #sky{display:block;touch-action:none;width:100%;height:100%;outline:none;cursor:pointer}
+button,textarea,input{touch-action:manipulation;font:inherit;color:inherit;outline-offset:3px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,#interaction:focus-visible{outline:2px solid var(--lit)}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.42em;white-space:nowrap;background:none;border:0;color:inherit;padding:0 .92em;border-radius:99px;min-height:var(--touch);font-size:var(--size);transition:background .22s,color .22s}
+button:active{background:#fff2}
+button[aria-pressed="true"]{color:var(--cream);background:var(--tint)}
+button:disabled{opacity:.45;cursor:default}
+@media(hover:hover){button:hover{background-color:#e8eefb1c;color:white}}
+svg{flex-shrink:0;display:block;width:1.36em;height:1.36em;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.58}
+#symbols{width:0;height:0;position:absolute;pointer-events:none}
 [hidden]{display:none!important}
-button{border:0;color:inherit;font:inherit;background:none;padding:0 15px;min-height:46px;min-width:46px;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:24px}
-button:focus-visible{outline:2px solid #ffd18a;outline-offset:-3px}
-button:active{transform:scale(.96)}
-button.active{background:linear-gradient(130deg,#ffda99,#f9b270);color:#401710;font-weight:600}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(2.9vh,env(safe-area-inset-bottom),12px);display:flex;align-items:center;gap:2px;background:#1f1012da;border:1px solid #bb866762;box-shadow:0 4px 22px #04010870;padding:4px;border-radius:35px;white-space:nowrap;transition:opacity .3s}
-svg{fill:none;stroke:currentColor;stroke-width:1.65;width:20px;height:20px;stroke-linecap:round;stroke-linejoin:round}
-#options,#full{padding:0}
-nav.sleep{opacity:0;pointer-events:none}
-#notice{position:fixed;top:4.5%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fee9c7;font-size:14px;letter-spacing:.06em;border-radius:24px;background:#130b18cc;padding:8px 17px;transition:opacity .35s;pointer-events:none;opacity:0}
-#shade{display:flex;align-items:center;justify-content:center;position:fixed;inset:0;padding:10px;background:#03031088}
-section{background:linear-gradient(145deg,#30202b,#100e20);border:1px solid #956a4c80;border-radius:24px;width:min(426px,96vw);padding:18px 22px 22px;max-height:100%;overflow:auto;box-shadow:0 20px 65px #05030b96}
-header{display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:600}
-#close{font-size:26px;padding:0}
-p{font-size:14px;line-height:1.7;color:#c9b9ab;margin:10px 0}
-#status{color:#ffce8b;margin-top:6px;font-weight:600}
-section .choices{display:flex;gap:7px;margin:10px 0}section button:not(#close){border:1px solid #9668426e;flex:1;background:#36202b80;padding:0 10px}section button.active{background:#ffda99;color:#3e1407}
-@media(max-width:520px){button{padding:0 12px;font-size:14px;gap:5px}button>svg{width:17px}#freeze svg{display:none}nav{gap:0}#notice{font-size:12px}}
-@media(max-width:380px){#bump svg,#cueSeal svg{display:none}}
-@media(max-height:420px){nav{bottom:5px;padding:2px}button{min-height:40px;font-size:13px}}
-#themesHome{position:fixed;top:max(2.8vh,env(safe-area-inset-top),10px);left:max(2.4vw,env(safe-area-inset-left),12px);display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;padding:0 1em 0 .8em;font-size:14px;color:#fff0d6;text-decoration:none;border-radius:28px;background:#211114da;border:1px solid #bb866762;visibility:visible;transition:opacity .23s,visibility 0s .16s}
-nav.sleep+#themesHome{opacity:0;visibility:hidden;pointer-events:none;transition:none}
-#options{position:fixed;right:max(2.4vw,env(safe-area-inset-right),12px);top:max(2.8vh,env(safe-area-inset-top),10px);min-height:44px;padding:0 1.1em;gap:.5em;border:1px solid #bb866762;background:#211114e5;font-size:14px;color:#fff0d6;transition:opacity .23s}
-nav.sleep~#options{opacity:0;visibility:hidden;pointer-events:none;transition:none}
-#shade{padding:10px;background:radial-gradient(ellipse at 50% 60%,#160d1755,#050412b8)}
-#shade section{width:min(590px,96vw);background:radial-gradient(ellipse at top right,#59322955,transparent 70%),linear-gradient(140deg,#281922fa,#130f1bfa);border:1px solid #fbc37a61;padding:15px 24px 21px;color:#ffeacb;overscroll-behavior:contain}
-#screenTitle{display:flex;align-items:center;gap:.55em;font-size:22px;letter-spacing:.04em}
-#screenTitle:before{content:"";background:#ffd896;width:.94em;height:1.14em;clip-path:polygon(50% 0,61% 33%,70% 40%,100% 50%,70% 60%,61% 67%,50% 100%,39% 67%,30% 60%,0 50%,30% 40%,39% 33%)}
-#close{margin-right:-8px;color:#e9d8c5}
-#screenPicker>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:13px 0 0}
-#screenPicker button{background:#fff7ec08;color:#f8e4cb;border:1px solid #ffcf962e;line-height:1.4;padding:0 .28em;font-size:16px}
-#screenPicker .screens button{min-height:139px;display:flex;flex-direction:column;border-radius:17px;gap:3px;background:linear-gradient(155deg,#ffdabb12,#fcac7410)}
-#screenPicker .screens svg{color:#ffce8f;width:clamp(58px,10vw,86px);height:34px;margin:0 0 8px;stroke-width:1.6}
-#screenPicker rect{opacity:.5}
-#screenPicker rect.lit{opacity:1;fill:#ffba592b}
-#screenPicker path{fill:currentColor;stroke-width:.6}
-#screenPicker b{font-size:1.17em;font-weight:600}
-#screenPicker small{font-size:.86em;color:#cebbb0}
-#screenPicker button[aria-pressed=true],#screenPicker button:focus-visible{background:linear-gradient(125deg,#ffc97d30,#dd7f351c);border-color:#ffcf89;box-shadow:inset 0 0 0 .6px #ffcf89;color:#ffda98}
-#screenPicker button[aria-pressed=true] small{color:#ffdbb6}
-@media(hover:hover){#screenPicker button:hover,#close:hover{background-color:#ffd59718;border-color:#ffcf8977}}
-#readout{margin-top:18px;text-align:center;font-size:15px}
-#readout #status{color:#ffd494;font-weight:500}
-#msg{margin:3px auto 0;line-height:1.55;color:#e6d7ce;font-size:15px}
-#more{border-top:1px solid #ffcf9727;margin-top:15px;padding-top:4px}
-#more p{margin:5px 0 0;text-align:center;font-size:13px;line-height:1.55}
-#more .tips{color:#bca9a2}
-#more button{background:#fff3e40c;border-color:#fed7b440}
-@media(max-width:520px),(max-height:445px){
- #shade section{padding:9px 14px 14px;border-radius:19px}
- #screenTitle{font-size:18px}
- #screenPicker>div{gap:7px;margin-top:8px}
- #screenPicker button{font-size:clamp(13px,3.6vw,15px);min-height:43px}
- #screenPicker .screens button{min-height:102px;border-radius:13px}
- #screenPicker .screens svg{height:26px;margin-bottom:3px}
- #readout,#more{margin-top:11px}
- #msg,#readout{font-size:13px}
+#shade{z-index:3;display:flex;align-items:center;justify-content:flex-end;background:linear-gradient(90deg,#0000,#020a162b 37%,#01081686);padding:var(--gap);padding-right:max(var(--gap),env(safe-area-inset-right,0px));padding-top:max(var(--gap),env(safe-area-inset-top,0px));padding-bottom:max(var(--gap),env(safe-area-inset-bottom,0px))}
+#panel{position:relative;display:flex;flex-direction:column;width:448px;width:clamp(418px,29vw,602px);background:linear-gradient(155deg,#1b2a39f5,#0a1421f7);border:1px solid var(--line);box-shadow:0 28px 94px #0007;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-radius:26px;padding:1.26em 1.5em;max-height:100%;max-width:100%;font-size:clamp(16px,1.9vh,22px);overflow:hidden;animation:appear .22s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.panelTop,.line,.pair,.range{display:flex;align-items:center;justify-content:space-between;gap:.7em}
+.panelTop{margin-bottom:.9em;flex:none}
+#panel>section{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 8px;margin:-4px -8px}
+h1,h2{margin:0;font-weight:530;letter-spacing:.045em;color:#fff9eb}
+h1{font-size:1.42em}h2{font-size:1em}
+p{line-height:1.62;margin:.75em 0}
+small,.caption{color:var(--quiet);font-size:max(14px,.88em)}
+.caption:last-child{margin-bottom:0}
+#panel button{background-color:#f1f6ff08;border:1px solid var(--line);border-radius:15px;padding:0 .76em;font-size:1em;min-height:clamp(48px,5.7vh,72px)}
+#panel button:active,#panel button:hover{border-color:#fff6;color:#fff}
+#panel #closeBtn{width:44px;min-height:44px;border-radius:50%;padding:0;margin-right:-.4em}
+#panel .gold{color:#3d3020;font-weight:570;background:linear-gradient(125deg,#f9d79c,#fff3d7)}
+#panel button[aria-pressed=true]{color:var(--cream);background-color:#f8cf8425;border-color:#f9d799ab}
+#panel #layouts{display:grid;grid-template-columns:1fr 1fr;gap:.65em}
+#layouts [data-view=a]{grid-column:span 2}
+#panel #layouts button{min-height:3.55em;gap:.62em}
+.displayIcon{position:relative;display:block;width:2.15em;height:1.03em;border:1.6px solid currentColor;border-radius:.22em;opacity:.87}
+.displayIcon.single{width:1.65em}
+.displayIcon.wide{width:2.8em}
+.displayIcon.auto:after{position:absolute;content:'';background:currentColor;width:.32em;height:.32em;transform:rotate(45deg);left:43%;top:32%}
+.displayIcon.left:after,.displayIcon.right:after{position:absolute;content:'';top:2px;bottom:2px;width:39%;background:currentColor;border-radius:1px}
+.displayIcon.left:after{left:2px}.displayIcon.right:after{right:2px}
+.pair{margin-top:1.18em}
+.pair button{flex:1}
+.pair svg{width:1.15em;height:1.15em}
+:root{--glass:#0c1c29ed;--gap:clamp(13px,2.7vmin,37px);--ice:#d5e6ee;--ink:#0a2426}
+#shade,#shade.adjusting{align-items:flex-end;justify-content:flex-end;background:linear-gradient(90deg,transparent 45%,#02111d55);padding:max(var(--gap),env(safe-area-inset-top,0px)) max(var(--gap),env(safe-area-inset-right,0px)) max(var(--gap),env(safe-area-inset-bottom,0px)) max(var(--gap),env(safe-area-inset-left,0px))}
+#shade[data-side=left]{justify-content:flex-start;background:linear-gradient(90deg,#01122055,transparent 56%)}
+#shade #panel{width:clamp(405px,37vw,610px);max-width:min(100%,52vw);padding:1.02em 1.23em 1.23em;
+ background:linear-gradient(145deg,#142b38f7,#0a1926f9 87%);border:1px solid #dfecf529;border-radius:1.56em;
+ box-shadow:0 18px 68px #01091554,inset 0 1px #fff1;--line:#d0efff23;outline:none;font-size:clamp(16px,2vh,23px);
+ -webkit-backdrop-filter:saturate(1.17) blur(25px);backdrop-filter:saturate(1.17) blur(25px)}
+#panel .panelTop{margin:0 0 .76em;min-height:2.45em;gap:.28em}
+#panel h1{font-weight:550;font-size:1.2em;letter-spacing:.035em;line-height:1.4;margin:0;flex:1;color:#fbfcf8}
+#panel h2{color:#f0f6f8;letter-spacing:.04em;font-size:.97em;font-weight:500}
+#panel p.caption,#panel .caption,.byline{font-size:max(.84em,13px);line-height:1.62;color:#b1c8d2}
+#panel #closeBtn,#panel #backBtn{height:44px;width:44px;min-height:44px;border:0;border-radius:50%;padding:0;background:#c0e5fc0d}
+#panel #backBtn{margin-left:-.56em;background:none}
+#panel button{min-height:clamp(44px,5.96vh,68px);border-radius:.8em;border-color:#e7fbff17}
+#panel button[aria-pressed=true],#panel #layouts button[aria-pressed=true]{background-color:#ddfff611;color:var(--tone);border-color:var(--tone);box-shadow:inset 0 0 0 .45px var(--tone)}
+#panel .gold,#panel .choices button[aria-pressed=true],#panel #styles [aria-pressed=true],#panel #colors [aria-pressed=true]{background:var(--tone);border-color:transparent;color:var(--ink);font-weight:570;box-shadow:none}
+#panel .gold:active,#panel .gold:hover{color:var(--ink)}
+#panel #layouts{grid-template-columns:repeat(3,1fr);gap:.55em}
+#panel #layouts button{flex-direction:column;padding:0 .22em;gap:.39em;min-height:4.93em;line-height:1.3;font-size:.98em}
+#layouts .both:after{content:'';position:absolute;inset:0 45%;background:currentColor}
+#panel #duo h2{margin:1em 0 .2em}
+#panel #screens .pair{gap:.52em;margin-top:.66em}
+#panel #screens .pair button{padding:0 .35em;min-width:0;font-size:.935em}
+#panel #screens p{margin:.65em 0 .37em}
+#panel #startTake{width:100%;height:3.04em}
+#pairSignal{display:flex;align-items:center;gap:.54em;margin:1em 0 .34em}
+#panel #pairState{font-size:.95em;color:#c9e1ea;font-weight:500;line-height:1.45}
+#signalLight{width:.55em;height:.55em;background:#e9cf9c;border-radius:50%;box-shadow:0 0 1em #eba0575a;flex:none}
+#pairSignal[data-status=connected] #signalLight{background:#acf5cd;box-shadow:0 0 11px #5affc26b}
+#pairSignal[data-status=offline] #signalLight{background:#ffab99}
+#panel #duo{padding-bottom:.8em;border-bottom:1px solid var(--line)}
+#screenHint{text-align:center}
+@media(max-width:950px){#shade #panel{font-size:15px;max-width:min(100%,470px)}}
+@media(max-height:530px){body #shade #panel{padding:.7em 1.12em .9em}#shade,body #shade.adjusting{padding-block:8px}#panel .panelTop{margin-bottom:.4em}#panel .takeCover{min-height:84px}}
+@media(max-height:636px) and (orientation:landscape){
+ #panel #duo h2{margin-top:.65em}
+ #panel #layouts button{min-height:3.7em}
 }
-@media(max-height:340px){#screenPicker .screens button{min-height:72px}#screenPicker small{display:none}#shade section{padding-top:3px}#screenPicker>div{margin-top:4px}}
-#shade[data-first=true]{background:radial-gradient(ellipse at center,#190a17a1 0%,#10061161 54%,#08051a28 100%)}
-#shade section:focus{outline:none}
-@media(min-width:810px) and (min-aspect-ratio:6/5){
- #shade[data-first=true] section{width:min(590px,48vw);min-width:397px}
+@media(max-height:469px) and (orientation:landscape){
+ #panel #duo h2{display:none}
+ #panel #layouts button{min-height:40px;flex-direction:row;gap:.54em}
+ #panel #duo .pair{margin-top:.45em}
+ #panel #duo #pairSignal{margin-top:.51em}
+ #panel #duo #duetMeter{margin:.42em 0}
 }
-@media(min-width:810px) and (max-width:1100px){
- #shade[data-first=true] section{padding:10px 14px 15px}
- #shade[data-first=true] .screens button{min-height:112px}
- #shade[data-first=true] .screens svg{width:66px}
- #shade[data-first=true] #screenPicker button{font-size:15px}
- #shade[data-first=true] #msg{font-size:14px}
+@media(max-height:365px) and (orientation:landscape){
+ #panel #layouts .displayIcon{display:none}
+ #panel #duo #pairInfo{margin-block:.25em}
 }
-@media(max-width:650px){#notice{top:70px}}
-#bar.sleep{visibility:hidden}
-</style></head>
+:root{--tone:#ffda9e;--lit:var(--tone);--cream:#ffebc5;--gap:clamp(13px,2.7vmin,37px);--line:#dfecf526;--ink:#111c29;--quiet:#b7ceda}
+#shade{position:fixed;inset:0}
+#panel{background:linear-gradient(145deg,#152b44f7,#0a192bf9 87%)!important;color:#fbfcff;line-height:1.55;font-family:system-ui,-apple-system,'PingFang SC',sans-serif}
+#panel #closeBtn{margin-right:-.4em}
+#panel #closeBtn svg{height:1.1em;width:1.1em}
+#panel #options .vRow,#panel #custom .vRow{min-height:3.35em;border-radius:.8em;background:#ffffff08;border:1px solid #e7fbff17}
+#panel #options .vRow:hover,#panel #custom .vRow:hover{background:#e4efff14}
+#panel #custom,#panel #credits,#panel #options{font-size:1.1em}
+#panel #credits p{margin:1.1em 0 .18em}
+#panel #credits .vGold{min-height:2.6em;background:#ffda9e;color:#151925}
+#panel button{touch-action:manipulation}
+#panel #studio .pair button{min-width:0;padding:0 .3em}
+#panel #startTake{margin-top:1em}
+#panel #screens #swap{margin-top:.65em;width:100%;min-height:2.25em;color:var(--tone)}
+#panel #pairInfo{min-height:1.62em}
+#panel #layoutInfo[hidden]{display:none}
+#panel #thumb27{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(104px,20vh,180px);border-radius:1em;padding:1em;display:flex;align-items:end;background:linear-gradient(90deg,#071420eb,transparent 78%),url('./ui/2027.webp') 68% 47%/cover}
+#panel #thumb27 b{font-size:1.25em}
+#vFilmCue{pointer-events:none}
+#vDock #freeze[aria-pressed=true]{color:var(--gold3)}
+#vDock #vSound{display:none}
+#notice{position:fixed;top:max(4vh,12px);left:50%;transform:translateX(-50%);color:#fff2db;z-index:15;max-width:94vw;width:max-content;border-radius:25px;font-size:clamp(13px,2.1vh,25px);padding:.56em 1.1em;background:#0e172de6;pointer-events:none;opacity:0;transition:opacity .2s}
+@media(max-height:530px) and (orientation:landscape){
+ #shade #panel{padding:.6em 1em .8em}
+ #panel .panelTop{margin-bottom:.4em}
+ #panel #screens .pair button{min-height:40px}
+ #panel #screens .pair{margin-top:.45em}
+ #panel #screens #pairCopy,#panel #screens #pairedNote{display:none}
+}
+@media(max-width:700px){
+ #panel #screens .pair button{padding:0 .12em;gap:.27em}
+ #panel #layouts button{font-size:14px}
+ #panel #studio .pair{gap:.35em}
+}
+@media(max-width:360px){
+ #panel #screens .pair button{font-size:13px}
+ #panel #studio .pair button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#panel{animation:none}}
+</style>
+<link rel="stylesheet" href="./ui/ui.css"></head>
 <body>
 <canvas id="sky" tabindex="0" aria-label="一路有你，Hello 2027。点脸重播，点帽子接星，点红字盖章，点印记看爱心，点夜空放烟花。"></canvas>
-<nav class="sleep" id="bar" aria-label="跨年互动">
-<button id="bump"><svg viewBox="0 0 24 24"><path d="m12 2 1.4 6.7L20 10l-6.6 1.5L12 18l-1.5-6.5L4 10l6.5-1.3zM18 15v6m-3-3h6M4 3v4M2 5h4"/></svg>完整重播</button>
-<button id="cueSeal"><svg viewBox="0 0 24 24"><path d="M4 18v-3q0-2 2-2h4c1-3-2-5-2-7a4 4 0 1 1 8 0c0 2-3 4-2 7h4q2 0 2 2v3zm0 3h16"/></svg>接星盖章</button>
-<button id="freeze"><svg viewBox="0 0 24 24"><path d="M4 6h4l2-3h4l2 3h4q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>合影</button>
-<button id="full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6M9 20H3v-5"/></svg></button>
-</nav><a id="themesHome" href="./?gallery=1&amp;v=screen1" aria-label="返回主题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>主题</a><div id="notice" role="status"></div>
-<button id="options" title="屏幕设置" aria-haspopup="dialog" aria-controls="shade"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="13" rx="2.4"/><path d="M12 5v13M8 21h8"/></svg>屏幕设置</button>
+<svg id="symbols" aria-hidden="true"><symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12q10-14 20 0Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+</svg><div id="menu" class="away" aria-hidden="true"></div>
 <div id="shade" hidden>
-<section tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="screenTitle">
-<header><span id="screenTitle">屏幕设置</span><button id="close" aria-label="关闭">×</button></header>
-<div id="screenPicker" role="group" aria-label="选择这块屏幕">
-<div class="screens">
-<button data-screen="l"><svg viewBox="0 0 86 34" aria-hidden="true"><rect class="lit" x="2" y="5" width="38" height="24" rx="4"/><rect x="46" y="5" width="38" height="24" rx="4"/><path d="M21 10q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7" /></svg><b>中控左屏</b><small>老款双屏</small></button>
-<button data-screen="r"><svg viewBox="0 0 86 34" aria-hidden="true"><rect x="2" y="5" width="38" height="24" rx="4"/><rect class="lit" x="46" y="5" width="38" height="24" rx="4"/><path d="M65 10q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7" /></svg><b>副驾右屏</b><small>老款双屏</small></button>
-<button data-screen="w"><svg viewBox="0 0 86 34" aria-hidden="true"><rect class="lit" x="2" y="5" width="82" height="24" rx="5"/><path d="M43 10q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7" /></svg><b>大连屏</b><small>一屏全景</small></button>
-</div>
-<div class="extra"><button data-screen="s" id="oneScreen">普通单屏</button><button data-screen="a">自动适配</button><button data-screen="p">预览双屏</button></div>
-</div>
-<div id="readout"><span id="status" role="status"></span><p id="msg"></p></div>
-<div id="more">
-<div class="choices"><button id="swap">左右对调</button><button id="midnight">预约零点亮字</button></div>
-<p id="slot"></p><p class="tips">点脸重播，点帽子接星，点红字盖章。轻触夜空放烟花，长按可打开屏幕设置。请驻车欣赏。</p>
-</div>
-</section></div>
+<aside id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+  <div class="panelTop"><button id="backBtn" hidden aria-label="返回定制"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h1 id="panelTitle">氛围设置</h1><button id="closeBtn" class="square" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+<section id="screens" hidden>
+    <div id="layouts" role="group" aria-label="屏幕组合">
+      <button data-view="s"><span class="displayIcon single"></span>单屏</button>
+      <button id="dualBtn"><span class="displayIcon both"></span>双屏</button>
+      <button data-view="w"><span class="displayIcon wide"></span>大连屏</button>
+    </div>
+    <div id="duo" hidden>
+      <h2>这块屏幕在哪边？</h2>
+      <div class="pair" id="sides"><button data-view="l"><span class="displayIcon left"></span>中控 · 左</button><button data-view="r"><span class="displayIcon right"></span>副驾 · 右</button></div>
+      <div id="pairSignal"><span id="signalLight"></span><strong id="pairState" role="status"></strong></div>
+      <p id="pairInfo" class="caption"></p>
+      <div class="pair" id="pairCopy"><button id="leftCopy">复制中控链接</button><button id="rightCopy">复制副驾链接</button></div>
+      <p class="caption" id="pairedNote">两屏分别选择位置，即使暂未联动也会保留各自画面。</p>
+      <button id="swap" hidden>左右对调</button>
+    </div>
+    <p class="caption" id="layoutInfo"></p>
+    <div class="pair screenRow"><button data-view="a">自动适配</button><button data-view="p"><svg aria-hidden="true"><use href="#i-eye"/></svg>预览双屏</button></div>
+    <div class="pair screenRow"><button id="fullBtn" ><svg aria-hidden="true"><use href="#i-full"/></svg><span>全屏</span></button><button id="hideAll" ><svg aria-hidden="true"><use href="#i-eye"/></svg><span>隐藏菜单</span></button></div>
+    <p class="caption" id="screenHint">点空白处唤回菜单。仅在驻车时欣赏。</p>
+  </section>
+  <section id="custom" class="vUi" hidden>
+    <button id="bump" class="vRow" data-icon="star" data-act="bump">完整重播</button>
+    <button id="cueSeal" class="vRow" data-icon="call" data-act="seal">棕帽先接星</button>
+    <button id="blueStar" class="vRow" data-icon="call" data-act="catchR">蓝帽先接星</button>
+    <button id="love" class="vRow" data-icon="star" data-act="heart">爱心合影</button>
+    <button id="takeStill" class="vRow" data-icon="camera" data-act="photo">定格合影</button>
+    <button id="midnight" class="vRow" data-icon="date"><span>预约零点亮字</span></button>
+    <p class="caption" id="slot"></p>
+  </section>
+  <section id="options" class="vUi" hidden>
+    <button id="vMoment" class="vRow" data-icon="star" data-act="bump">完整重播</button>
+    <button id="vTime" class="vRow" data-icon="date"><span>预约零点亮字</span></button>
+    <button id="vScreen" class="vRow" data-icon="screens">屏幕设置</button>
+    <button id="vCapture" class="vRow" data-icon="camera">保存当前画面</button>
+    <button id="vAir" class="vRow" data-icon="tune">定制画面</button>
+    <button id="vCredit" class="vRow" data-icon="info">作者信息</button>
+    <button id="vHide" class="vRow" data-icon="moon">隐藏工具栏</button>
+  </section>
+  <section id="studio" hidden>
+    <div id="thumb27"><b>跨年 · Hello 2027</b></div>
+    <div id="takes" class="pair"><button data-take="bump" aria-pressed="true">完整重播</button><button data-take="seal" aria-pressed="false">接星盖章</button><button data-take="heart" aria-pressed="false">爱心合影</button></div>
+    <p class="caption">请驻车后用手机取景。倒数三秒，菜单会自动隐藏，两屏联动时一起播放。</p>
+    <button id="startTake" class="gold">开始倒数</button>
+  </section>
+  <section id="credits" class="vUi" hidden>
+    <div id="creditLogo"></div>
+    <p>理想社区 · 原创作者</p><strong>tank 叔叔</strong><p>创作署名</p><strong>tank 有个理想</strong>
+    <p>一路有你 3.1　·　请驻车欣赏</p><button class="vGold" id="vBack">返回主题</button>
+  </section>
+</aside></div>
+<div id="notice" role="status"></div><div id="vFilmCue" hidden>请用手机录像<b>3</b></div>
+<script src="./ui/ui.js"></script>
 <script>
 'use strict';
 // Front of the lacquer plinth. Keep the same badge contour as the two hats.
@@ -1092,8 +1182,7 @@ function layout(){
   function block(name,x,y,w){return {data:words[name],name,x:x-w/2,y:y-w*.26,w,h:w*.52}}
   if(wide){
     const width=Math.min(1050,.276*W);
-    const intro=choosing&&W0>=810;
-    boxes=[block('hello',.169*W,intro?221:351,intro?width*.83:width),block('new',.831*W,intro?227:355,width*(intro?.804:.968))];
+    boxes=[block('hello',.169*W,351,width),block('new',.831*W,355,width*.968)];
   }else if(!portrait){
     const w=Math.min(W*.406,688);
     boxes=[block('hello',.5*W-.216*W,211,w),block('new',.5*W+.209*W,203,w*.966)]
@@ -1216,9 +1305,7 @@ function figures(t,clock,reverse){
   for(let dir of [1,-1]){
     let r=acting(t,clock,dir,reverse);
     const dolly=smooth(3.194,5.162,t);
-    // Only on the opening chooser, stand either side of the screen controls.
-    const welcome=choosing&&W0>=810&&W0/H0>=1.2;
-    const u=welcome?Math.min(142,W*.084):unit*(1-(wide?.213:portrait?.081:.105)*dolly),x=W*.5-dir*(welcome?W*(wide?.329:.368):u*r.dist),y=fy-r.hop*u,s=3.34*u,X=x-1.67*u,Y=y-u*2.79;
+    const u=unit*(1-(wide?.213:portrait?.081:.105)*dolly),x=W*.5-dir*u*r.dist,y=fy-r.hop*u,s=3.34*u,X=x-1.67*u,Y=y-u*2.79;
     people.push({x,y,u});
     if(X+s-3<panX||X+3>panX+halfWidth())continue;
     if(dir===1&&panX>0||dir===-1&&pan&&panX===0)continue;
@@ -1389,11 +1476,11 @@ function viewKey(){return [innerWidth,innerHeight,screenMode,pairedView(),seat()
 const hash=location.hash,preview=/^#demo[lr]$/.test(hash)&&parent!==window;
 let forced=preview?hash.slice(-1):/^#n?[lr]$/.test(hash)?hash.slice(-1):'';
 let screenMode=forced||({'#panorama':'w','#solo':'s','#preview':'p'})[hash]||'a';
-let choosing=hash==='#choose',linkStarted=false;
+let linkStarted=false,pausedMs=null;
 const key='yilu.hello.v5:'+location.pathname.replace(/index\.html$/,'')+(preview?':demo:'+location.search:'');
 const id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),stamp=Date.now();
 const midnight=new Date(2027,0,1).getTime(),mono=()=>performance.now();
-let peer='',otherAt=-1e6,offset=0,leader=true,flipped=false,alone=choosing||!forced&&screenMode!=='a',route='',seq=0,tick=-1e5;
+let peer='',otherAt=-1e6,offset=0,leader=true,flipped=false,alone=!forced&&screenMode!=='a',route='',seq=0,tick=-1e5;
 let seen=new Set(),probes=new Map(),bus=null,lastProbe=-1e6,otherRole='',established=0,rev='',lock=0;
 let announce=0,pending=new Map(),wakeTimer=0,lastNow=0,shutter=false;
 let estimates=[],lastPeerState=-1;
@@ -1404,7 +1491,7 @@ const linked=()=>active()&&!!peer&&mono()-otherAt<4650;
 // An explicit side is a framing choice. A live reply is required only for sync.
 const pairedView=()=>!!forced||linked()&&innerWidth/innerHeight>1.11;
 const seat=()=>!pairedView()?'s':forced&&!linked()?forced:(leader!==flipped?'l':'r');
-const snapshot=()=>({mode,start,atRest,flipped,rev});
+const snapshot=()=>({mode,start,atRest,flipped,rev,pausedMs});
 function outgoing(type,detail={}){
   return {type,id,born:stamp,forced,n:++seq,at:Date.now(),...detail}
 }
@@ -1440,7 +1527,9 @@ function valid(s){
 function state(s){
   if(!valid(s))return;
   if(useCast)warm(pageFor(s.atRest?photoTime:(timer()-s.start)/1e3,s.mode))
-  dissolve(s);mode=s.mode;start=s.start;atRest=s.atRest;flipped=s.flipped;rev=s.rev;tag='';ready=false;
+  if(Number.isSafeInteger(s.pausedMs)||pausedMs!==null)blendIn=null;else dissolve(s);
+  pausedMs=Number.isSafeInteger(s.pausedMs)&&s.pausedMs>=0?s.pausedMs:null;
+  mode=s.mode;start=s.start;atRest=s.atRest;flipped=s.flipped;rev=s.rev;tag='';ready=false;
   events.length=0;tick=-1e5;shutter=false;updateBar();notifyStatus()
 }
 function accept(m,via){
@@ -1513,10 +1602,14 @@ function doAction(kind,x,y){
   }else{
     const v=snapshot();v.rev=id+'.'+(++seq);
     if(kind==='flip')v.flipped=!v.flipped;
-    else if(kind==='photo'){v.atRest=true;v.start=timer()-Math.round(photoTime*1000)}
+    else if(kind==='pause'){
+      if(pausedMs===null)v.pausedMs=Math.max(0,Math.round(timer()-start));
+      else{v.start=timer()-pausedMs;v.pausedMs=null}
+    }
+    else if(kind==='photo'){v.pausedMs=null;v.atRest=true;v.start=timer()-Math.round(photoTime*1000)}
     else{
       v.mode=kind==='midnight'?'bump':kind;
-      v.atRest=false;
+      v.atRest=false;v.pausedMs=null;
       v.start=kind==='midnight'?midnight-Math.round(litAt*1000):timer()+(linked()?95:0)-skipTime[v.mode];
     }
     state(v);data={s:snapshot()};hideBar();
@@ -1526,99 +1619,164 @@ function doAction(kind,x,y){
     pending.set(packet.n,{packet,time:mono(),last:mono()})
   }
 }
-function updateBar(){
-  $('bump').classList.toggle('active',mode==='bump'&&!atRest);$('cueSeal').classList.toggle('active',(mode==='seal'||mode==='catchR')&&!atRest);
-  $('freeze').classList.toggle('active',atRest)
-}
+// Use the site's shared dock and the same screen controls as the other themes.
+// Only the local show transport is used here. A side is independent of connectivity.
+const {dock,icon,brand}=Yilu;
+const waiting=()=>start>timer()+260;
+const panels={screens:'屏幕设置',custom:'定制画面',options:'更多',studio:'拍同款',credits:'作者信息'};
+const screenLabels={a:'随窗口大小调整，超宽窗口自动切换全景。',s:'完整画面只在本屏播放。',w:'大连屏显示一幅完整全景。',p:'中线代表两屏的分界，在本屏预览完整构图。'};
+const screenButtons=Array.from(document.querySelectorAll('[data-view]'));
+let dualOpen=false,countTick=0,takeMode='bump';
+const gallery=()=>location.assign('./?gallery=1&v=dock1');
 function hideBar(){
-  clearTimeout(wakeTimer);$('bar').classList.add('sleep');$('notice').style.opacity=0;
-  if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur()
+  clearTimeout(wakeTimer);$('menu').classList.add('away');$('notice').style.opacity=0;
+  if($('vDock').contains(document.activeElement))document.activeElement.blur()
 }
-function wake(ms=3950){
-  if(isPanel())return;
-  clearTimeout(wakeTimer);$('bar').classList.remove('sleep');wakeTimer=setTimeout(hideBar,ms)
+function wake(ms=6500){
+  if(isPanel()||countTick)return;
+  clearTimeout(wakeTimer);$('menu').classList.remove('away');wakeTimer=setTimeout(hideBar,ms)
 }
-function toast(s){clearTimeout(announce);$('notice').textContent=s;$('notice').style.opacity=1;announce=setTimeout(()=>$('notice').style.opacity=0,3000)}
-const screenButtons=[...document.querySelectorAll('[data-screen]')];
-const screenNames={l:'中控左屏',r:'副驾右屏',w:'大连屏',s:'普通单屏',p:'双屏预览',a:'自动适配'};
+function toast(s){
+  clearTimeout(announce);$('notice').textContent=s;$('notice').style.opacity=1;
+  announce=setTimeout(()=>$('notice').style.opacity=0,3000)
+}
+function setText(el,s){if(el.textContent!==s)el.textContent=s}
 function notifyStatus(){
   if(!isPanel())return;
-  const side=seat(),du=linked()&&side!=='s';
-  const activeScreen=choosing?'':forced&&du?side:screenMode;
-  for(const btn of screenButtons)btn.setAttribute('aria-pressed',String(btn.dataset.screen===activeScreen));
-  $('shade').dataset.first=String(choosing);
-  $('screenTitle').textContent=choosing?'选择屏幕':'屏幕设置';
-  $('screenPicker').hidden=preview;
-  $('more').hidden=choosing;
-  const label=side==='s'?screenNames[screenMode]:screenNames[side];
-  let title=label,msg='';
-  if(choosing){
-    title='';msg='老款双屏请在两块屏幕上分别选择位置，无需配对。'
-  }else if(preview){
-    title='双屏预览 · '+label;msg='当前为双窗口演示。'
-  }else if(du){
-    title=label+' · 已联动';msg='两屏可以互相传递点击。方向相反时，点一次「左右对调」。'
-  }else if(forced){
-    title=label+' · 未联动';
-    msg='请在另一块屏幕选择「'+screenNames[forced==='l'?'r':'l']+'」，两屏都保持在前台。'
-  }else if(screenMode==='w'){
-    msg='整块屏幕显示完整画面，两位理想同学同屏互动。'
-  }else if(screenMode==='p'){
-    msg='在本屏预览左右两幅画面，中线代表两块屏幕的边界。'
-  }else if(screenMode==='s'){
-    msg='仅在本屏播放，显示完整画面。'
-  }else{
-    title=wide?'自动适配 · 全景':'自动适配 · 单屏';
-    msg='两屏横向打开并能互通时，自动分成左右两幅。'
+  const page=$('shade').dataset.page;
+  if(page==='screens'){
+    const side=seat(),du=linked()&&side!=='s',expanded=dualOpen||!!forced||du;
+    const view=du?side:screenMode;
+    $('duo').hidden=!expanded;
+    $('dualBtn').setAttribute('aria-pressed',String(expanded));
+    for(const b of screenButtons)b.setAttribute('aria-pressed',String(b.dataset.view===view));
+    $('layoutInfo').hidden=expanded;
+    setText($('layoutInfo'),screenLabels[screenMode]||'');
+    const label=side==='l'?'中控左屏':'副驾右屏';
+    setText($('pairState'),du?label+' · 已联动':forced?label+' · 未联动':'选择本屏位置');
+    $('pairSignal').dataset.status=du?'connected':forced?'offline':'choose';
+    setText($('pairInfo'),du?'两块屏幕已互通，点一侧夜空试试跨屏烟花。':forced?'在另一屏选「'+(side==='l'?'副驾 · 右':'中控 · 左')+'」，两屏都保持在前台。':'两屏分别选中控和副驾，保持前台，无需联网配对。');
+    $('swap').hidden=!du;
+    $('pairedNote').hidden=du;
+    const full=!!(document.fullscreenElement||document.webkitFullscreenElement);
+    setText($('fullBtn').querySelector('span'),full?'退出全屏':'全屏')
+  }else if(page==='custom'||page==='options'){
+    const late=Date.now()>=midnight-6100;
+    for(const k of ['midnight','vTime']){
+      $(k).hidden=late;setText($(k).querySelector('span'),waiting()?'取消零点预约':'预约零点亮字')
+    }
+    $('slot').hidden=late;
+    setText($('slot'),waiting()?'已预约。请保持页面打开，刷新或重播会取消预约。':'预约后将按本机时间在 2027 年零点亮字。')
   }
-  $('status').hidden=!title;
-  if($('status').textContent!==title)$('status').textContent=title;
-  if($('msg').textContent!==msg)$('msg').textContent=msg;
-  $('swap').hidden=!du;
-  $('midnight').hidden=Date.now()>=midnight-6100;
-  $('midnight').textContent=waiting()?'取消零点预约':'预约零点亮字';
-  $('slot').hidden=$('midnight').hidden;
-  $('slot').textContent=waiting()?'已预约。请保持页面打开，刷新或重播会取消预约。':'可提前预约 2027 年零点。按设备当地时间播放。'
 }
-function panel(v){
-  if(!v&&choosing){pickScreen('a');return}
-  $('shade').hidden=!v;
-  if(v){
-    hideBar();notifyStatus();
-    $('shade').querySelector('section').scrollTop=0;
-    $('shade').querySelector('section').focus({preventScroll:true})
-  }else{sky.focus({preventScroll:true});wake()}
+function panel(page,expand=false){
+  if(page===true){page='screens';expand=true}
+  if(!page){
+    $('shade').hidden=true;$('shade').dataset.page='';
+    document.body.classList.remove('vPanel');sky.focus({preventScroll:true});wake();return
+  }
+  if(!Object.prototype.hasOwnProperty.call(panels,page))return;
+  cancelTake();hideBar();dualOpen=expand;
+  $('shade').dataset.page=page;
+  $('shade').dataset.side=page==='screens'||page==='studio'||page==='custom'&&seat()==='r'?'left':'right';
+  $('panelTitle').textContent=panels[page];
+  for(const name of Object.keys(panels))$(name).hidden=name!==page;
+  document.body.classList.add('vPanel');$('shade').hidden=false;
+  notifyStatus();$(page).scrollTop=0;$('closeBtn').focus({preventScroll:true})
 }
 function pickScreen(next){
-  if(preview||!Object.prototype.hasOwnProperty.call(screenNames,next))return;
-  const first=choosing;
-  if(!first&&screenMode===next&&(!forced||seat()===next)){panel(false);return}
-  if(!first)leave();
-  choosing=false;screenMode=next;forced=next==='l'||next==='r'?next:'';
+  if(preview){panel(false);toast('双屏预览由两个窗口分别显示');return}
+  if(!['l','r','s','w','a','p'].includes(next))return;
+  if(screenMode===next&&(!forced||seat()===next)){panel(false);return}
+  if(linked()&&forced&&['l','r'].includes(next)){
+    panel(false);if(seat()!==next)doAction('flip');return
+  }
+  leave();screenMode=next;forced=next==='l'||next==='r'?next:'';
   alone=next==='w'||next==='s'||next==='p';
-  // This window alone owns its choice. Shared storage is only used for events.
   const suffix={l:'#nl',r:'#nr',w:'#panorama',s:'#solo',p:'#preview',a:'#auto'}[next];
   try{history.replaceState(null,'',location.pathname+location.search+suffix)}catch(_){}
-  if(first){
-    start=Date.now();mode='bump';atRest=reduced;rev=id+'.'+(++seq);updateBar()
-  }
-  blendIn=null;stageVer='';tick=-1e5;
-  panel(false);
+  blendIn=null;stageVer='';tick=-1e5;panel(false);
   if(!alone)startLink();
-  if(first)wake(3000);
-  if(forced)toast(screenNames[forced]+' · 正在等待另一屏')
+  if(forced)toast((forced==='l'?'中控左屏':'副驾右屏')+' · 等待另一屏')
 }
-for(const b of screenButtons)b.onclick=()=>pickScreen(b.dataset.screen);
-const waiting=()=>start>timer()+260;
-$('options').onclick=()=>panel(true);$('close').onclick=()=>panel(false);
-$('shade').onclick=e=>{if(e.target===$('shade'))panel(false)};
-$('midnight').onclick=()=>{const cancel=waiting();panel(false);doAction(cancel?'photo':'midnight');toast(cancel?'已取消预约':'已预约 · 2027 零点亮字')};
+async function copySeat(side){
+  const u=location.href.split('#')[0]+'#n'+side;
+  try{await navigator.clipboard.writeText(u)}
+  catch(_){
+    const a=document.createElement('textarea');a.value=u;a.readOnly=true;$('panel').append(a);a.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();
+    if(!ok){window.prompt('复制链接',u);return}
+  }
+  toast(side==='l'?'中控链接已复制':'副驾链接已复制')
+}
+async function fullView(){
+  try{
+    if(document.fullscreenElement||document.webkitFullscreenElement)await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    else await (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement);
+    updateBar();wake(5000)
+  }catch(_){toast('当前浏览器未开启全屏')}
+}
+function saveFrame(){
+  panel(false);hideBar();
+  sky.toBlob(blob=>{
+    if(!blob){toast('未能保存当前画面');return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='Hello-2027-'+screenMode+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+  },'image/png')
+}
+function cancelTake(){clearInterval(countTick);countTick=0;$('vFilmCue').hidden=true}
+function takePhoto(){
+  panel(false);hideBar();
+  const cue=$('vFilmCue'),begin=mono();
+  cue.hidden=false;cue.querySelector('b').textContent=3;
+  countTick=setInterval(()=>{
+    const left=3-Math.floor((mono()-begin)/1000);
+    if(left>0)setText(cue.querySelector('b'),String(left));
+    else{cancelTake();doAction(takeMode)}
+  },100)
+}
+function pauseShow(){
+  if(waiting()){toast('已预约零点亮字，可在「定制」中取消');return}
+  if(atRest)doAction('bump');else doAction('pause');
+  wake(8500)
+}
+const actions={
+  Gallery:gallery,Custom:()=>panel('custom'),Pair:()=>panel('screens',true),
+  Film:()=>panel('studio'),More:()=>panel('options'),
+  Primary:()=>doAction('seal'),Pause:pauseShow,Photo:()=>doAction('photo'),Full:fullView
+};
+const updateDock=dock(false,k=>actions[k]());
+$('vPrimary').querySelector('svg').outerHTML=icon('star');
+// This scene is silent. Use the free shortcut for the original photo action.
+$('vSound').hidden=true;
+$('vSound').insertAdjacentHTML('afterend','<button id="freeze" type="button" data-do="Photo" title="合影" aria-label="合影">'+icon('camera')+'</button>');
+function updateBar(){
+  updateDock(pausedMs!==null||atRest,false,'接星盖章');
+  $('freeze').setAttribute('aria-pressed',String(atRest));notifyStatus()
+}
+$('vDock').onfocusin=()=>wake(9500);
+for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,updateBar);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTake()});
+for(const btn of document.querySelectorAll('button[data-icon]')){
+  btn.insertAdjacentHTML('afterbegin',icon(btn.dataset.icon));
+  btn.insertAdjacentHTML('beforeend',icon('next'))
+}
+for(const btn of document.querySelectorAll('[data-act]'))btn.onclick=()=>{panel(false);doAction(btn.dataset.act)};
+for(const b of screenButtons)b.onclick=()=>pickScreen(b.dataset.view);
+for(const b of document.querySelectorAll('[data-take]'))b.onclick=()=>{
+  takeMode=b.dataset.take;
+  for(const n of document.querySelectorAll('[data-take]'))n.setAttribute('aria-pressed',String(n===b))
+};
+$('dualBtn').onclick=()=>{dualOpen=true;notifyStatus()};
+$('vScreen').onclick=()=>panel('screens');$('vAir').onclick=()=>panel('custom');
+$('closeBtn').onclick=()=>panel(false);$('shade').onclick=e=>{if(e.target===$('shade'))panel(false)};
+$('vHide').onclick=$('hideAll').onclick=()=>{panel(false);hideBar()};
+$('fullBtn').onclick=()=>{panel(false);fullView()};
+$('leftCopy').onclick=()=>copySeat('l');$('rightCopy').onclick=()=>copySeat('r');
 $('swap').onclick=()=>{panel(false);doAction('flip')};
-$('bump').onclick=()=>doAction('bump');$('cueSeal').onclick=()=>doAction('seal');$('freeze').onclick=()=>doAction('photo');
-if(!document.fullscreenEnabled)$('full').hidden=true;
-$('full').onclick=async()=>{try{
-  if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();hideBar()
-}catch(_){toast('当前浏览器未开启全屏')}};
+$('startTake').onclick=takePhoto;$('vCapture').onclick=saveFrame;
+$('vCredit').onclick=()=>panel('credits');$('creditLogo').innerHTML=brand;$('vBack').onclick=gallery;
+$('midnight').onclick=$('vTime').onclick=()=>{const cancel=waiting();panel(false);doAction(cancel?'photo':'midnight');toast(cancel?'已取消预约':'已预约 · 2027 零点亮字')};
 let down=null;
 function onLetter(x,y){
   const dt=(timer()-start)/1000;
@@ -1634,8 +1792,10 @@ sky.addEventListener('pointercancel',()=>down=null);
 sky.addEventListener('pointerup',e=>{
   if(!e.isPrimary||!down)return;
   let [a,b,time]=down;down=null;
+  if(countTick){cancelTake();wake();return}
   if(mono()-time>620){panel(true);return}
   if(Math.hypot(a-e.clientX,b-e.clientY)>27)return;
+  if(pausedMs!==null){wake();return}
   if(e.clientX<padX||e.clientX>W0-padX||e.clientY<padY||e.clientY>H0-padY){wake();return}
   let x=(e.clientX-padX)/sx+panX,y=(e.clientY-padY)/sy;
   const person=people.find(p=>Math.abs(x-p.x)<1.32*p.u&&y>p.y-2.35*p.u&&y<p.y+.17*p.u);
@@ -1650,7 +1810,7 @@ sky.addEventListener('pointerup',e=>{
 sky.oncontextmenu=e=>e.preventDefault();
 addEventListener('mousemove',e=>{if(e.movementX||e.movementY)wake()});
 addEventListener('keydown',e=>{
- if(e.key==='Escape'){panel(false);return}
+ if(e.key==='Escape'){cancelTake();panel(false);return}
  if(isPanel()&&e.key==='Tab'){
    const tabs=[...$('shade').querySelectorAll('button')].filter(n=>n.getClientRects().length);
    const index=tabs.indexOf(document.activeElement);
@@ -1687,7 +1847,9 @@ function startLink(){
 }
 function loop(now){
  requestAnimationFrame(loop);if(document.hidden)return;
- const ms=timer(),t=(ms-start)/1000,wait=t<0,still=atRest||wait&&t<-.34;
+ const frozen=pausedMs!==null;
+ if(frozen&&ready&&stageVer===viewKey())return;
+ const ms=timer(),t=(frozen?pausedMs:ms-start)/1000,wait=t<0,still=frozen||atRest||wait&&t<-.34;
  events=events.filter(e=>ms-e.at<3730);
  const live=!still&&t<15.92||events.length;
  const step=live?12:still||reduced?465:27,lag=now-tick;
@@ -1700,13 +1862,12 @@ function loop(now){
  finishTransition(ms);measureFrame(mono()-n,t,still)
 }
 async function init(){
- mode=hash==='#seal'?'seal':'bump';atRest=choosing||reduced;
+ mode=hash==='#seal'?'seal':'bump';atRest=reduced;
  const extras=images();
  if(!actor)await Promise.all([extras,warm(pageFor(atRest?photoTime:skipTime[mode]/1e3,mode)).promise]);
  rev=id;start=Date.now()-skipTime[mode];
  updateBar();startLink();hideBar();requestAnimationFrame(loop);
- if(choosing)panel(true);
- else if(!preview&&self===top&&hash!=='#seal')wake(4400)
+ if(!preview&&self===top&&hash!=='#seal')wake(6500)
 }
 init()
 
