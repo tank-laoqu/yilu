@@ -28,6 +28,57 @@ section .choices{display:flex;gap:7px;margin:10px 0}section button:not(#close){b
 @media(max-height:420px){nav{bottom:5px;padding:2px}button{min-height:40px;font-size:13px}}
 #themesHome{position:fixed;top:max(2.8vh,env(safe-area-inset-top),10px);left:max(2.4vw,env(safe-area-inset-left),12px);display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;padding:0 1em 0 .8em;font-size:14px;color:#fff0d6;text-decoration:none;border-radius:28px;background:#211114da;border:1px solid #bb866762;visibility:visible;transition:opacity .23s,visibility 0s .16s}
 nav.sleep+#themesHome{opacity:0;visibility:hidden;pointer-events:none;transition:none}
+#options{position:fixed;right:max(2.4vw,env(safe-area-inset-right),12px);top:max(2.8vh,env(safe-area-inset-top),10px);min-height:44px;padding:0 1.1em;gap:.5em;border:1px solid #bb866762;background:#211114e5;font-size:14px;color:#fff0d6;transition:opacity .23s}
+nav.sleep~#options{opacity:0;visibility:hidden;pointer-events:none;transition:none}
+#shade{padding:10px;background:radial-gradient(ellipse at 50% 60%,#160d1755,#050412b8)}
+#shade section{width:min(590px,96vw);background:radial-gradient(ellipse at top right,#59322955,transparent 70%),linear-gradient(140deg,#281922fa,#130f1bfa);border:1px solid #fbc37a61;padding:15px 24px 21px;color:#ffeacb;overscroll-behavior:contain}
+#screenTitle{display:flex;align-items:center;gap:.55em;font-size:22px;letter-spacing:.04em}
+#screenTitle:before{content:"";background:#ffd896;width:.94em;height:1.14em;clip-path:polygon(50% 0,61% 33%,70% 40%,100% 50%,70% 60%,61% 67%,50% 100%,39% 67%,30% 60%,0 50%,30% 40%,39% 33%)}
+#close{margin-right:-8px;color:#e9d8c5}
+#screenPicker>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:13px 0 0}
+#screenPicker button{background:#fff7ec08;color:#f8e4cb;border:1px solid #ffcf962e;line-height:1.4;padding:0 .28em;font-size:16px}
+#screenPicker .screens button{min-height:139px;display:flex;flex-direction:column;border-radius:17px;gap:3px;background:linear-gradient(155deg,#ffdabb12,#fcac7410)}
+#screenPicker .screens svg{color:#ffce8f;width:clamp(58px,10vw,86px);height:34px;margin:0 0 8px;stroke-width:1.6}
+#screenPicker rect{opacity:.5}
+#screenPicker rect.lit{opacity:1;fill:#ffba592b}
+#screenPicker path{fill:currentColor;stroke-width:.6}
+#screenPicker b{font-size:1.17em;font-weight:600}
+#screenPicker small{font-size:.86em;color:#cebbb0}
+#screenPicker button[aria-pressed=true],#screenPicker button:focus-visible{background:linear-gradient(125deg,#ffc97d30,#dd7f351c);border-color:#ffcf89;box-shadow:inset 0 0 0 .6px #ffcf89;color:#ffda98}
+#screenPicker button[aria-pressed=true] small{color:#ffdbb6}
+@media(hover:hover){#screenPicker button:hover,#close:hover{background-color:#ffd59718;border-color:#ffcf8977}}
+#readout{margin-top:18px;text-align:center;font-size:15px}
+#readout #status{color:#ffd494;font-weight:500}
+#msg{margin:3px auto 0;line-height:1.55;color:#e6d7ce;font-size:15px}
+#more{border-top:1px solid #ffcf9727;margin-top:15px;padding-top:4px}
+#more p{margin:5px 0 0;text-align:center;font-size:13px;line-height:1.55}
+#more .tips{color:#bca9a2}
+#more button{background:#fff3e40c;border-color:#fed7b440}
+@media(max-width:520px),(max-height:445px){
+ #shade section{padding:9px 14px 14px;border-radius:19px}
+ #screenTitle{font-size:18px}
+ #screenPicker>div{gap:7px;margin-top:8px}
+ #screenPicker button{font-size:clamp(13px,3.6vw,15px);min-height:43px}
+ #screenPicker .screens button{min-height:102px;border-radius:13px}
+ #screenPicker .screens svg{height:26px;margin-bottom:3px}
+ #readout,#more{margin-top:11px}
+ #msg,#readout{font-size:13px}
+}
+@media(max-height:340px){#screenPicker .screens button{min-height:72px}#screenPicker small{display:none}#shade section{padding-top:3px}#screenPicker>div{margin-top:4px}}
+#shade[data-first=true]{background:radial-gradient(ellipse at center,#190a17a1 0%,#10061161 54%,#08051a28 100%)}
+#shade section:focus{outline:none}
+@media(min-width:810px) and (min-aspect-ratio:6/5){
+ #shade[data-first=true] section{width:min(590px,48vw);min-width:397px}
+}
+@media(min-width:810px) and (max-width:1100px){
+ #shade[data-first=true] section{padding:10px 14px 15px}
+ #shade[data-first=true] .screens button{min-height:112px}
+ #shade[data-first=true] .screens svg{width:66px}
+ #shade[data-first=true] #screenPicker button{font-size:15px}
+ #shade[data-first=true] #msg{font-size:14px}
+}
+@media(max-width:650px){#notice{top:70px}}
+#bar.sleep{visibility:hidden}
 </style></head>
 <body>
 <canvas id="sky" tabindex="0" aria-label="一路有你，Hello 2027。点脸重播，点帽子接星，点红字盖章，点印记看爱心，点夜空放烟花。"></canvas>
@@ -35,15 +86,25 @@ nav.sleep+#themesHome{opacity:0;visibility:hidden;pointer-events:none;transition
 <button id="bump"><svg viewBox="0 0 24 24"><path d="m12 2 1.4 6.7L20 10l-6.6 1.5L12 18l-1.5-6.5L4 10l6.5-1.3zM18 15v6m-3-3h6M4 3v4M2 5h4"/></svg>完整重播</button>
 <button id="cueSeal"><svg viewBox="0 0 24 24"><path d="M4 18v-3q0-2 2-2h4c1-3-2-5-2-7a4 4 0 1 1 8 0c0 2-3 4-2 7h4q2 0 2 2v3zm0 3h16"/></svg>接星盖章</button>
 <button id="freeze"><svg viewBox="0 0 24 24"><path d="M4 6h4l2-3h4l2 3h4q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>合影</button>
-<button id="options" aria-label="画面设置" title="画面设置"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button>
 <button id="full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6M9 20H3v-5"/></svg></button>
-</nav><a id="themesHome" href="./?gallery=1" aria-label="返回主题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>主题</a><div id="notice" role="status"></div>
-<div id="shade" hidden><section role="dialog" aria-modal="true" aria-label="画面设置">
-<header>一路有你 · 跨年夜<button id="close" aria-label="关闭">×</button></header>
-<div id="status"></div><p id="msg"></p>
-<div class="choices"><button id="swap">左右对调</button><button id="oneScreen">只看本屏</button></div>
-<div class="choices"><button id="midnight">预约零点亮字</button></div>
-<p id="slot"></p><p>点脸重播，点任一顶帽子让它先接星。点红字盖章，点印记看爱心。点夜空可放跨屏烟花。仅限驻车时使用。</p>
+</nav><a id="themesHome" href="./?gallery=1&amp;v=screen1" aria-label="返回主题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>主题</a><div id="notice" role="status"></div>
+<button id="options" title="屏幕设置" aria-haspopup="dialog" aria-controls="shade"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="13" rx="2.4"/><path d="M12 5v13M8 21h8"/></svg>屏幕设置</button>
+<div id="shade" hidden>
+<section tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="screenTitle">
+<header><span id="screenTitle">屏幕设置</span><button id="close" aria-label="关闭">×</button></header>
+<div id="screenPicker" role="group" aria-label="选择这块屏幕">
+<div class="screens">
+<button data-screen="l"><svg viewBox="0 0 86 34" aria-hidden="true"><rect class="lit" x="2" y="5" width="38" height="24" rx="4"/><rect x="46" y="5" width="38" height="24" rx="4"/><path d="M21 10q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7" /></svg><b>中控左屏</b><small>老款双屏</small></button>
+<button data-screen="r"><svg viewBox="0 0 86 34" aria-hidden="true"><rect x="2" y="5" width="38" height="24" rx="4"/><rect class="lit" x="46" y="5" width="38" height="24" rx="4"/><path d="M65 10q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7" /></svg><b>副驾右屏</b><small>老款双屏</small></button>
+<button data-screen="w"><svg viewBox="0 0 86 34" aria-hidden="true"><rect class="lit" x="2" y="5" width="82" height="24" rx="5"/><path d="M43 10q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7" /></svg><b>大连屏</b><small>一屏全景</small></button>
+</div>
+<div class="extra"><button data-screen="s" id="oneScreen">普通单屏</button><button data-screen="a">自动适配</button><button data-screen="p">预览双屏</button></div>
+</div>
+<div id="readout"><span id="status" role="status"></span><p id="msg"></p></div>
+<div id="more">
+<div class="choices"><button id="swap">左右对调</button><button id="midnight">预约零点亮字</button></div>
+<p id="slot"></p><p class="tips">点脸重播，点帽子接星，点红字盖章。轻触夜空放烟花，长按可打开屏幕设置。请驻车欣赏。</p>
+</div>
 </section></div>
 <script>
 'use strict';
@@ -503,6 +564,7 @@ const sealInk=newSeal()
 // Wide black stage, reflected pinlights and warm volumetric haze. Nothing is loaded over the network.
 const $=id=>document.getElementById(id),sky=$('sky'),g=sky.getContext('2d',{alpha:false});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let padX=0,padY=0;
 let W,H,D,W0,H0,sx,sy,panX,land,portrait,wide,pan,unit,fy,ink,emblem,stageVer='',quality=1;
 let dust,trail,smoke,under,orbit,litWords,oldLight;
 const halfWidth=()=>pan?W*.5:W;
@@ -1014,9 +1076,15 @@ function finishTransition(ms){
 const random=seed(2127),points=Array.from({length:count},()=>[random(),random(),random()*TAU,random(),random(),random()]);
 let boxes=[],people=[],events=[],mode='bump',start=0,atRest=false,ready=false,tag='';
 function layout(){
-  W0=innerWidth;H0=innerHeight;pan=pairedView();portrait=!pan&&W0/H0<1.16;wide=pan||W0/H0>=2.65;
-  W=pan?3200:900*W0/H0;H=900;panX=pan&&seat()==='r'?W/2:0;
-  sx=W0/halfWidth();sy=H0/H;
+  W0=innerWidth;H0=innerHeight;pan=pairedView();
+  const ratio=W0/H0,splitDemo=screenMode==='p',fullWide=screenMode==='w';
+  portrait=!pan&&!splitDemo&&!fullWide&&ratio<1.16;
+  wide=pan||splitDemo||fullWide||screenMode!=='s'&&ratio>=2.65;
+  // Fit the requested camera without stretching faces on a different screen shape.
+  H=900;W=pan||splitDemo||fullWide&&ratio<2.65?3200:screenMode==='s'&&ratio>=2.65?1600:H*ratio;
+  panX=pan&&seat()==='r'?W/2:0;
+  sx=sy=Math.min(W0/halfWidth(),H0/H);
+  padX=Math.max(0,(W0-halfWidth()*sx)*.5);padY=Math.max(0,(H0-H*sy)*.5);
   D=Math.min(devicePixelRatio||1,3456/W0,1800/H0,Math.sqrt(3500000/(W0*H0)));
   sky.width=Math.round(W0*D);sky.height=Math.round(H0*D);
   unit=portrait?Math.min(.156*W,152):wide?Math.min(235,W*.073):Math.min(175,W*.132);
@@ -1024,14 +1092,15 @@ function layout(){
   function block(name,x,y,w){return {data:words[name],name,x:x-w/2,y:y-w*.26,w,h:w*.52}}
   if(wide){
     const width=Math.min(1050,.276*W);
-    boxes=[block('hello',.169*W,351,width),block('new',.831*W,355,width*.968)];
+    const intro=choosing&&W0>=810;
+    boxes=[block('hello',.169*W,intro?221:351,intro?width*.83:width),block('new',.831*W,intro?227:355,width*(intro?.804:.968))];
   }else if(!portrait){
     const w=Math.min(W*.406,688);
     boxes=[block('hello',.5*W-.216*W,211,w),block('new',.5*W+.209*W,203,w*.966)]
   }else boxes=[block('main',.5*W,portrait&&W<670?310:244,Math.min(.944*W,742))];
   const B=boxes[boxes.length-1];
   emblem=portrait?[B.x+B.w*.843,B.y+B.h*1.045,B.w*.144]:[B.x+B.w*.911,B.y+B.h*.904,B.w*.163];
-  ink=block(pan?'split':'old',.5*W,wide?106:portrait?246:195,Math.min(portrait?.89*W:wide?.136*W:.419*W,606));
+  ink=block(pan||splitDemo?'split':'old',.5*W,wide?106:portrait?246:195,Math.min(portrait?.89*W:wide?.136*W:.419*W,606));
   night();ready=false
 }
 function glowBall(x,y,r,alpha){
@@ -1147,7 +1216,9 @@ function figures(t,clock,reverse){
   for(let dir of [1,-1]){
     let r=acting(t,clock,dir,reverse);
     const dolly=smooth(3.194,5.162,t);
-    const u=unit*(1-(wide?.213:portrait?.081:.105)*dolly),x=W*.5-dir*u*r.dist,y=fy-r.hop*u,s=3.34*u,X=x-1.67*u,Y=y-u*2.79;
+    // Only on the opening chooser, stand either side of the screen controls.
+    const welcome=choosing&&W0>=810&&W0/H0>=1.2;
+    const u=welcome?Math.min(142,W*.084):unit*(1-(wide?.213:portrait?.081:.105)*dolly),x=W*.5-dir*(welcome?W*(wide?.329:.368):u*r.dist),y=fy-r.hop*u,s=3.34*u,X=x-1.67*u,Y=y-u*2.79;
     people.push({x,y,u});
     if(X+s-3<panX||X+3>panX+halfWidth())continue;
     if(dir===1&&panX>0||dir===-1&&pan&&panX===0)continue;
@@ -1289,7 +1360,13 @@ function launch(a){
 }
 function draw(t,clock){
   if(stageVer!==viewKey()){layout();stageVer=viewKey()}
-  g.setTransform(sx*D,0,0,sy*D,-panX*sx*D,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  const fit=padX>.01||padY>.01;
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  if(fit){
+    g.save();g.setTransform(D,0,0,D,0,0);g.fillStyle='#060611';g.fillRect(0,0,W0,H0);
+    g.beginPath();g.rect(padX,padY,halfWidth()*sx,H*sy);g.clip()
+  }
+  g.setTransform(sx*D,0,0,sy*D,(padX-panX*sx)*D,padY*D);
   const reverse=mode==='catchR',a=t-impact;
   let energy=bell(a,.092,.245)*.43+bell(a,1.918,.82)*.72+.24*bell(t,printAt+.105,.275)+.311*bell(t,13.11,.513);
   atmosphere(t,clock,energy);festival(t);current(t,clock,energy);
@@ -1299,18 +1376,24 @@ function draw(t,clock){
   if(a<=.661)ember(t,clock);
   launch(a);hatRelay(t,reverse);impression(t);castSeal(t,clock);heartTrace(t);
   for(const event of events)bridge(event,(timer()-event.at)/1000);
+  if(screenMode==='p'){
+    g.save();g.globalAlpha=1;g.globalCompositeOperation='source-over';
+    g.fillStyle='#050510';g.fillRect(W*.5-5,0,10,H);g.restore()
+  }
+  if(fit)g.restore();
   ready=true
 }
-function viewKey(){return [innerWidth,innerHeight,pairedView(),seat()].join('/')}
+function viewKey(){return [innerWidth,innerHeight,screenMode,pairedView(),seat()].join('/')}
 
 // Local broadcast and storage events, as on the Christmas tree. No relay, account or room.
 const hash=location.hash,preview=/^#demo[lr]$/.test(hash)&&parent!==window;
-const forced=preview?hash.slice(-1):/^#n?[lr]$/.test(hash)?hash.slice(-1):'';
-const isolated=hash==='#panorama'||hash==='#solo';
+let forced=preview?hash.slice(-1):/^#n?[lr]$/.test(hash)?hash.slice(-1):'';
+let screenMode=forced||({'#panorama':'w','#solo':'s','#preview':'p'})[hash]||'a';
+let choosing=hash==='#choose',linkStarted=false;
 const key='yilu.hello.v5:'+location.pathname.replace(/index\.html$/,'')+(preview?':demo:'+location.search:'');
 const id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),stamp=Date.now();
 const midnight=new Date(2027,0,1).getTime(),mono=()=>performance.now();
-let peer='',otherAt=-1e6,offset=0,leader=true,flipped=false,alone=isolated,route='',seq=0,tick=-1e5;
+let peer='',otherAt=-1e6,offset=0,leader=true,flipped=false,alone=choosing||!forced&&screenMode!=='a',route='',seq=0,tick=-1e5;
 let seen=new Set(),probes=new Map(),bus=null,lastProbe=-1e6,otherRole='',established=0,rev='',lock=0;
 let announce=0,pending=new Map(),wakeTimer=0,lastNow=0,shutter=false;
 let estimates=[],lastPeerState=-1;
@@ -1318,8 +1401,9 @@ const isPanel=()=>!$('shade').hidden;
 const timer=()=>Date.now()+offset;
 const active=()=>!alone&&!document.hidden;
 const linked=()=>active()&&!!peer&&mono()-otherAt<4650;
-const pairedView=()=>linked()&&innerWidth/innerHeight>1.11;
-const seat=()=>!pairedView()?'s':(leader!==flipped?'l':'r');
+// An explicit side is a framing choice. A live reply is required only for sync.
+const pairedView=()=>!!forced||linked()&&innerWidth/innerHeight>1.11;
+const seat=()=>!pairedView()?'s':forced&&!linked()?forced:(leader!==flipped?'l':'r');
 const snapshot=()=>({mode,start,atRest,flipped,rev});
 function outgoing(type,detail={}){
   return {type,id,born:stamp,forced,n:++seq,at:Date.now(),...detail}
@@ -1397,6 +1481,7 @@ function accept(m,via){
     }
     if(fresh){
       stageVer='';notifyStatus();
+      if(!isPanel()&&!preview&&pairedView())toast((seat()==='l'?'中控左屏':'副驾右屏')+' · 已联动');
       // Late arrivals always follow the owner's time, including during the impression.
     }
     return
@@ -1454,26 +1539,81 @@ function wake(ms=3950){
   clearTimeout(wakeTimer);$('bar').classList.remove('sleep');wakeTimer=setTimeout(hideBar,ms)
 }
 function toast(s){clearTimeout(announce);$('notice').textContent=s;$('notice').style.opacity=1;announce=setTimeout(()=>$('notice').style.opacity=0,3000)}
+const screenButtons=[...document.querySelectorAll('[data-screen]')];
+const screenNames={l:'中控左屏',r:'副驾右屏',w:'大连屏',s:'普通单屏',p:'双屏预览',a:'自动适配'};
 function notifyStatus(){
   if(!isPanel())return;
-  const du=pairedView(),label=seat()==='l'?'中控左侧':'副驾右侧';
-  $('status').textContent=du?(preview?'双屏预览 · ':'同车联动 · ')+label:wide?'大连屏 · 一幅全景':'当前为完整单屏';
-  $('msg').textContent=du?(preview?'本页展示左右半幅之间的动作。':'已经收到另一窗口的回应。左右反了可以直接对调。'):isolated?'画面由一个窗口绘制。':alone?'已独立显示完整画面。':'两屏各打开一次同一网页，保持前台。能互通时自动展开，互不相通时各自显示完整画面。';
-  $('swap').hidden=!du;$('oneScreen').hidden=isolated||preview;$('oneScreen').textContent=alone?'恢复自动联动':'只看本屏';
-  $('midnight').hidden=Date.now()>=midnight-6100;$('midnight').textContent=waiting()?'取消零点预约':'预约零点亮字';
+  const side=seat(),du=linked()&&side!=='s';
+  const activeScreen=choosing?'':forced&&du?side:screenMode;
+  for(const btn of screenButtons)btn.setAttribute('aria-pressed',String(btn.dataset.screen===activeScreen));
+  $('shade').dataset.first=String(choosing);
+  $('screenTitle').textContent=choosing?'选择屏幕':'屏幕设置';
+  $('screenPicker').hidden=preview;
+  $('more').hidden=choosing;
+  const label=side==='s'?screenNames[screenMode]:screenNames[side];
+  let title=label,msg='';
+  if(choosing){
+    title='';msg='老款双屏请在两块屏幕上分别选择位置，无需配对。'
+  }else if(preview){
+    title='双屏预览 · '+label;msg='当前为双窗口演示。'
+  }else if(du){
+    title=label+' · 已联动';msg='两屏可以互相传递点击。方向相反时，点一次「左右对调」。'
+  }else if(forced){
+    title=label+' · 未联动';
+    msg='请在另一块屏幕选择「'+screenNames[forced==='l'?'r':'l']+'」，两屏都保持在前台。'
+  }else if(screenMode==='w'){
+    msg='整块屏幕显示完整画面，两位理想同学同屏互动。'
+  }else if(screenMode==='p'){
+    msg='在本屏预览左右两幅画面，中线代表两块屏幕的边界。'
+  }else if(screenMode==='s'){
+    msg='仅在本屏播放，显示完整画面。'
+  }else{
+    title=wide?'自动适配 · 全景':'自动适配 · 单屏';
+    msg='两屏横向打开并能互通时，自动分成左右两幅。'
+  }
+  $('status').hidden=!title;
+  if($('status').textContent!==title)$('status').textContent=title;
+  if($('msg').textContent!==msg)$('msg').textContent=msg;
+  $('swap').hidden=!du;
+  $('midnight').hidden=Date.now()>=midnight-6100;
+  $('midnight').textContent=waiting()?'取消零点预约':'预约零点亮字';
+  $('slot').hidden=$('midnight').hidden;
   $('slot').textContent=waiting()?'已预约。请保持页面打开，刷新或重播会取消预约。':'可提前预约 2027 年零点。按设备当地时间播放。'
 }
 function panel(v){
+  if(!v&&choosing){pickScreen('a');return}
   $('shade').hidden=!v;
-  if(v){hideBar();notifyStatus();$('close').focus({preventScroll:true})}
-  else{sky.focus({preventScroll:true});wake()}
+  if(v){
+    hideBar();notifyStatus();
+    $('shade').querySelector('section').scrollTop=0;
+    $('shade').querySelector('section').focus({preventScroll:true})
+  }else{sky.focus({preventScroll:true});wake()}
 }
+function pickScreen(next){
+  if(preview||!Object.prototype.hasOwnProperty.call(screenNames,next))return;
+  const first=choosing;
+  if(!first&&screenMode===next&&(!forced||seat()===next)){panel(false);return}
+  if(!first)leave();
+  choosing=false;screenMode=next;forced=next==='l'||next==='r'?next:'';
+  alone=next==='w'||next==='s'||next==='p';
+  // This window alone owns its choice. Shared storage is only used for events.
+  const suffix={l:'#nl',r:'#nr',w:'#panorama',s:'#solo',p:'#preview',a:'#auto'}[next];
+  try{history.replaceState(null,'',location.pathname+location.search+suffix)}catch(_){}
+  if(first){
+    start=Date.now();mode='bump';atRest=reduced;rev=id+'.'+(++seq);updateBar()
+  }
+  blendIn=null;stageVer='';tick=-1e5;
+  panel(false);
+  if(!alone)startLink();
+  if(first)wake(3000);
+  if(forced)toast(screenNames[forced]+' · 正在等待另一屏')
+}
+for(const b of screenButtons)b.onclick=()=>pickScreen(b.dataset.screen);
 const waiting=()=>start>timer()+260;
 $('options').onclick=()=>panel(true);$('close').onclick=()=>panel(false);
 $('shade').onclick=e=>{if(e.target===$('shade'))panel(false)};
 $('midnight').onclick=()=>{const cancel=waiting();panel(false);doAction(cancel?'photo':'midnight');toast(cancel?'已取消预约':'已预约 · 2027 零点亮字')};
 $('swap').onclick=()=>{panel(false);doAction('flip')};
-$('oneScreen').onclick=()=>{if(!alone){leave();alone=true}else{alone=false;ping()}panel(false)};
 $('bump').onclick=()=>doAction('bump');$('cueSeal').onclick=()=>doAction('seal');$('freeze').onclick=()=>doAction('photo');
 if(!document.fullscreenEnabled)$('full').hidden=true;
 $('full').onclick=async()=>{try{
@@ -1496,7 +1636,8 @@ sky.addEventListener('pointerup',e=>{
   let [a,b,time]=down;down=null;
   if(mono()-time>620){panel(true);return}
   if(Math.hypot(a-e.clientX,b-e.clientY)>27)return;
-  let x=e.clientX/sx+panX,y=e.clientY/sy;
+  if(e.clientX<padX||e.clientX>W0-padX||e.clientY<padY||e.clientY>H0-padY){wake();return}
+  let x=(e.clientX-padX)/sx+panX,y=(e.clientY-padY)/sy;
   const person=people.find(p=>Math.abs(x-p.x)<1.32*p.u&&y>p.y-2.35*p.u&&y<p.y+.17*p.u);
   if(!waiting()&&person){
     if(y<=person.y-person.u*1.368)doAction(person.x<W*.5?'seal':'catchR');
@@ -1510,13 +1651,20 @@ sky.oncontextmenu=e=>e.preventDefault();
 addEventListener('mousemove',e=>{if(e.movementX||e.movementY)wake()});
 addEventListener('keydown',e=>{
  if(e.key==='Escape'){panel(false);return}
+ if(isPanel()&&e.key==='Tab'){
+   const tabs=[...$('shade').querySelectorAll('button')].filter(n=>n.getClientRects().length);
+   const index=tabs.indexOf(document.activeElement);
+   e.preventDefault();tabs[index<0?(e.shiftKey?tabs.length-1:0):(index+(e.shiftKey?-1:1)+tabs.length)%tabs.length].focus();return
+ }
  if(e.key==='Tab')wake();
  if(isPanel()||e.target instanceof HTMLButtonElement)return;
  const cmd=({'1':'bump','2':'seal','3':'heart',' ':'bump','p':'photo','P':'photo'})[e.key];
  if(cmd){e.preventDefault();doAction(cmd)}else if(e.key.toLowerCase()==='s')panel(true)
 });
 function startLink(){
- if(isolated)return;
+ if(alone)return;
+ if(linkStarted){ping();return}
+ linkStarted=true;
  if(preview)addEventListener('message',e=>{
    if(e.source===parent&&(e.origin===location.origin||location.protocol==='file:'&&e.origin==='null')&&e.data?.kind==='hello27-demo')accept(e.data.m,'demo')
  });
@@ -1552,11 +1700,13 @@ function loop(now){
  finishTransition(ms);measureFrame(mono()-n,t,still)
 }
 async function init(){
- mode=hash==='#seal'?'seal':'bump';atRest=reduced;
+ mode=hash==='#seal'?'seal':'bump';atRest=choosing||reduced;
  const extras=images();
- if(!actor)await Promise.all([extras,warm(pageFor(reduced?photoTime:skipTime[mode]/1e3,mode)).promise]);
+ if(!actor)await Promise.all([extras,warm(pageFor(atRest?photoTime:skipTime[mode]/1e3,mode)).promise]);
  rev=id;start=Date.now()-skipTime[mode];
- updateBar();startLink();hideBar();requestAnimationFrame(loop)
+ updateBar();startLink();hideBar();requestAnimationFrame(loop);
+ if(choosing)panel(true);
+ else if(!preview&&self===top&&hash!=='#seal')wake(4400)
 }
 init()
 
