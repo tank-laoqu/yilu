@@ -1301,21 +1301,24 @@ body[data-theme=n] #menu #dock button:not(.square){padding-inline:.79em}
 }
 </style>
 <link rel="stylesheet" href="./ui/ui.css">
-<style id="vCards-nine">
-#vCards[data-all=true]{grid-template-columns:repeat(20,minmax(0,1fr))}
-#vCards[data-all=true] .vTile{grid-column:span 4}
-#vCards[data-all=true] .vTile:nth-child(n+6){grid-column:span 5}
+<style id="vCards-ten">
+#vCards[data-all=true]{grid-template-columns:repeat(5,minmax(0,1fr))}
+#vCards .vTile[data-k=wish]:before{background-position:50% 39%}
+@media(min-aspect-ratio:5/2),(max-aspect-ratio:3/2),(max-width:700px){
+ #vCards .vTile[data-k=wish] .vBleed{position:absolute;inset:-10%;background:var(--art) center/cover;filter:blur(.48em);opacity:.46;z-index:-3}
+ #vCards .vTile[data-k=wish]:before{left:auto;right:0;height:100%;max-width:100%;aspect-ratio:1.035;-webkit-mask-image:linear-gradient(90deg,transparent,#000 17%);mask-image:linear-gradient(90deg,transparent,#000 17%)}
+}
 #vCards .vTile[data-k="2027"]:before{background-position:50% 41%}
 #vCards .vTile[data-k="2027"] .vLabel{letter-spacing:0}
 @media(max-aspect-ratio:3/2){
- #vCards[data-all=true]{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
- #vCards[data-all=true] .vTile:nth-child(n){grid-column:auto}
+ #vCards[data-all=true]{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+ #vCards[data-all=true] .vTile{grid-column:span 3}
+ #vCards[data-all=true] .vTile:nth-child(n+5){grid-column:span 4}
 }
 @media(max-aspect-ratio:6/5),(max-width:700px){
  #vCards[data-special=true]{grid-template-rows:repeat(2,minmax(0,1fr));align-content:center;height:80%;align-self:center}
  #vCards[data-all=true]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}
  #vCards[data-all=true] .vTile:nth-child(n){grid-column:auto}
- #vCards[data-all=true] .vTile:last-child{grid-column:span 2}
 }
 </style>
 <script src="./ui/ui.js"></script>
@@ -13376,6 +13379,7 @@ W.Secrets={packet,valid,play,act,draw};
   // The display layer calls the same scene, drawing, playback and pairing methods as the originals.
   let updateDock=null, galleryFilter='全部';
   const cards=[
+    ['wish','星愿蒲公英','日常陪伴',''],
     ['2027','跨年 · Hello 2027','特别日子',''],
     ['n','灯火长安','特别日子','newyear'],['sea','回眸相遇','日常陪伴','seaEntry'],
     ['c','新车初见','日常陪伴','newcar'],['b','生日快乐','特别日子','birthday'],
@@ -13449,6 +13453,11 @@ W.Secrets={packet,valid,play,act,draw};
        const [key,,,id]=cards[i];
        if(key!=='c')b.style.setProperty('--art',assetUrl('./ui/'+key+'.webp'));
        b.onclick=()=>{
+         if(key==='wish'){
+           const view=inSpring()?$('lulu').dataset.role:o.view;
+           const screen={l:'nl',r:'nr',w:'panorama',s:'solo',p:'preview'}[view]||'auto';
+           location.assign('./wish.html?v=wish1#'+screen);return
+         }
          if(key==='2027'){
            const view=inSpring()?$('lulu').dataset.role:o.view;
            const screen={l:'nl',r:'nr',w:'panorama',s:'solo',p:'preview'}[view]||'auto';
