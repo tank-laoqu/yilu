@@ -174,5 +174,23 @@ window.BOX_CATALOG = [
     "cover": "games/yilu-match/cover.webp",
     "coverWide": "games/yilu-match/cover-wide.webp",
     "coverRev": "8655438fffb73f5d"
+  },
+  {
+    "id": "starlight-drummer",
+    "title": "星光鼓手",
+    "subtitle": "单人演奏 · 双人合奏",
+    "category": "音乐节奏",
+    "players": "1–2 人",
+    "tags": [
+      "同屏双人",
+      "单人演奏",
+      "双人合奏",
+      "音乐节奏"
+    ],
+    "accentColor": "#8771DB",
+    "entry": "index.html",
+    "cover": "games/starlight-drummer/cover.webp",
+    "coverWide": "games/starlight-drummer/cover-wide.webp",
+    "coverRev": "60000353c2b13476"
   }
 ];

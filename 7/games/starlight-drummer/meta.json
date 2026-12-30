@@ -1,0 +1,15 @@
+{
+  "id": "starlight-drummer",
+  "title": "星光鼓手",
+  "subtitle": "单人演奏 · 双人合奏",
+  "category": "音乐节奏",
+  "players": "1–2 人",
+  "tags": [
+    "同屏双人",
+    "单人演奏",
+    "双人合奏",
+    "音乐节奏"
+  ],
+  "accentColor": "#8771DB",
+  "entry": "index.html"
+}
