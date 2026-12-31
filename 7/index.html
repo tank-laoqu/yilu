@@ -1137,13 +1137,15 @@ footer #allGames{font-size:1.075em;min-height:max(41px,calc(42 * var(--ui)));pad
  #libraryList{--minimum:87px}
  #libraryList .hasSave .entryTitle small{display:none}
 }
+#cards[data-layout=wide] #game-ideal-kitchen{--art:68%;--fade:19%;--cover:46%}
+#cards[data-layout=wide] #game-ideal-kitchen .artwork{object-fit:cover;object-position:55% 48%}
 #game-starlight-drummer .artwork{object-fit:cover}
 #cards[data-layout=wide] #game-starlight-drummer{--art:68%;--fade:20%;--cover:49%}
 #cards[data-layout=wide] #game-starlight-drummer .artwork{object-fit:cover}
 
 
 </style>
-<script defer src="./box/catalog.js?v=8909c8e6377de51e"></script>
+<script defer src="./box/catalog.js?v=a1e744a9db765220"></script>
 
 
 <style data-park="controls">
@@ -2203,8 +2205,8 @@ root.ParkWardrobe=Object.freeze({version:'1.1.0',catalog,create,drawById:paint,r
 'use strict';
 const $=id=>document.getElementById(id), hall=$('hall'), viewer=$('viewer'), shade=$('shade'), cards=$('cards');
 const live=location.protocol!=='file:';
-const releaseKeys={"ice-duel":"cde56a57570db6eb","five-lights":"04ab8bb53145faf8","i6-escape":"8ae56291d6eecb6c","gold-miner":"11e89e8ef17b4801","sunset-duel":"d0f3a643f63a17a1","fruit-slice":"ad45a815e1444710","carrot-guard":"2c35d2e5e8d40179","merge-flagship":"e4f8dc8993ce0d67","supercharger-tycoon":"1a534b0bb96126b8","yilu-match":"0646067488106a57","starlight-drummer":"7509e85d208a29f0"};
-const bundled=[{"id":"ice-duel","title":"冰上对决","subtitle":"滑动击球，先得 3 分","category":"同屏双人","players":"1–2 人","tags":["同屏双人","单人陪练","冰球","进球回放"],"accentColor":"#73D6FF","entry":"index.html","cover":"games/ice-duel/cover.webp","coverWide":"games/ice-duel/cover-wide.webp","coverRev":"d9b0cd262ac97aff"},{"id":"five-lights","title":"五灯起跑","subtitle":"五灯全灭，看谁先起跑","category":"赛道竞速","players":"1–2 人","tags":["反应训练","同屏双人"],"accentColor":"#BBDEFF","entry":"index.html","cover":"games/five-lights/cover.webp","coverWide":"games/five-lights/cover-wide.webp","coverRev":"85a3b2ff22540f36"},{"id":"i6-escape","title":"谁堵了我的车","subtitle":"挪车解围，挑战 49 步终局","category":"益智闯关","players":"1–2 人","tags":["双难度","副驾试走","每日挑战","自动续局"],"accentColor":"#82E0BE","entry":"index.html","cover":"games/i6-escape/cover.webp","coverWide":"games/i6-escape/cover-wide.webp","coverRev":"9623f8994d8b43a4"},{"id":"gold-miner","title":"理想矿工","subtitle":"双人抢矿，挖出冰箱彩电大沙发","category":"动作休闲","players":"1–2 人","tags":["同屏双人","亲子寻宝","合作闯关","星空营地"],"accentColor":"#FFB544","entry":"index.html","cover":"games/gold-miner/cover.webp","coverWide":"games/gold-miner/cover-wide.webp","coverRev":"45b10427d46f9ca7"},{"id":"sunset-duel","title":"落日对决","subtitle":"按住枪套，听准信号再松手","category":"反应对战","players":"1–2 人","tags":["经典决斗","真假口令","同屏双人"],"accentColor":"#FFD395","entry":"index.html","cover":"games/sunset-duel/cover.webp","coverWide":"games/sunset-duel/cover-wide.webp","coverRev":"7357e2dd0f1353d7"},{"id":"fruit-slice","title":"切水果","subtitle":"一刀连切，最后五秒斩瓜王","category":"指尖街机","players":"1–2 人","tags":["同屏四手","限时狂切","经典生存","双屏同题"],"accentColor":"#FFE199","entry":"index.html","cover":"games/fruit-slice/cover.webp","coverWide":"games/fruit-slice/cover-wide.webp","coverRev":"4000f1c1f6f199c4"},{"id":"carrot-guard","title":"保卫小理子","subtitle":"守住牛仔帽，陪小理子去旅行","category":"策略塔防","players":"1–2 人","tags":["亲子同屏","20 关","无尽挑战"],"accentColor":"#FFBE52","entry":"index.html","cover":"games/carrot-guard/cover.webp","coverWide":"games/carrot-guard/cover-wide.webp","coverRev":"de17f0917d9e08a6"},{"id":"merge-flagship","title":"合成大 MEGA","subtitle":"从一枚螺丝钉合成旗舰 MEGA","category":"物理合成","players":"1–2 人","tags":["双人同屏","三分钟竞速","双主题","触控"],"accentColor":"#FFDC76","entry":"index.html","cover":"games/merge-flagship/cover.webp","coverWide":"games/merge-flagship/cover-wide.webp","coverRev":"dfbd10f32745e3df"},{"id":"supercharger-tycoon","title":"超充站站长","subtitle":"调度车辆，扩建超充站","category":"模拟经营","players":"1 人","tags":["触控派位","3 分钟一局","无尽经营"],"accentColor":"#63EDCB","entry":"index.html","cover":"games/supercharger-tycoon/cover.webp","coverWide":"games/supercharger-tycoon/cover-wide.webp","coverRev":"878472fd78d01978"},{"id":"yilu-match","title":"一路消消乐","subtitle":"和理想同学一起闯 20 关","category":"旅行三消","players":"1–2 人","tags":["同屏双人","20 关","全屏解压","公仔乐园"],"accentColor":"#72E9D8","entry":"index.html","cover":"games/yilu-match/cover.webp","coverWide":"games/yilu-match/cover-wide.webp","coverRev":"8655438fffb73f5d"},{"id":"starlight-drummer","title":"星光鼓手","subtitle":"独奏 ｜ 双人合奏","category":"音乐节奏","players":"1–2 人","tags":["同屏双人","单人演奏","双人合奏","音乐节奏"],"accentColor":"#8771DB","entry":"index.html","cover":"games/starlight-drummer/cover.webp","coverWide":"games/starlight-drummer/cover-wide.webp","coverRev":"60000353c2b13476"}];
+const releaseKeys={"ice-duel":"cde56a57570db6eb","five-lights":"04ab8bb53145faf8","i6-escape":"8ae56291d6eecb6c","gold-miner":"11e89e8ef17b4801","sunset-duel":"d0f3a643f63a17a1","fruit-slice":"ad45a815e1444710","carrot-guard":"2c35d2e5e8d40179","merge-flagship":"e4f8dc8993ce0d67","supercharger-tycoon":"1a534b0bb96126b8","yilu-match":"0646067488106a57","starlight-drummer":"7509e85d208a29f0","ideal-kitchen":"c6b906d8ac74343b"};
+const bundled=[{"id":"ice-duel","title":"冰上对决","subtitle":"滑动击球，先得 3 分","category":"同屏双人","players":"1–2 人","tags":["同屏双人","单人陪练","冰球","进球回放"],"accentColor":"#73D6FF","entry":"index.html","cover":"games/ice-duel/cover.webp","coverWide":"games/ice-duel/cover-wide.webp","coverRev":"d9b0cd262ac97aff"},{"id":"five-lights","title":"五灯起跑","subtitle":"五灯全灭，看谁先起跑","category":"赛道竞速","players":"1–2 人","tags":["反应训练","同屏双人"],"accentColor":"#BBDEFF","entry":"index.html","cover":"games/five-lights/cover.webp","coverWide":"games/five-lights/cover-wide.webp","coverRev":"85a3b2ff22540f36"},{"id":"i6-escape","title":"谁堵了我的车","subtitle":"挪车解围，挑战 49 步终局","category":"益智闯关","players":"1–2 人","tags":["双难度","副驾试走","每日挑战","自动续局"],"accentColor":"#82E0BE","entry":"index.html","cover":"games/i6-escape/cover.webp","coverWide":"games/i6-escape/cover-wide.webp","coverRev":"9623f8994d8b43a4"},{"id":"gold-miner","title":"理想矿工","subtitle":"双人抢矿，挖出冰箱彩电大沙发","category":"动作休闲","players":"1–2 人","tags":["同屏双人","亲子寻宝","合作闯关","星空营地"],"accentColor":"#FFB544","entry":"index.html","cover":"games/gold-miner/cover.webp","coverWide":"games/gold-miner/cover-wide.webp","coverRev":"45b10427d46f9ca7"},{"id":"sunset-duel","title":"落日对决","subtitle":"按住枪套，听准信号再松手","category":"反应对战","players":"1–2 人","tags":["经典决斗","真假口令","同屏双人"],"accentColor":"#FFD395","entry":"index.html","cover":"games/sunset-duel/cover.webp","coverWide":"games/sunset-duel/cover-wide.webp","coverRev":"7357e2dd0f1353d7"},{"id":"fruit-slice","title":"切水果","subtitle":"一刀连切，最后五秒斩瓜王","category":"指尖街机","players":"1–2 人","tags":["同屏四手","限时狂切","经典生存","双屏同题"],"accentColor":"#FFE199","entry":"index.html","cover":"games/fruit-slice/cover.webp","coverWide":"games/fruit-slice/cover-wide.webp","coverRev":"4000f1c1f6f199c4"},{"id":"carrot-guard","title":"保卫小理子","subtitle":"守住牛仔帽，陪小理子去旅行","category":"策略塔防","players":"1–2 人","tags":["亲子同屏","20 关","无尽挑战"],"accentColor":"#FFBE52","entry":"index.html","cover":"games/carrot-guard/cover.webp","coverWide":"games/carrot-guard/cover-wide.webp","coverRev":"de17f0917d9e08a6"},{"id":"merge-flagship","title":"合成大 MEGA","subtitle":"从一枚螺丝钉合成旗舰 MEGA","category":"物理合成","players":"1–2 人","tags":["双人同屏","三分钟竞速","双主题","触控"],"accentColor":"#FFDC76","entry":"index.html","cover":"games/merge-flagship/cover.webp","coverWide":"games/merge-flagship/cover-wide.webp","coverRev":"dfbd10f32745e3df"},{"id":"supercharger-tycoon","title":"超充站站长","subtitle":"调度车辆，扩建超充站","category":"模拟经营","players":"1 人","tags":["触控派位","3 分钟一局","无尽经营"],"accentColor":"#63EDCB","entry":"index.html","cover":"games/supercharger-tycoon/cover.webp","coverWide":"games/supercharger-tycoon/cover-wide.webp","coverRev":"878472fd78d01978"},{"id":"yilu-match","title":"一路消消乐","subtitle":"和理想同学一起闯 20 关","category":"旅行三消","players":"1–2 人","tags":["同屏双人","20 关","全屏解压","公仔乐园"],"accentColor":"#72E9D8","entry":"index.html","cover":"games/yilu-match/cover.webp","coverWide":"games/yilu-match/cover-wide.webp","coverRev":"8655438fffb73f5d"},{"id":"starlight-drummer","title":"星光鼓手","subtitle":"独奏 ｜ 双人合奏","category":"音乐节奏","players":"1–2 人","tags":["同屏双人","单人演奏","双人合奏","音乐节奏"],"accentColor":"#8771DB","entry":"index.html","cover":"games/starlight-drummer/cover.webp","coverWide":"games/starlight-drummer/cover-wide.webp","coverRev":"60000353c2b13476"},{"id":"ideal-kitchen","title":"理想厨房","subtitle":"双人下厨，合力出餐","category":"双人合作","players":"2 人","tags":["同屏双人","合作闯关","厨房","触控"],"accentColor":"#FFBC69","entry":"index.html","cover":"games/ideal-kitchen/cover.webp","coverWide":"games/ideal-kitchen/cover-wide.webp","coverRev":"36d55171b7bc7d25"}];
 const rows=Array.isArray(window.BOX_CATALOG)?window.BOX_CATALOG:[];
 const available=rows.filter(g=>g&&g.entry==='index.html'&&typeof g.id==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(g.id));
 const known=new Set(available.map(g=>g.id));
@@ -2261,6 +2263,7 @@ function fallback(layer,g) {
 // Mode, short rule, glyph, base, highlight, mode colour.
 const panorama=matchMedia('(min-aspect-ratio: 27/10)');
 const features=new Map([
+ ['ideal-kitchen',      ['双人合作','你切菜，我出餐','people','#381422','#873b2d','#ffdd96']],
  ['ice-duel',           ['同屏对战','各守半场，抢 3 分','people','#09234d','#1c659b','#b0f2ff']],
  ['five-lights',        ['同屏对战','灯全灭再按','bolt','#091b3b','#173972','#a3dcff']],
  ['i6-escape',          ['单人解谜','挪开挡路的车','pin','#102934','#285263','#a9eadf']],
@@ -2293,12 +2296,12 @@ function featureFor(id){
 function homeIntent(id){
  return id==='i6-escape'?(panorama.matches?'trial':''):({
   'ice-duel':'duo','five-lights':'duo','sunset-duel':'duo','fruit-slice':'solo',
-  'gold-miner':'coop','carrot-guard':'family','merge-flagship':'duo'
+  'gold-miner':'coop','ideal-kitchen':'coop','carrot-guard':'family','merge-flagship':'duo'
  })[id]||'';
 }
 const byId=new Map((Array.isArray(window.BOX_CATALOG)?window.BOX_CATALOG:[]).filter(validate).map(g=>[g.id,g]));
-const firstShelf=['ice-duel','gold-miner','yilu-match','i6-escape','sunset-duel','fruit-slice','carrot-guard','starlight-drummer'];
-const shelfOrder=new Set([...firstShelf,'merge-flagship','supercharger-tycoon','five-lights',...byId.keys()]);
+const firstShelf=['ice-duel','gold-miner','ideal-kitchen','yilu-match','i6-escape','sunset-duel','fruit-slice','starlight-drummer'];
+const shelfOrder=new Set([...firstShelf,'carrot-guard','merge-flagship','supercharger-tycoon','five-lights',...byId.keys()]);
 const games=Array.from(shelfOrder,id=>byId.get(id)).filter(Boolean);
 const tiles=new Map([...$('hallArt').content.querySelectorAll('img')].map(im=>[im.dataset.key,im]));
 const dressing=$('wardrobe'),look1=$('primaryLook'),look2=$('secondaryLook');
@@ -3525,6 +3528,7 @@ function resumeGame(g,button){
  else{note('这份进度已变更，请从游戏菜单重新进入');renderContinue();if(!$('libraryLayer').hidden)renderLibrary()}
 }
 const hints={
+ 'ideal-kitchen':'双人下厨 · 24 关',
  'ice-duel':'同屏对决 · 单人陪练','five-lights':'同屏起跑 · 单人练习',
  'i6-escape':'关卡解谜 · 每日挑战','gold-miner':'单人 · 合作 · 抢矿',
  'sunset-duel':'同屏决斗 · 真假口令','fruit-slice':'经典 · 限时 · 同题',
@@ -3588,6 +3592,7 @@ function renderTogether(){
  ['gold-miner','双人抢矿','duel']
  ]);
  block('together','heart','一起过关','分工合作',[
+ ['ideal-kitchen','双人下厨 · 合作出餐','coop'],
  ['carrot-guard','亲子合作 · 建塔和魔法','family'],
  ['gold-miner','双钩合作 · 一起钩宝箱','coop'],
  ...(panorama.matches?[['i6-escape','副驾试走 · 双棋盘解谜','trial']]:[])
