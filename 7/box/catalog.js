@@ -192,5 +192,23 @@ window.BOX_CATALOG = [
     "cover": "games/starlight-drummer/cover.webp",
     "coverWide": "games/starlight-drummer/cover-wide.webp",
     "coverRev": "60000353c2b13476"
+  },
+  {
+    "id": "ideal-kitchen",
+    "title": "理想厨房",
+    "subtitle": "双人下厨，合力出餐",
+    "category": "双人合作",
+    "players": "2 人",
+    "tags": [
+      "同屏双人",
+      "合作闯关",
+      "厨房",
+      "触控"
+    ],
+    "accentColor": "#FFBC69",
+    "entry": "index.html",
+    "cover": "games/ideal-kitchen/cover.webp",
+    "coverWide": "games/ideal-kitchen/cover-wide.webp",
+    "coverRev": "36d55171b7bc7d25"
   }
 ];
